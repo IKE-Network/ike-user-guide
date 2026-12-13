@@ -1,0 +1,45 @@
+= Using the IKE Dashboard
+:doctype: book
+:toc: left
+:toclevels: 2
+:icons!:
+:webfonts!:
+:data-uri:
+:author: IKE Network
+:description: How to use the IKE Dashboard: Notices, knowledge bases and their folders, opening Komet, Komet versions, change sets, projects and the ike-dashboard command.
+
+[preface]
+== About this book
+
+This book is the help for the IKE Dashboard,
+the IKE Network's application that keeps Komet
+and your knowledge bases current on your computer.
+It starts
+with the Dashboard's window,
+then takes each of its views in turn:
+Notices, knowledge bases
+and their folders,
+Komet versions,
+and projects,
+and ends
+with the command that does the window's work from a terminal.
+
+include::{adoc}/network.ike.guides/dashboard/getting-started.adoc[leveloffset=+1]
+
+include::{adoc}/network.ike.guides/dashboard/notices.adoc[leveloffset=+1]
+
+== Knowledge bases
+
+include::{adoc}/network.ike.guides/dashboard/knowledge-bases.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/dashboard/opening-komet.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/dashboard/knowledge-base-copies.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/dashboard/change-sets.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/dashboard/komet-versions.adoc[leveloffset=+1]
+
+include::{adoc}/network.ike.guides/dashboard/projects.adoc[leveloffset=+1]
+
+include::{adoc}/network.ike.guides/dashboard/command-line.adoc[leveloffset=+1]

@@ -1,0 +1,203 @@
+// dashboard-knowledge-bases
+// Topic: Knowledge bases and the Nexus window
+// Type: task
+// Status: draft
+:topic-id: dashboard-knowledge-bases
+:topic-type: task
+:topic-status: draft
+:topic-keywords: ~/Solor, download, database, protobuf, collection, Dismiss, Built from, Not managed
+:topic-summary: Find a knowledge base in ~/Solor, read what its detail says about it, and download another from Nexus.
+:description: Find a knowledge base in ~/Solor, read what its detail says about it, and download another from Nexus.
+
+[[dashboard-knowledge-bases]]
+= Knowledge bases and the Nexus window
+
+The *Knowledge Bases* view,
+chosen in the switch across the top of the window,
+lists the knowledge bases in `~/Solor`
+and shows the chosen one's detail.
+The *Knowledge bases on Nexus* window,
+the Nexus window,
+lists the ones you can download.
+
+== Finding a knowledge base
+
+The list has one line for each knowledge base,
+with its icon
+and its name,
+however many copies of it you have.
+A line is marked only
+when something needs you:
+
+_▲ newer version_:: Nexus has a newer version than your newest copy.
+_protobuf_:: You have only its protobuf files,
+which Komet loads into a knowledge base
+but cannot open.
+_needs newer Komet_:: No Komet installed here can open its newest copy.
+
+Above the list:
+
+Search:: Shows only the knowledge bases
+whose name contains what you type.
+Name, Recent:: Orders the list by name,
+or with the ones you opened from the Dashboard most recently first.
+The Dashboard remembers your choice.
+
+When Nexus has newer versions,
+a line above the list counts them,
+as in _2 newer versions on Nexus_;
+its *Show* opens xref:dashboard-notices[Notices].
+*↻*, at the top right,
+reads `~/Solor`
+and asks Nexus again at once.
+
+A folder
+without the description the Dashboard needs,
+the knowledge base's name,
+version and icon,
+is listed under *Not managed* at the foot of the list.
+Its detail says what is missing,
+and offers only *Show in Finder*
+and *Move to Trash…*;
+on Windows,
+*Show in File Explorer*
+and *Move to Recycle Bin…*.
+Download a newer version from Nexus to manage it.
+
+// FIGURE: dashboard-knowledge-bases-view
+
+== What the detail shows
+
+Under the knowledge base's icon
+and name,
+from the top:
+
+The first line:: Its group
+and artifact name,
+how many folders you have of it
+and their size,
+and what Nexus says:
+_latest version_,
+_newer version on Nexus_,
+_not on Nexus_,
+_cannot tell_
+or _check failed_.
+Point at it to see the full version.
+A newer version:: A box that says
+when Nexus published it
+and which of your folders are older.
+*Folders*:: Shown when you have more than one copy,
+to choose the folder the panel beneath acts on.
+The folder panel:: The chosen folder,
+as _Folder pizza-kb in ~/Solor_,
+then its kind (_Rocks_,
+_64-bit spined array_
+or _32-bit spined array_),
+size, date
+and version.
+It says _Open in a Komet now._
+while a Komet has it open.
+*Repositories*:: The git repositories inside the folder;
+see xref:dashboard-change-sets[Change sets and their repositories].
+*Protobufs*:: Its protobuf files in `~/Solor`, folded.
+*Knowledge bases*:: What it was *Built from*,
+each with its version
+and how it was taken,
+such as _protobuf,
+unreasoned_, and the knowledge bases it is *Included in*.
+Each name is a link:
+to its line in the list
+when it is in `~/Solor`,
+otherwise to it in the Nexus window.
+
+The panel's *Open* row
+and its *Memory* line are described in
+xref:dashboard-opening-komet[Opening a knowledge base in Komet].
+*Install a new copy*,
+*Folders*, *Upgrade…*,
+*Reinstall…* and *Move to Trash…* are described in
+xref:dashboard-knowledge-base-copies[Upgrading, copying and removing a knowledge base].
+
+== Getting a knowledge base from Nexus
+
+With nothing downloaded,
+the detail says _No knowledge bases downloaded.
+Get one from Nexus to begin._
+
+. Choose *Get from Nexus…* under the list.
+The Nexus window opens
+and asks Nexus again what it offers;
+until Nexus first answers,
+it says _Asking Nexus …_.
+. Type in *Search Nexus* to narrow the list.
+. Open a knowledge base.
+*Databases* lists the forms Komet opens,
+_Rocks_ and _spined array_.
+*Protobufs* lists those Komet loads into a knowledge base,
+_protobuf, reasoned_
+and _protobuf, unreasoned_.
+. Choose a database
+or a protobuf
+and choose *Download*,
+or double-click it.
+
+The columns give each one's *Version*,
+*Size* and
+when it was *Deployed*,
+and in *Heap* the memory a database needs,
+when its assembly measured it.
+*Built from* lists what a knowledge base was made from,
+and *Included in* the knowledge bases made from it;
+double-click a knowledge base there to go to it.
+When Nexus cannot be reached,
+the window says _Could not ask Nexus:_
+and why.
+
+// FIGURE: dashboard-knowledge-bases-nexus-window
+
+=== While a download runs
+
+Each download has a row above the foot of the window:
+its name,
+how long it has run,
+a bar,
+its step,
+how far it has come
+and about how long is left.
+Three run at a time,
+and the others say _Waiting_.
+*Cancel* stops one,
+and keeps the part already downloaded,
+so the next try continues from there.
+A download that fails says why,
+and its row stays
+until you choose *Close*.
+
+A database is unpacked into `~/Solor` under its artifact name,
+or, beside a copy you already have,
+under that name
+with its version added.
+The Dashboard never writes over a folder.
+A protobuf goes into `~/Solor` as a zip,
+and joins its knowledge base's line.
+When the download ends,
+the new knowledge base is chosen in the list.
+
+=== Status, Dismiss and Collections
+
+*Status* says _In ~/Solor_ of a knowledge base you have a copy of,
+and _Dismissed_ of one dismissed from Notices.
+
+*Dismiss*:: Stops Notices from mentioning the chosen knowledge base,
+one you have no copy of that has a database.
+It stays in the list,
+and you can still download it.
+*Undo Dismiss*:: The same button,
+for a dismissed knowledge base:
+Notices mentions it again.
+*Collections*:: A menu of the collections the knowledge bases on Nexus name.
+Those in a checked collection are listed first,
+and Notices names the ones you have not downloaded.
+_SOLOR_ is checked
+until you change it,
+and the Dashboard remembers your choice.

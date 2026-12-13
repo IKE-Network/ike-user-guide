@@ -1,0 +1,11 @@
+= Clinic hours
+
+The clinic is open on two weekdays this month.
+
+.Clinic hours by weekday
+[%header,cols="1,3,1"]
+|===
+|Weekday |What is offered |Hours
+|Monday |Appointments made ahead, and a walk-in hour at the end of the day. |8
+|Thursday |Walk-in only, with a nurse at the desk from opening. |6
+|===

@@ -1,0 +1,208 @@
+// komet-views
+// Topic: Views: which versions a window shows
+// Type: concept
+// Status: draft
+:topic-id: komet-views
+:topic-type: concept
+:topic-status: draft
+:topic-keywords: coordinates, View Options, allowed states, path, modules, dialect, description type, override
+:topic-summary: Learn what a view decides for each window and card, which versions, names and hierarchy it shows, and change it for a journal, a window or a card.
+:description: Learn what a view decides for each window and card, which versions, names and hierarchy it shows, and change it for a journal, a window or a card.
+
+[[komet-views]]
+= Views: which versions a window shows
+
+Nothing in a knowledge base is written over:
+each change makes a new version
+with its own STAMP;
+see xref:komet-stamps[STAMPs: every version and who made it].
+A _view_ is the set of choices that decide
+which of those versions a window
+or card shows,
+which name it gives each concept,
+and which hierarchy it draws.
+Every window
+and card shows the knowledge base through a view,
+so two windows can show one concept differently.
+Changing a view makes no new version;
+it changes only what is shown.
+A view has four parts,
+each called a coordinate.
+
+== The STAMP coordinate: which versions
+
+The STAMP coordinate finds,
+for each component,
+the latest version the view can see.
+Its parts,
+in the order the view's coordinate menu lists them:
+
+Path:: The path
+whose versions the view reads.
+A path can begin at a point on another path,
+and the view then also reads that path's versions up to that point.
+Of two versions on different paths,
+the one on the path nearer the view's position comes after,
+whatever their times.
+Position on path:: The time the view stands at:
+the latest,
+or a date
+and time.
+Later versions are not read,
+so a window shows each component as it stood then.
+Modules:: The modules
+whose versions the view reads;
+when none is named,
+it reads them all.
+Module exclusions:: The modules
+whose versions the view leaves out.
+Allowed states:: The statuses the view shows,
+such as Active
+and Inactive.
+The view finds a component's latest version first,
+and shows it only
+if its status is allowed:
+with Active alone,
+a concept
+whose latest version is inactive shows nothing,
+not an earlier active version.
+Module order:: The modules in order of preference.
+Komet keeps it
+with the view
+but does not yet use it to choose a version.
+
+== The language coordinate: which names
+
+The language coordinate decides
+which description names each concept;
+see xref:komet-concepts[Concepts and their descriptions].
+
+Language:: The language of the descriptions read.
+Description type order:: Regular name before fully qualified name,
+or the reverse.
+The view takes the first type in the order for
+which the concept has a description in the language.
+With regular names first,
+a concept of the starter set reads _Decision tree_;
+with fully qualified names first,
+_Decision tree (IkeFoundation)_.
+Dialect order:: Of the descriptions of that type,
+the view takes the one the first dialect in the order marks Preferred,
+or failing that,
+the next dialect's.
+
+== The logic and navigation coordinates
+
+The logic coordinate names the patterns
+that contain each concept's stated
+and inferred definitions,
+the description logic they are read in,
+and the concept at the root of the hierarchy;
+see xref:komet-definitions[Stated and inferred definitions].
+The navigation coordinate decides
+whether the hierarchy comes from the inferred navigation,
+which running the reasoner writes,
+or from the stated navigation,
+and which concepts it shows by status;
+see xref:komet-navigation[Navigating the hierarchy].
+
+== Changing a view
+
+. Choose the crosshair button,
+_Coordinates_, in the toolbar of a concept window
+or a card to change its view alone,
+or in the journal's header to change the journal's.
+. In *View Options*,
+open a pane
+and make your choices.
+. Choose *APPLY*.
+Until then nothing changes:
+the line above *APPLY* counts your changes,
+as in _2 pending changes_,
+and *REVERT* discards them.
+
+The panes set these parts;
+none sets Module order
+or the logic coordinate.
+
+STATUS:: Allowed states.
+TIME:: Position on path:
+*Latest Date*,
+*Specific Date*
+or *Pre-inception*.
+MODULE:: Modules, with *Any* for every module,
+and through *excluding ...*,
+Module exclusions.
+PATH:: Path.
+NAVIGATOR:: The inferred
+or the stated hierarchy.
+LANGUAGE COORDINATES:: Under *PRIMARY*,
+_Language:_ offers English
+and Spanish,
+and under _Dialect:_
+and _Description Type:_
+you drag an entry to move it in the order.
+
+.The journal's View Options, with the Sandbox path chosen under PATH: one pending change waits for APPLY.
+image::{adoc}/network.ike.guides/komet/images/views-view-options.png["The View Options popup: STATUS, TIME, MODULE, then PATH open with Development path, IKE Registry path, Master path, Primordial path and Sandbox path, Sandbox chosen and the pane marked with a dot; NAVIGATOR; LANGUAGE COORDINATES with Language, Dialect, Pattern and Description Type under PRIMARY; at the foot, 1 pending change above APPLY and REVERT."]
+
+== How a window or card follows its journal
+
+The *View Options* on the Landing Page set the view every journal starts from;
+see xref:komet-getting-started[Getting started with Komet].
+A journal follows that view in every part you have not changed for the journal,
+and a concept
+or pattern window follows its journal's view the same way.
+
+Change a part for one window
+or card,
+and only that part departs:
+the others keep following,
+and a later change above does not undo yours.
+The crosshair turns orange
+while a window,
+card or journal differs from the view it follows,
+and in *View Options* a dot marks each pane that differs.
+A pane's revert button takes that part back;
+the revert button beside the title,
+_Remove all overrides_,
+takes back every part.
+Choose *APPLY* after either.
+A journal
+and its cards keep the parts you changed for them
+when Komet restarts.
+
+.A concept window whose own view reads the Sandbox path: its crosshair turns orange, and its View Options mark the PATH pane.
+image::{adoc}/network.ike.guides/komet/images/views-changed-window.png["A Concept window for Decision tree with an orange crosshair button in its toolbar, and beside it the window's View Options, with a dot and a revert button beside the title and beside PATH, where Sandbox path is chosen."]
+
+== What you see change
+
+When you apply a change,
+the windows
+and cards that follow the view are drawn again,
+with the versions
+and names it now gives.
+On the IKE Document card,
+an earlier time reads the document as it stood then.
+The Komet Assistant runs its queries against its card's view;
+see xref:komet-assistant[The Komet Assistant card].
+
+== The parts by name
+
+The older *Navigator*
+and *Search* trays keep Komet's earlier view menu,
+on the button at the top left of each tray.
+Its *Coordinates* item lists every part of the tray's view
+with its value:
+the STAMP coordinate's parts under *Stamp filter*,
+in the order above,
+then *Logic coordinate*,
+*Navigation coordinate*
+and *Language coordinate*.
+Items below them,
+such as *Change path*
+and *Change position*,
+change the tray's view at once.
+
+.The older trays' Coordinates menu lists each part of the view by name, with its value.
+image::{adoc}/network.ike.guides/komet/images/views-coordinates-menu.png["The Navigator tray's menu opened to Coordinates and Stamp filter, listing Path, Position on path, Modules, Module exclusions, Allowed states and Module order with their values, then Change path, Change position and other items."]

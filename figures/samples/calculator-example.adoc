@@ -1,0 +1,30 @@
+= An example calculator
+
+The blocks below compute an illustrative ten-year risk.
+Their numbers are made up.
+
+[calculator]
+----
+calculator: k:ExampleRisk[An example ten-year risk] @id=example-risk
+  output = k:Risk[Ten-year risk] @id=risk in k:Share[share over ten years] @id=share domain [0,100] scale=100
+  input: k:Age[Age] @id=age in k:Year[year] @id=year domain [40,79] required
+  input: k:Smoker[Current smoker] @id=smoker in k:Presence[presence] @id=presence domain [0,1] when-missing=plausible
+    missing = [0,1]
+  term = k:LnAge[ln age] @id=ln-age from NaturalLogarithm of k:Age[] @id=age
+  term = k:SmokerTerm[smoker] @id=smoker-term from k:Smoker[] @id=smoker
+  stratum: k:Everyone[everyone] @id=everyone
+    coefficient = [1,1] k:LnAge[] @id=ln-age
+    coefficient = [0.7,0.7] k:SmokerTerm[] @id=smoker-term
+    coefficient = [0.9,0.9] k:S0[baseline survival] @id=s0
+    coefficient = [5,5] k:Mean[mean of the terms] @id=mean
+  formula = from CoxSurvival of k:S0[] @id=s0 k:Mean[] @id=mean
+  band: k:Low[low] @id=low when [0,10)
+  band: k:High[high] @id=high when [10,100]
+----
+
+[calculate]
+----
+calculate: k:ExampleRisk[An example ten-year risk] @id=example-risk
+  bind = k:Age[Age] @id=age [55,55] k:Year[year] @id=year
+  bind = k:Smoker[Current smoker] @id=smoker missing
+----

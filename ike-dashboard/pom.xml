@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Using the IKE Dashboard — the IKE Dashboard's help book
+  ═══════════════════════════════════════════════════════
+
+  Assembled from the dashboard package of the topic library. The IKE
+  Dashboard carries the html jar and opens the page in the browser from
+  its Help menu. The build gives the book two forms:
+
+    target/generated-docs/html/ike-dashboard.html
+        the book as one HTML page, its figures embedded (data-uri), with
+        no web fonts or font icons, so it names nothing on the network or
+        on the machine that built it. Packed as META-INF/help-html/
+        ike-dashboard.html in the jar with the html classifier;
+
+    target/komet-help/META-INF/komet-help/ike-dashboard/
+        the book as a Komet help book: one <topic id>.adoc per topic, the
+        contents in nav.adoc, the figures under images/. Packed as the
+        jar with the komet-help classifier.
+
+  Build:
+    ./mvnw clean verify -pl ike-dashboard -am
+-->
+<project xmlns="http://maven.apache.org/POM/4.1.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0
+         http://maven.apache.org/xsd/maven-4.1.0.xsd">
+    <modelVersion>4.1.0</modelVersion>
+
+    <parent>
+        <groupId>network.ike.guides</groupId>
+        <artifactId>ike-user-guide</artifactId>
+    </parent>
+
+    <artifactId>ike-dashboard</artifactId>
+    <packaging>pom</packaging>
+
+    <name>Using the IKE Dashboard</name>
+    <description>
+        Using the IKE Dashboard: the guide for the IKE Dashboard's users,
+        assembled from the IKE User Guide topic library.
+    </description>
+
+    <properties>
+        <pdf.source.document>ike-dashboard</pdf.source.document>
+        <help.book.id>ike-dashboard</help.book.id>
+        <help.topics>${project.basedir}/../topics/src/docs/asciidoc/network.ike.guides/dashboard</help.topics>
+    </properties>
+
+    <dependencies>
+        <!-- Topic library — read through the AsciiDoc union at the
+             repository root, target/generated-sources/adoc ({adoc}) -->
+        <dependency>
+            <groupId>network.ike.guides</groupId>
+            <artifactId>topics</artifactId>
+            <version>${project.version}</version>
+            <classifier>adoc</classifier>
+            <type>zip</type>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.asciidoctor</groupId>
+                <artifactId>asciidoctor-maven-plugin</artifactId>
+            </plugin>
+            <!-- The two packs, set up in the root POM: the Komet help book
+                 (komet-help) and the page an application opens (html). -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,104 @@
+= Testing a sore throat before treating it
+
+Whether to test a sore throat before giving an antibiotic, to give one to everyone with a sore throat, or to give one to no one.
+Every number in this document is invented for the help pictures, and none of it is advice.
+
+[complex-concept]
+----
+concept: k:SoreThroatDecision[Test before treating?] @id=st-decision
+  expansion: focused k:SoreThroatTreatment[Treatment of a sore throat] @id=st-treatment
+    prerequisite: k:SoreThroat[Sore throat] @id=st-sore-throat
+      value = [1,1] k:Presence[presence] @id=st-presence
+----
+
+[graphlet-model, id=sore-throat-model]
+----
+decision: k:SoreThroatDecision[Test before treating?] @id=st-decision
+  parameter = [0.2,0.2] k:BacterialChance[Chance the sore throat is bacterial] @id=st-bacterial-chance basis=estimated
+  parameter = [0.8,0.8] k:TestSensitivity[Chance the test is positive when it is bacterial] @id=st-sensitivity basis=estimated
+  parameter = [0.05,0.05] k:TestFalsePositive[Chance the test is positive when it is not] @id=st-false-positive basis=estimated
+  parameter = [0.1,0.1] k:SideEffectChance[Chance of a side effect from the antibiotic] @id=st-side-effect-chance basis=estimated
+  parameter = [20,20] k:TestCost[Cost of the test] @id=st-test-cost in k:Usd[US dollar] @id=st-usd basis=estimated
+  parameter = [30,30] k:CourseCost[Cost of an antibiotic course] @id=st-course-cost in k:Usd[US dollar] @id=st-usd basis=estimated
+  parameter = [300,300] k:SideEffectCost[Cost of a side effect] @id=st-side-effect-cost in k:Usd[US dollar] @id=st-usd basis=estimated
+  parameter = [250,250] k:ComplicationCost[Cost of a complication left untreated] @id=st-complication-cost in k:Usd[US dollar] @id=st-usd basis=estimated
+  alternative: k:TestAndTreat[test, treat the positives] @id=st-test-and-treat
+    money = from k:TestCost[] @id=st-test-cost in k:Usd[US dollar] @id=st-usd
+    count = [1,1] k:Test[tests] @id=st-test
+    chance: k:ThroatCause[Cause] @id=st-cause-tested
+      event: k:Bacterial[bacterial] @id=st-bacterial-tested
+        p = from k:BacterialChance[] @id=st-bacterial-chance
+        chance: k:TestResult[Test result] @id=st-result-bacterial
+          event: k:Positive[positive] @id=st-true-positive
+            p = from k:TestSensitivity[] @id=st-sensitivity
+            money = from k:CourseCost[] @id=st-course-cost in k:Usd[US dollar] @id=st-usd
+            count = [1,1] k:Course[antibiotic courses] @id=st-course
+            chance: k:SideEffect[Side effect?] @id=st-side-effect-true-positive
+              event: k:HadSideEffect[side effect] @id=st-had-side-effect-true-positive
+                p = from k:SideEffectChance[] @id=st-side-effect-chance
+                money = from k:SideEffectCost[] @id=st-side-effect-cost in k:Usd[US dollar] @id=st-usd
+                count = [1,1] k:SideEffects[side effects] @id=st-side-effects
+                outcome: k:WellAfterSideEffect[well after a side effect] @id=st-well-after-side-effect-true-positive
+              residual: k:NoSideEffect[none] @id=st-no-side-effect-true-positive
+                outcome: k:Well[well] @id=st-well-true-positive
+          residual: k:Negative[negative] @id=st-false-negative
+            money = from k:ComplicationCost[] @id=st-complication-cost in k:Usd[US dollar] @id=st-usd
+            count = [1,1] k:Complications[complications] @id=st-complications
+            outcome: k:Complication[complication] @id=st-complication-false-negative
+      residual: k:NotBacterial[not bacterial] @id=st-not-bacterial-tested
+        chance: k:TestResult[Test result] @id=st-result-not-bacterial
+          event: k:Positive[positive] @id=st-false-positive-result
+            p = from k:TestFalsePositive[] @id=st-false-positive
+            money = from k:CourseCost[] @id=st-course-cost in k:Usd[US dollar] @id=st-usd
+            count = [1,1] k:Course[antibiotic courses] @id=st-course
+            chance: k:SideEffect[Side effect?] @id=st-side-effect-false-positive
+              event: k:HadSideEffect[side effect] @id=st-had-side-effect-false-positive
+                p = from k:SideEffectChance[] @id=st-side-effect-chance
+                money = from k:SideEffectCost[] @id=st-side-effect-cost in k:Usd[US dollar] @id=st-usd
+                count = [1,1] k:SideEffects[side effects] @id=st-side-effects
+                outcome: k:WellAfterSideEffect[well after a side effect] @id=st-well-after-side-effect-false-positive
+              residual: k:NoSideEffect[none] @id=st-no-side-effect-false-positive
+                outcome: k:Well[well] @id=st-well-false-positive
+          residual: k:Negative[negative] @id=st-true-negative
+            outcome: k:Well[well] @id=st-well-true-negative
+  alternative: k:TreatEveryone[treat everyone] @id=st-treat-everyone
+    money = from k:CourseCost[] @id=st-course-cost in k:Usd[US dollar] @id=st-usd
+    count = [1,1] k:Course[antibiotic courses] @id=st-course
+    chance: k:SideEffect[Side effect?] @id=st-side-effect-everyone
+      event: k:HadSideEffect[side effect] @id=st-had-side-effect-everyone
+        p = from k:SideEffectChance[] @id=st-side-effect-chance
+        money = from k:SideEffectCost[] @id=st-side-effect-cost in k:Usd[US dollar] @id=st-usd
+        count = [1,1] k:SideEffects[side effects] @id=st-side-effects
+        outcome: k:WellAfterSideEffect[well after a side effect] @id=st-well-after-side-effect-everyone
+      residual: k:NoSideEffect[none] @id=st-no-side-effect-everyone
+        outcome: k:Well[well] @id=st-well-everyone
+  alternative: k:TreatNoOne[treat no one] @id=st-treat-no-one
+    chance: k:ThroatCause[Cause] @id=st-cause-untreated
+      event: k:Bacterial[bacterial] @id=st-bacterial-untreated
+        p = from k:BacterialChance[] @id=st-bacterial-chance
+        money = from k:ComplicationCost[] @id=st-complication-cost in k:Usd[US dollar] @id=st-usd
+        count = [1,1] k:Complications[complications] @id=st-complications
+        outcome: k:Complication[complication] @id=st-complication-untreated
+      residual: k:NotBacterial[not bacterial] @id=st-not-bacterial-untreated
+        outcome: k:Well[well] @id=st-well-untreated
+----
+
+[decision-tree, model=sore-throat-model, cohort=100]
+----
+----
+
+[tornado, model=sore-throat-model]
+----
+----
+
+// Space below the chart, so the Set a value panel of the help picture opens over blank page.
+{nbsp}
+
+{nbsp}
+
+{nbsp}
+
+== Reading the chart
+
+Each bar moves one value across its range while the others stay at their base values.
+A bar that crosses zero marks a value that would change the choice.

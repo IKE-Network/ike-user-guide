@@ -1,0 +1,197 @@
+// dashboard-knowledge-base-copies
+// Topic: Upgrading, copying and removing a knowledge base
+// Type: task
+// Status: draft
+:topic-id: dashboard-knowledge-base-copies
+:topic-type: task
+:topic-status: draft
+:topic-keywords: Reinstall, Folders, trial, Trash, set aside, unsaved work, newer version
+:topic-summary: Bring a folder of a knowledge base in ~/Solor to the latest version and keep your change sets, or reinstall it, copy it, mark it as a trial copy or move it to the Trash.
+:description: Bring a folder of a knowledge base in ~/Solor to the latest version and keep your change sets, or reinstall it, copy it, mark it as a trial copy or move it to the Trash.
+
+[[dashboard-knowledge-base-copies]]
+= Upgrading, copying and removing a knowledge base
+
+You can have several folders of one knowledge base in `~/Solor`,
+each a copy
+with its own change sets.
+Each action below acts on one folder,
+which its dialog names,
+as in _pizza-kb in ~/Solor_.
+Nothing is ever written over,
+and what the Dashboard removes goes to the Trash.
+On Windows the Dashboard says _Recycle Bin_ for the Trash
+and _File Explorer_ for the Finder.
+
+== Choosing one of several copies
+
+With more than one folder,
+the knowledge base's detail lists them in *Folders*.
+*Version* says _latest version_
+or _older version_,
+and *Trial copy for* what a trial copy is for.
+Choose a row for the panel beneath to act on,
+or right-click it for the same actions.
+To open one,
+see xref:dashboard-opening-komet[Opening a knowledge base in Komet].
+
+// FIGURE: dashboard-knowledge-base-copies-folders
+
+== Upgrading a folder
+
+When Nexus has a newer version,
+the detail says _A newer version is on Nexus_,
+and each older folder offers *Upgrade…*.
+An upgrade needs Komet 26.1107.1831
+or later;
+see xref:dashboard-komet-versions[Komet versions on this computer].
+
+. Choose the folder,
+then *Upgrade…*.
+A notice's *Upgrade* asks the same inside its card;
+see xref:dashboard-notices[Notices].
+. Read the steps the dialog lists,
+and choose *OK*.
+
+The latest version downloads into `pizza-kb.upgrade` beside your folder,
+and your change sets,
+preferences and repositories move into it.
+Komet opens it in the background to check that every change set loads.
+If they all load,
+the new folder takes your folder's name,
+and the old version goes to the Trash as `pizza-kb.previous`,
+where you can restore it.
+Your other folders are not changed.
+The upgrade's *Cancel*,
+at the foot of the window,
+leaves your folder as it was.
+
+The upgrade carries the change sets of knowledge,
+shared and local data,
+those set aside,
+the preferences,
+the folder's other git repositories,
+and a trial copy's note.
+The change sets of documents saved in files stay behind,
+because Komet reads those documents from their files again;
+see xref:dashboard-change-sets[Change sets and their repositories].
+
+// FIGURE: dashboard-knowledge-base-copies-upgrade
+
+=== When some change sets do not load
+
+A dialog says _A change set could not be loaded into the new version_,
+or how many,
+and for each,
+what it contains,
+who packaged it,
+and why.
+*Show Details* shows Komet's own report.
+
+Cancel upgrade:: Leaves your folder as it was.
+Set aside and upgrade:: Moves those change sets into the folder `unprocessedChangeSets`,
+where Komet does not load them,
+checks the rest again,
+and finishes the upgrade.
+They stay there through later upgrades.
+
+A change set in a repository shared through a remote cannot be set aside,
+since moving it out would delete it for everyone
+who shares it.
+When the check fails in another way,
+`pizza-kb.upgrade` is kept beside your folder for you to look at.
+
+== Reinstalling, or installing a new copy
+
+*Reinstall…* moves the folder to the Trash,
+change sets,
+preferences and repositories included,
+and downloads the latest version under the same name.
+*Install a new copy*,
+beside _A newer version is on Nexus_,
+downloads the newer version into a folder of its own
+and leaves yours as they are;
+see xref:dashboard-knowledge-bases[Knowledge bases and the Nexus window].
+
+== Copying a folder
+
+. Choose *Copy to a new folder…*.
+. In *New folder name*,
+keep the name offered,
+such as _pizza-kb Copy_,
+or type another.
+. In *What is it for?*,
+type a few words,
+or leave it empty for an ordinary copy.
+. Choose *Copy*.
+
+The new folder contains everything in the old one,
+and from then on each is upgraded on its own.
+On a Mac the copy is quick,
+and takes no more disk space
+until one of the two changes.
+
+// FIGURE: dashboard-knowledge-base-copies-copy
+
+=== Trial copies
+
+A copy
+with an answer is a trial copy,
+made to try one thing.
+A small file in it records what it is for,
+the date,
+your name
+and the folder it came from,
+and its panel shows them:
+_Trial copy for:
+the new reading view.
+Made 2026-12-04 by Robin Example,
+from pizza-kb._
+An upgrade keeps a trial copy one,
+but a copy of it is an ordinary copy
+unless given an answer of its own.
+For a folder you copied before,
+right-click its row in *Folders*
+and choose *Mark as a trial copy…*.
+A notice counts the trial copies older than two weeks;
+see xref:dashboard-notices[Notices].
+
+== Moving a folder to the Trash
+
+*Move to Trash…* first names what in the folder is saved nowhere else:
+change sets in no git repository
+or of local data,
+files not committed,
+commits not pushed,
+and repositories
+with no remote.
+When it names any,
+Return cancels,
+and *Move to Trash* moves that work
+with the folder.
+
+== When an action does not start
+
+The Dashboard says the action _did not start_,
+and what to do.
+
+Open in Komet:: Upgrade, Reinstall,
+Copy and Move to Trash refuse a folder that a Komet has open:
+_pizza-kb is open in Komet.
+Quit Komet,
+then try again._
+Still being written:: Upgrade, Reinstall
+and Copy refuse
+while Komet is still writing a change set.
+Not committed or not pushed:: Upgrade and Reinstall refuse
+until each repository they name is committed
+and pushed.
+A git repository:: A folder that is itself a git repository cannot be upgraded,
+because the upgrade cannot keep that repository;
+use *Install a new copy*.
+A stopped upgrade:: A `pizza-kb.upgrade` folder left beside yours stops Upgrade
+and Reinstall
+until you move it to the Trash.
+When the refusal says it contains work that is not in your folder,
+first move that work to the same place in your folder,
+without replacing anything there.

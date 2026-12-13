@@ -1,0 +1,199 @@
+// komet-definitions
+// Topic: Stated and inferred definitions
+// Type: concept
+// Status: draft
+:topic-id: komet-definitions
+:topic-type: concept
+:topic-status: draft
+:topic-keywords: description logic, ELK reasoner, necessary set, sufficient set, role group, property set, primitive
+:topic-summary: Learn how Komet defines a concept by statements a computer can reason with, read a concept's stated and inferred definitions, and run the reasoner.
+:description: Learn how Komet defines a concept by statements a computer can reason with, read a concept's stated and inferred definitions, and run the reasoner.
+
+[[komet-definitions]]
+= Stated and inferred definitions
+
+A concept names a kind of thing,
+and its definition says what is true of everything it names.
+In Komet a definition is made of statements a computer can reason with:
+which concepts this one is a kind of,
+and how it is related to other things.
+This way of defining is called description logic,
+and Komet writes definitions in the description logic EL++.
+
+A concept can have two definitions.
+Its stated definition is the one its author wrote.
+Its inferred definition is the one the ELK reasoner works out from the
+stated definitions of all the concepts together.
+For the hierarchy these definitions make,
+see xref:komet-navigation[Navigating the hierarchy].
+
+== The parts of a definition
+
+Komet draws a definition as a tree:
+the concept at the top,
+and each part beneath it under a heading in capitals.
+Click ▾ beside a heading to fold its part away,
+and ▸ to open it again.
+
+Necessary set:: Statements that are true of everything the concept names.
+Sufficient set:: Statements that are true of everything the concept names
+and are enough to tell it:
+whatever they are all true of is this concept.
+A concept in a set:: A concept this one is a kind of.
+A role:: A relationship to something else,
+drawn as `+∃ (Part of) → [STAMP]+`
+and read "part of some STAMP":
+the role,
+then its value.
+Role group:: Roles that go together,
+such as an action
+and the place it acts on,
+kept apart from another action
+and its place.
+Property set:: The definition of a role itself:
+the broader role it is a kind of,
+and whether it is transitive.
+
+In the starter set,
+_Author_ has one necessary set,
+which contains _Model concept_
+and `+∃ (Part of) → [STAMP]+`:
+every author is a model concept,
+and is part of some STAMP.
+_Module_, _Path_,
+_Status value_
+and _Time_ are stated the same way.
+
+_Part of_ is a role,
+so its stated definition is a property set that contains _Role type_
+and _Transitive Feature_:
+Part of is a kind of role type,
+and a part of a part is a part of the whole.
+A role takes its place in the hierarchy from the broader role its
+property set names,
+not from a necessary set.
+
+.The inferred and stated definitions of Author.
+image::{adoc}/network.ike.guides/komet/images/definitions-author.png["The Axiom section of the Concept window for Author. Above, the inferred definition, marked read-only with a lock; below, the stated definition. Each starts with Author, and beneath it a necessary set containing Model concept and the role Part of with the value STAMP."]
+
+== Primitive and sufficiently defined concepts
+
+A concept
+whose definition has only necessary sets is primitive:
+what it states is true of it,
+but is not enough to recognise one.
+_Author_ is primitive.
+A concept
+with a sufficient set is sufficiently defined:
+anything its sufficient set is true of is a kind of it,
+even if that thing's definition never names it.
+
+Suppose you add a concept
+whose sufficient set contains _Model concept_
+and `+∃ (Part of) → [STAMP]+`.
+When the reasoner runs,
+_Author_, _Module_,
+_Path_, _Status value_
+and _Time_ become kinds of it,
+though none of their definitions names it.
+
+In a definition,
+each concept shows a mark before its identicon,
+read from its inferred definition:
+≡ for _Sufficiently defined_,
+⊑ for _Primitive_,
+and ⊤ for _Taxonomy root_,
+a concept
+with no parents.
+Point at a mark to read its name.
+To hide the marks,
+clear *Definition status* on the *Components* page of *Settings*.
+
+== Seeing a concept's two definitions
+
+Open the concept in a Concept window,
+as xref:komet-getting-started[Getting started with Komet] shows.
+Its *Axiom* section contains both definitions:
+
+EL++ Inferred terminological axioms:: The inferred definition,
+on top,
+marked _READ-ONLY_
+with a lock,
+because only the reasoner writes it.
+It names the concept's nearest inferred parents.
+EL++ Stated terminological axioms:: The stated definition,
+below it.
+You can change it in place;
+see xref:komet-actions[Actions in menus and in the assistant].
+A change makes a new version of the definition,
+and the version before it is superseded,
+not retired.
+
+Rest the pointer on a concept in either definition,
+and that concept's own stated definition opens beneath it.
+Its pin button,
+_Keep open_,
+keeps it there,
+and Esc closes it.
+A concept you have just made has a stated definition only,
+until the reasoner runs.
+
+.Part of is a role, defined by a property set; resting on Role type shows that concept's own definition.
+image::{adoc}/network.ike.guides/komet/images/definitions-part-of.png["The Axiom section of the Concept window for Part of: the inferred definition, a necessary set containing Role type, and the stated definition, a property set containing Role type and Transitive Feature. Beneath the stated Role type chip, a pop-up kept open shows Role type's own stated definition, a necessary set containing Role."]
+
+== Running the reasoner
+
+A knowledge base made from a knowledge set comes
+with its inferred definitions,
+because the reasoner ran
+when it was assembled;
+see xref:komet-knowledge-sets[Knowledge sets].
+After you change stated definitions,
+run it again:
+
+. In the journal's sidebar,
+choose *Reasoner*.
+. In the *Reasoner Results* tab,
+open the menu at the upper left,
+beside _Reasoner_.
+. Choose *Run reasoner*.
+
+Komet shows each step,
+such as _Step 2 of 4: Computing inferences_,
+then _Reasoner run complete in_
+and the time taken;
+*Cancel Reasoner* stops the run.
+Run it again from the same journal,
+and Komet first asks to run it on only what has changed;
+choose *OK*.
+If nothing has changed,
+it says _No edits to process._
+and asks _Run full reasoner?_.
+
+The reasoner reads stated definitions through the tray's view,
+the journal's view
+unless you change it under *Coordinates* in the same menu.
+It reads only those that view reads as active,
+and reasons
+with each exactly as stated;
+it never changes a stated definition.
+A concept
+with no stated definition gets no inferred one.
+
+What it infers is written at once,
+as new versions
+with the reasoner as their author,
+so nothing waits for you to publish it:
+each concept's inferred definition,
+its inferred parents
+and children,
+and the concepts it found equivalent.
+The tab then shows _Concept set size:_
+with the number of concepts it read,
+and counts the sets of equivalent concepts under _Equivalencies_
+and the concepts
+whose inferred definition changed under _Inferred changes_,
+or says _none_.
+
+.The Reasoner tray after the reasoner has run on the starter set.
+image::{adoc}/network.ike.guides/komet/images/definitions-reasoner-results.png["The Reasoner tray with the tabs Reasoner Results, Activity and Completions. Reasoner Results shows the menu button and the label Reasoner, then Concept set size: 1,977, Cycles: none, Orphans: none, Equivalencies: none and Inferred changes: none, and the Stamp, Logic and Edit coordinates of the run."]

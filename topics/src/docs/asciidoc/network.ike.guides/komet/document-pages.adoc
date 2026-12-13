@@ -1,0 +1,220 @@
+// komet-document-pages
+// Topic: An IKE Document on pages
+// Type: task
+// Status: draft
+:topic-id: komet-document-pages
+:topic-type: task
+:topic-status: draft
+:topic-keywords: Typst, PDF, printing, running head, folio, abstract, margins, roman numerals
+:topic-summary: See an IKE Document on pages as it prints, set its page layout, and print it to PDF.
+:description: See an IKE Document on pages as it prints, set its page layout, and print it to PDF.
+
+[[komet-document-pages]]
+= An IKE Document on pages
+
+The *Page layout* view shows a document on pages,
+as *Print to PDF…* prints it.
+Both follow Typst,
+a typesetter installed on your computer,
+which sets the document
+with the documents it includes.
+For the card's other controls,
+see xref:komet-stamped-document[The IKE Document card].
+
+== See the document on pages
+
+Choose *Page layout* in the card's toolbar,
+and scroll:
+the pages stand one under another.
+
+The pages appear at once,
+with Komet's own line breaks,
+and settle on Typst's,
+which are the PDF's,
+when Typst answers.
+Until then the footer shows _settling…_,
+and the page count ends
+with _estimated_.
+If Typst cannot lay the pages out,
+they keep Komet's layout
+and the status line says why.
+
+The footer names the page you are reading,
+as in _Page 3 of 12_.
+With the *Stamps* layer on,
+each block's STAMPs stand in the right margin;
+the PDF prints none.
+In a journal of its own,
+*Two pages* on the toolbar stands the pages two to a row,
+as a book lies open;
+*One page* puts them back.
+
+See also xref:komet-document-editing[Editing an IKE Document]
+and xref:komet-document-tables[Tables].
+
+.The Page layout view, at the break between two pages.
+image::{adoc}/network.ike.guides/komet/images/document-pages-page-layout.png["An IKE Document card in the Page layout view. The foot of page 2 shows its page number; the top of page 3 carries a running head with the document's title, Planning a patient's discharge home, at the left and the section, After the patient is home, at the right, over a thin rule. The card's footer reads Page 2 of 3."]
+
+== What each page carries
+
+Running head:: The document's title at the left
+and the section the page begins in at the right,
+over a rule.
+A page on
+which the title,
+a list
+or a top-level section begins has no running head.
+Page number:: Centered in the footer,
+unless the page settings put it elsewhere.
+A number set in the header drops to the foot of a page
+with no running head.
+
+== Choose the page size, margins and theme
+
+The card keeps one set of page settings,
+which the Page layout
+and the PDF both follow.
+
+. Show the document in the *Reading*
+or *Source* view.
+. Move the pointer to the document's lower right corner,
+and choose *Expand*,
+the button of four corner brackets that appears there.
+. In the bar at the top,
+choose *Preferences*,
+and choose from the form at the right.
+. Choose *Close*.
+
+Page size:: Letter, A4
+or Legal paper;
+Letter until you change it.
+Orientation:: Portrait or landscape.
+Margins:: Half an inch,
+an inch
+or an inch
+and a half on every edge;
+an inch
+until you change it.
+Theme:: The manuscript theme,
+a serif face at 12 points,
+until you change it;
+or the default theme,
+a sans-serif face at 11 points.
+Running head:: Shown or hidden.
+Page numbers:: Centered in the footer,
+at the right of the footer,
+at the right of the header,
+or none.
+
+// FIGURE komet-document-pages-preferences: not taken: the settings form in Komet 26.1213.949 shows its choices with their letters spaced apart; take it once that is fixed
+
+== The front of a document
+
+A document has front matter
+when it has an abstract
+with text after it,
+or when its header asks for a list that has entries:
+`:toc:` for the contents,
+`:list-of-figures:` or `:list-of-tables:`.
+Without front matter,
+the title stands at the top of page 1,
+with the text beneath.
+
+With front matter,
+the title stands on a title page of its own,
+which counts as page i
+and shows no number.
+Each list starts a new page,
+headed _Contents_,
+_Figures_ or _Tables_,
+and each entry ends
+with its page number.
+Click an entry in the Page layout to go to its page;
+in the PDF the entry is a link.
+The pages after the title page are numbered ii,
+iii and onward,
+and the text starts on a new page,
+page 1.
+The footer gives the number a page prints
+and its place among all the pages,
+as in _Page iii,
+3 of 196_
+or _Title page,
+1 of 196_.
+
+Beneath the title stand the author
+and the date the header names,
+with `:author:`
+and `:revdate:`
+or in the lines under the title.
+A header
+with an author
+and no date is given the day its text was last committed.
+
+To put an abstract on the title page,
+write it before the first section,
+as a paragraph
+or an open block
+with AsciiDoc's abstract style:
+
+[source,asciidoc]
+----
+[abstract]
+--
+We propose one way to record a decision, so that a second reader can check it.
+--
+----
+
+It is printed beneath the title,
+the author
+and the date,
+with no label,
+and what the title page has no room for runs on to the next pages,
+before the lists.
+
+.A title page with an abstract. It prints no page number; the card's footer calls it the title page.
+image::{adoc}/network.ike.guides/komet/images/document-pages-title-page.png["The first page of a document in the Page layout view: the title, the author and the date centred, and a two-sentence abstract beneath them. The card's footer reads Title page, 1 of 3."]
+
+== Go to a page
+
+. Choose *More › Go to page…*.
+The card shows the Page layout.
+. The _Go to page_ dialog names the pages there are,
+such as _Page i to xiii,
+then 1 to 183_.
+Type the number as the page prints it,
+such as `12`
+or `iii`,
+and choose *OK*.
+
+For a number the document has no page for,
+the status line says _Not a page of this document_.
+
+== Print to PDF
+
+. Choose *More › Print to PDF…*.
+. In the _Save the document as a PDF_ dialog,
+Komet offers the document's name
+with `.pdf`.
+Choose where to save it.
+
+The status line says _Saved_
+with the file's path,
+and the PDF opens in your PDF reader.
+If Typst finds a fault,
+the status line gives its words after _typst compile failed:_,
+and an earlier PDF of that name stays as it was.
+
+Print to PDF needs Typst installed
+where your login shell
+or the usual folders find it.
+Without it,
+the status line says _typst is not installed
+where this process,
+your login shell
+or the usual folders can find it;
+brew install typst,
+then try again._
+
+A conversation in the Komet Assistant has pages of its own:
+see xref:komet-assistant[The Komet Assistant card].

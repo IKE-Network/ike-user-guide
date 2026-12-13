@@ -1,0 +1,202 @@
+// dashboard-komet-versions
+// Topic: Komet versions on this computer
+// Type: task
+// Status: draft
+:topic-id: dashboard-komet-versions
+:topic-type: task
+:topic-status: draft
+:topic-keywords: install, Install from a folder, Move to Trash, Running list, Quit, terminate signal, release notes
+:topic-summary: See every Komet installed and running, install a newer Komet or one built here, move older ones to the Trash, and ask a running Komet to quit.
+:description: See every Komet installed and running, install a newer Komet or one built here, move older ones to the Trash, and ask a running Komet to quit.
+
+[[dashboard-komet-versions]]
+= Komet versions on this computer
+
+The *Komet* view lists the Komets running on this computer
+and every Komet installed on it.
+Choose *Komet* in the switch at the top of the window.
+To open a knowledge base in one of them,
+see xref:dashboard-opening-komet[Opening a knowledge base in Komet].
+
+// FIGURE: dashboard-komet-versions-view
+
+== The Komets installed
+
+The list at the left names each Komet by its version,
+newest first.
+A version may be marked _newest_,
+_built on this computer_,
+_set for some_
+when a knowledge base is set to open in it,
+or _running_.
+Knowledge bases open in the newest Komet from a release
+unless they are set to another.
+
+Choose a Komet to see
+where it is
+and what it is used for.
+Its detail also has:
+
+*Open*:: Opens a knowledge base once in this Komet,
+without changing
+which Komet it is set to.
+*Show in Finder*:: Shows the Komet in the Finder.
+*Knowledge bases*:: Those set to open in it,
+under _Set to open in it_,
+and those no other installed Komet can open,
+under _Only it can open_.
+*What changed*:: The release notes of this version,
+with each change linked.
+
+On Windows the window says File Explorer for the Finder
+and Recycle Bin for the Trash.
+
+== Getting a newer Komet
+
+The dashboard looks for a newer Komet
+when it starts,
+every hour,
+and when you click *↻*.
+When there is one,
+the switch reads _Komet · new_.
+
+. Click *Install* beside _Komet <version> is available_,
+above the list,
+or *Install Komet <version>* in xref:dashboard-notices[Notices].
+. A row above the footer shows the download,
+with *Cancel*.
+. The footer says _Installed Komet <version> in <folder>_.
+
+A new Komet comes from Nexus,
+or from GitHub
+when Nexus has none,
+and is checked against the checksum its source publishes.
+The Komets you have stay installed beside it.
+
+== Installing a Komet built on this computer
+
+. Click *Install from a folder…*,
+below the list.
+. Choose the folder of the Komet itself,
+with `bin/launchKomet`
+and `bin/java` in it,
+or the working set that built it.
+. The dashboard copies it beside the other Komets,
+as `komet-<version>`.
+Its version is the one the folder records,
+or else the time it was built.
+
+A later build in that folder does not change the copy.
+The footer says why a folder is refused,
+and nothing is copied then.
+
+The Komet is marked _built on this computer_
+and is never the newest,
+however new its version.
+A knowledge base opens in it only
+when it is set to it,
+or when you open it from this Komet's detail.
+
+== Moving Komets to the Trash
+
+. Choose a Komet
+and click *Move to Trash…*.
+To move several,
+such as all the older ones,
+choose them together in the list
+and click *Move 3 Komets to the Trash…*,
+or press Command-Delete.
+. The dialog names them,
+and any knowledge bases set to open in them,
+which then open in the latest Komet.
+. Click *OK*.
+
+Your knowledge bases are not changed,
+and a Komet can be put back from the Trash.
+
+A Komet that is running is never moved:
+its button is dimmed,
+with _Quit this Komet first._
+
+When the Komets you move are the only ones
+that can open some knowledge base,
+the dialog warns _After this,
+no installed Komet can open_
+and names them.
+*Cancel* keeps the Komet they need;
+*OK* moves it all the same.
+
+== The Running list
+
+*Running*, above the list,
+shows every Komet that is running on this computer,
+whoever started it.
+The dashboard reads it again every five seconds.
+Each row has the folder the Komet has open,
+its version,
+when it started,
+the memory it claims,
+its process,
+the port of its UI driver
+when it was given one,
+and what it was started for.
+A driver port that nothing answers on has _no answer_ beside it.
+The words under *Started for* come from the `ike-dashboard` command;
+see xref:dashboard-command-line[The ike-dashboard command].
+
+Right-click a row for *Show the folder in Finder*,
+*Copy* and *Quit…*.
+On Windows,
+a Komet that the dashboard installed is not listed.
+
+== Quitting a Komet
+
+. Right-click the Komet's row
+and choose *Quit…*.
+. The dialog names the Komet by its version,
+folder and process,
+and says what it was started for,
+or that it may be a person's own.
+. Click *Quit*.
+Return chooses *Cancel*.
+
+// FIGURE: dashboard-komet-versions-quit
+
+The dashboard asks Komet to quit,
+as the Dock's Quit asks,
+and Komet runs its own Quit.
+It saves its journals
+and their windows
+and closes the knowledge base.
+Text typed into a form
+and not submitted is lost.
+The dashboard asks through macOS;
+on Windows,
+quit Komet in its own window.
+
+=== A Komet that does not answer
+
+A Komet that is showing a question in a window of its own quits
+when the question is answered.
+If it is still running after 30 seconds,
+the dashboard asks _Send the terminate signal to …?_
+
+The signal lets Komet close the knowledge base,
+so what is saved in it is kept.
+Komet does not run its own Quit then,
+so a journal made in that session is lost,
+with its windows.
+
+*A stack trace of Komet's threads, taken first*:: Writes what each of Komet's threads was doing,
+before the signal:
+_None_, _Beside Komet's logs_,
+_Beside the dashboard's logs_
+or _Beside both_.
+*Leave it running*:: Sends nothing;
+Return chooses it.
+*Send the terminate signal*:: Sends the signal.
+
+A last dialog says
+whether Komet ended,
+and where any stack trace is.
+The dashboard sends nothing stronger.

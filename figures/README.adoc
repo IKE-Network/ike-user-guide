@@ -1,0 +1,113 @@
+= The figures of the help books
+:toc:
+
+The pictures in the topics' `images` folder are taken from a real Komet, with no window on the screen, by the scripts in this folder.
+Take them again whenever Komet or the starter set changes what they show.
+
+== Where they came from
+
+[cols="1,3"]
+|===
+|Komet |26.1213.949, the released image built from checkpoint `main-20261213-094542` of the Komet working set
+|Knowledge base |The starter set's own knowledge base (`ike-starter-set/ike-kb/target/kb`), built from its checkpoint `main-20261213-134921`; no licensed terminology
+|Author |_Gretel_, one of the starter set's authors, signed in by `launch.sh`; the name appears in a few pictures
+|Sample documents |`samples/`: documents written for the pictures, committed in a repository of their own by a fictional author, _Robin Example_
+|Window |1440 by 900; each picture is cropped to the part it shows
+|===
+
+`document-editing-insert-menu.png` was taken from that Komet with the plugins of a change not yet released, which takes the mock blocks off the Insert menu; take it again from the first release that has the change.
+
+Pictures that could not be taken from this Komet are left out of the topics, with a comment where they belong (`// FIGURE <name>: not taken: ...`).
+
+=== Windows that open on a double-click
+
+The driver cannot double-click, and a double-click is how a search result or a navigator row opens in the standard Concept, Pattern or Semantic window.
+`capture.sh` reaches those windows by gestures it can make, and leaves nothing changed:
+
+Concept window:: `standard_concept` opens the search result in Komet's earlier concept window (*Populate concept*), inactivates it, opens it from its row in the *Unpublished changes* tray, which opens the standard window, discards the inactivation and closes the earlier window.
+Semantic window:: `fig_patterns_and_semantics_windows` changes a name in a Concept window's form, opens the changed description from its row in the tray, and discards the change.
+Pattern window:: The same figure opens the pattern from the Semantic window's _Pattern:_ link.
+
+The figures of a concept's history (`stamps-history.png`) and of the tray (`stamps-unpublished.png`) use the earlier concept window itself, since the standard window's *HISTORY* tab shows nothing yet.
+
+`definitions-reasoner-results.png` runs the reasoner, which writes inferred versions into the copy of the knowledge base, so it is taken last.
+
+== Taking them again
+
+. Start a Komet for the pictures. It needs a free driver port, which the script checks.
++
+[source,shell]
+----
+figures/launch.sh <work folder>
+----
++
+`launch.sh` copies the released Komet named by `KOMET_VERSION` into the work folder, compiles the Monocle fix (`monocle-fix.sh`) and puts Monocle on `javafx.graphics`, so Komet draws nothing on the screen.
+It also opens `javafx.scene` to the driver, which `set-hover` needs.
+It copies the knowledge base under `~/Solor/help-figures` (Komet opens knowledge bases only from there), signs in, and starts Komet with its built-in UI driver on `KOMET_DRIVER_PORT` (48741 unless set).
+. Take the pictures.
++
+[source,shell]
+----
+figures/capture.sh all            # every figure, in order
+figures/capture.sh <name> ...     # some of them; capture.sh list names them
+----
++
+Each figure sets up its own state, in a new journal where it needs one, and writes its PNG files into the topics' `images` folder, or into `FIGURES_OUT`.
+`all` starts the sample repository again, since annotations are commits in it.
+Run `all` on a Komet just started: some figures discard every unpublished change.
++
+When taking only some figures, name them in the order `capture.sh list` gives, on a Komet just started.
+`drive.sh doc-open` opens a file on the newest IKE Document card, so a figure run before the one that makes its journal opens its document on the wrong card.
+A discarded edit leaves _An earlier edit can be restored_ on every IKE Document card of that knowledge base, so a figure taken after one that discards may show that bar.
++
+Every sample says that its numbers are invented, and none is drawn from Komet's test models or the lab's design topics: the decision sample is a sore throat (`test-before-treating.adoc`), the benefit-risk sample two exercise programmes for knee pain (`knee-exercise.adoc`), the page-layout sample a note on planning a patient's discharge home (`going-home.adoc`), and the table sample a clinic's hours (`clinic-hours.adoc`).
+. Look at each picture before keeping it.
+The crops are fixed numbers, so a Komet whose windows have moved needs them changed.
+. Quit Komet and remove its copy of the knowledge base.
++
+[source,shell]
+----
+figures/stop.sh <work folder>
+----
++
+Only the Komet that `launch.sh` started, recorded by its process id and listening on the driver port, is stopped.
+
+== The scripts
+
+`launch.sh`, `stop.sh`:: Start and stop the Komet for the pictures.
+`monocle-fix.sh`:: Compiles the one Monocle class that JavaFX 27 needs changed: Monocle 21.0.2 lacks three methods JavaFX 27 calls, and a journal window fails to open without them.
+`drive.sh`:: Sends one command to Komet's UI driver and prints the reply.
+`capture.sh`:: Sets up each figure's state through `drive.sh` and takes its picture.
+`composite.swift`:: Draws menus, submenus and popovers, which are windows of their own, over the picture of the window they belong to, and crops the result.
+`samples/`:: The sample documents.
+
+== The driver's commands
+
+The driver is part of Komet (`komet-desktop`, `dev.ikm.komet.desktop.driver.UiDriver`).
+Windows are numbered as `windows` lists them; a selector is a CSS selector, `text=<label>` for the first control showing that text, and `@N` picks the Nth match, as `nodes` numbers them.
+
+[cols="2,3"]
+|===
+|`windows` |The open windows, with their titles, sizes and positions
+|`dump <w> [depth]` |A window's scene graph, with ids, style classes and texts
+|`find <w> <text>` |The controls whose label contains the text
+|`nodes <w> <selector>` |The nodes a selector matches, numbered, with their bounds
+|`fire <w> <selector>` |Fires a button or a node's action
+|`click <w> <selector>` |A click at the node's centre
+|`context <w> <selector>` |Asks the node for its context menu
+|`hover <w> <selector>` |Moves the mouse over the node, opening a submenu
+|`set-hover <w> <selector> true\|false` |Sets the node's hover state, which opens the navigator's row details and an axiom chip's definition
+|`texts <w> <text>` |The drawn texts containing the text, with their bounds and whether they show
+|`menu <w> <selector> <item>` |Chooses an item of a menu button's menu
+|`text <w> <selector> <text>` |Types into a text field
+|`key <w> <KEY>` |A key pressed and released at the window's focus
+|`rta-select <w> <selector> i o i o` |Selects text in a rich text area, from paragraph and offset to paragraph and offset
+|`scroll <w> <scroll pane> <0..1>` |Scrolls a scroll pane
+|`slider <w> <selector> <value>` |Sets a slider
+|`drag <w> <selector> x1 y1 x2 y2` |Drags, in fractions of the node's bounds
+|`snap <w> <png>` |A window's picture
+|`snap-node <w> <selector>[^N] <png>` |A node's picture, or its Nth ancestor's
+|`doc-open <file>` |Opens a file on the newest IKE Document card
+|`dialog <button>` |Presses a button of the dialog showing
+|`close <w>`, `quit` |Closes a window; quits Komet
+|===

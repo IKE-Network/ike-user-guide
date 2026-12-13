@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IKE User Guide
+  ══════════════
+
+  User help for the IKE applications, as a topic library with one
+  assembly module per book. Each book is built as one HTML page that
+  names nothing on the network, packed as the jar with the html
+  classifier (META-INF/help-html/<book id>.html, which the IKE Dashboard
+  opens in the browser), and as a Komet help book, the jar with the
+  komet-help classifier (META-INF/komet-help/<book id>/ with its
+  nav.adoc, the form Komet's Help menu reads).
+
+  Books:
+    using-komet      Using Komet
+    ike-dashboard    Using the IKE Dashboard
+
+  Build:
+    ./mvnw clean verify                            # every book, HTML
+    ./mvnw clean verify -pl using-komet -am        # one book
+    ./mvnw -q -pl topics process-sources           # line breaks + registry only
+
+  The figures are taken from a released Komet by the scripts under
+  figures/; figures/README.adoc says how to take them again.
+-->
+<project xmlns="http://maven.apache.org/POM/4.1.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0
+         http://maven.apache.org/xsd/maven-4.1.0.xsd"
+         root="true">
+    <modelVersion>4.1.0</modelVersion>
+
+    <parent>
+        <groupId>network.ike.platform</groupId>
+        <artifactId>ike-parent</artifactId>
+        <version>242</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>network.ike.guides</groupId>
+    <artifactId>ike-user-guide</artifactId>
+    <version>1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>IKE User Guide</name>
+    <description>
+        User help for the IKE applications: one topic library and one
+        assembly per book, built as HTML and packed as Komet help books.
+    </description>
+    <!-- The GitHub repository IKE-Network/ike-user-guide is not created
+         yet; it waits for KEC's word. -->
+    <url>https://github.com/IKE-Network/ike-user-guide</url>
+    <inceptionYear>2026</inceptionYear>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <organization>
+        <name>IKE Network</name>
+        <url>https://ike.network</url>
+    </organization>
+
+    <scm>
+        <connection>scm:git:https://github.com/IKE-Network/ike-user-guide.git</connection>
+        <developerConnection>scm:git:git@github.com:IKE-Network/ike-user-guide.git</developerConnection>
+        <url>https://github.com/IKE-Network/ike-user-guide</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <distributionManagement>
+        <repository>
+            <id>ike-releases</id>
+            <url>${deploy.release.url}</url>
+        </repository>
+        <snapshotRepository>
+            <id>ike-snapshots</id>
+            <url>${deploy.snapshot.url}</url>
+        </snapshotRepository>
+        <site>
+            <id>ike-site</id>
+            <url>${site.deploy.url}</url>
+        </site>
+    </distributionManagement>
+
+    <properties>
+        <!-- Where the books are published is not settled; nothing is
+             deployed from here until it is. -->
+        <site.deploy.url>https://ike.network/ike-user-guide/</site.deploy.url>
+        <ike.publishToCentral>false</ike.publishToCentral>
+        <!-- The published ike-parent skips every renderer unless asked;
+             the books render HTML by default so `./mvnw clean verify`
+             gives a readable book. PDF stays opt-in. -->
+        <ike.skip.html>false</ike.skip.html>
+    </properties>
+
+    <subprojects>
+        <subproject>topics</subproject>
+        <subproject>using-komet</subproject>
+        <subproject>ike-dashboard</subproject>
+    </subprojects>
+
+    <!-- What every book module does beyond rendering its HTML. A book sets
+         help.book.id, help.topics (its package of the topic library) and
+         pdf.source.document, and lists these plugins in its build. -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- The book's page must open with no network: an application
+                     copies it out of its class path and opens it in the browser.
+                     idoc sets the font icons, which load Font Awesome from a CDN;
+                     set softly here, a book's header can turn them off
+                     (:icons!:), as it turns off the web fonts (:webfonts!:). -->
+                <plugin>
+                    <groupId>network.ike.docs</groupId>
+                    <artifactId>ike-doc-maven-plugin</artifactId>
+                    <executions>
+                        <execution>
+                            <id>asciidoc</id>
+                            <configuration>
+                                <attributes>
+                                    <icons>font@</icons>
+                                </attributes>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>exec-maven-plugin</artifactId>
+                    <version>3.5.0</version>
+                    <executions>
+                        <!-- The Komet help book: each topic under its topic id,
+                             the contents file, and the figures, with their paths
+                             made relative to the book. -->
+                        <execution>
+                            <id>komet-help-book</id>
+                            <phase>prepare-package</phase>
+                            <goals>
+                                <goal>exec</goal>
+                            </goals>
+                            <configuration>
+                                <executable>sh</executable>
+                                <arguments>
+                                    <argument>${project.rootDirectory}/scripts/pack-help-book.sh</argument>
+                                    <argument>${help.topics}</argument>
+                                    <argument>${project.build.directory}/komet-help/META-INF/komet-help/${help.book.id}</argument>
+                                    <argument>${project.basedir}/src/main/help/nav.adoc</argument>
+                                </arguments>
+                            </configuration>
+                        </execution>
+                        <!-- The book's one HTML page, as an application carries
+                             it; refused if it loads anything from the network. -->
+                        <execution>
+                            <id>help-html-book</id>
+                            <phase>prepare-package</phase>
+                            <goals>
+                                <goal>exec</goal>
+                            </goals>
+                            <configuration>
+                                <executable>sh</executable>
+                                <arguments>
+                                    <argument>${project.rootDirectory}/scripts/pack-help-html.sh</argument>
+                                    <argument>${project.build.directory}/generated-docs/html/${pdf.source.document}.html</argument>
+                                    <argument>${project.build.directory}/help-html</argument>
+                                    <argument>${help.book.id}</argument>
+                                </arguments>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <executions>
+                        <!-- META-INF/komet-help/<book id>/, which Komet's Help
+                             menu reads -->
+                        <execution>
+                            <id>komet-help-jar</id>
+                            <phase>package</phase>
+                            <goals>
+                                <goal>jar</goal>
+                            </goals>
+                            <configuration>
+                                <classifier>komet-help</classifier>
+                                <classesDirectory>${project.build.directory}/komet-help</classesDirectory>
+                            </configuration>
+                        </execution>
+                        <!-- META-INF/help-html/<book id>.html, which the IKE
+                             Dashboard's Help menu opens in the browser -->
+                        <execution>
+                            <id>help-html-jar</id>
+                            <phase>package</phase>
+                            <goals>
+                                <goal>jar</goal>
+                            </goals>
+                            <configuration>
+                                <classifier>html</classifier>
+                                <classesDirectory>${project.build.directory}/help-html</classesDirectory>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+</project>

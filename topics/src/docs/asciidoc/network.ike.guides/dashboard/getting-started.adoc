@@ -1,0 +1,214 @@
+// dashboard-getting-started
+// Topic: Getting started with the IKE Dashboard
+// Type: task
+// Status: draft
+:topic-id: dashboard-getting-started
+:topic-type: task
+:topic-status: draft
+:topic-keywords: install, download page, SmartScreen, views, menus, Developer options, self-update
+:topic-summary: Install the IKE Dashboard on a Mac or on Windows, find your way around its window and menus, and let it keep itself up to date.
+:description: Install the IKE Dashboard on a Mac or on Windows, find your way around its window and menus, and let it keep itself up to date.
+
+[[dashboard-getting-started]]
+= Getting started with the IKE Dashboard
+
+The IKE Dashboard is one window for keeping Komet
+and your knowledge bases current.
+It installs Komet versions side by side,
+keeps the knowledge bases in `~/Solor` current
+with the versions on Nexus,
+and opens any knowledge base in any Komet you have installed.
+Each Komet it opens runs on its own,
+and keeps running
+when the Dashboard quits
+or updates itself.
+
+== Installing the Dashboard
+
+The download page,
+https://ike.network/dashboard, has an installer for a Mac
+with Apple silicon
+and one for 64-bit Windows.
+Each link fetches the newest version.
+
+On a Mac:
+
+. Open the downloaded `IKE-Dashboard-osx-aarch64.pkg`
+and follow the installer.
+It puts *IKE Dashboard* in your Applications folder
+and makes you its owner,
+so it can update itself.
+. Open *IKE Dashboard* from your Applications folder.
+
+The installer is signed
+and notarized,
+so macOS opens it
+without a warning.
+
+On Windows:
+
+. Open the downloaded `IKE-Dashboard-windows-x86_64.msi`
+and follow the installer.
+It installs the Dashboard for you alone,
+with no administrator password,
+adds it to the Start menu under *IKE Network*,
+and puts a shortcut on the desktop.
+. Open *IKE Dashboard* from the Start menu.
+
+The Windows installer is not signed yet,
+so Windows SmartScreen may say _Windows protected your PC_.
+Choose *More info*,
+then *Run anyway*.
+
+== The first screen
+
+The Dashboard opens on *Notices*:
+one card for each thing its checks found that needs your attention,
+the most urgent first.
+Each card offers the action that deals
+with it,
+and *Dismiss*.
+With no cards it says _Nothing needs your attention._,
+or, before you have a knowledge base,
+_No knowledge bases downloaded.
+Get one from Nexus to begin._
+See xref:dashboard-notices[Notices].
+
+// FIGURE: dashboard-getting-started-first-screen
+
+The Dashboard makes its checks
+when it starts
+and every hour.
+*↻*, at the top right of every view,
+makes them at once.
+
+== The views
+
+One switch across the top of the window chooses the view:
+
+Knowledge Bases:: The knowledge bases in `~/Solor`,
+in a list you can search
+and sort by *Name*
+or *Recent*,
+with the chosen one's detail beside it.
+*Get from Nexus…*,
+under the list,
+opens the *Knowledge bases on Nexus* window,
+where you download another.
+See xref:dashboard-knowledge-bases[Knowledge bases and the Nexus window]
+and xref:dashboard-opening-komet[Opening a knowledge base in Komet].
+Projects:: The projects that build knowledge bases,
+kept apart from the knowledge bases Komet opens.
+See xref:dashboard-projects[Projects that build knowledge bases].
+Komet:: The Komets running on this computer,
+under *Running*,
+and the Komet versions installed.
+The switch reads _Komet · new_
+when a newer Komet is available.
+See xref:dashboard-komet-versions[Komet versions on this computer].
+Service:: For developers:
+it runs a tinkar-service build on a knowledge base on this computer.
+Notices:: The first screen.
+The switch counts the notices,
+and those at risk,
+as in _Notices · 3 (1 at risk)_.
+
+At the foot of the window,
+a status line says what the Dashboard last did,
+such as _all up to date_.
+*Show last log*,
+beside it,
+opens the log of the Komet last started.
+Above it,
+each download,
+upgrade or install under way has a row
+with a bar
+and *Cancel*.
+
+== The menus
+
+The Dashboard has the menus every IKE desktop application has:
+*File*, *Edit*,
+*Window* and *Help*.
+On a Mac they are in the menu bar at the top of the screen,
+and the *IKE Dashboard* menu beside them has *About IKE Dashboard*
+and *Quit IKE Dashboard*.
+On Windows they are at the top of the window,
+with *Quit* in *File*
+and *About IKE Dashboard* in *Help*.
+
+File:: *Close Window*.
+Edit:: *Undo*, *Redo*,
+*Cut*, *Copy*,
+*Paste* and *Select All*,
+for the text field that has the focus.
+Window:: *Minimize*, *Zoom*,
+*Move & Resize*
+and the other commands that size
+and place the window.
+
+*About IKE Dashboard* shows the version you are running
+and when it was built.
+There is no *Settings…*.
+
+== Developer options and other settings
+
+*Developer options*,
+a check box under the list of installed Komets in the *Komet* view,
+is for people
+who develop Komet.
+With it on,
+the Open row of each knowledge base offers *with the UI driver*,
+which starts Komet
+with its UI driver,
+on a port that only programs on this computer can reach.
+The Dashboard keeps this setting,
+as it keeps your choice of *Name*
+or *Recent*.
+It also keeps the choices you make in its views,
+such as the Komet a knowledge base opens in.
+
+// FIGURE: dashboard-getting-started-developer-options
+
+== Keeping the Dashboard up to date
+
+The installed Dashboard asks Nexus for a newer version of itself
+when it starts
+and every hour.
+When there is one,
+*Notices* shows _IKE Dashboard <version> is available_.
+
+. Choose *Update
+and restart* on that card.
+The new version downloads in a row at the foot of the window,
+which you can *Cancel*;
+a later try continues
+where it stopped.
+. The Dashboard checks the download,
+waits until nothing else is being downloaded
+or upgraded,
+quits, and starts again as the new version.
+The previous version is kept
+until the new one has started.
+
+// FIGURE: dashboard-getting-started-update-card
+
+Where you cannot make changes in the Dashboard's folder,
+the new version goes in another folder,
+which the card names.
+
+On a Mac,
+a Dashboard opened straight from
+where it was downloaded runs from a temporary read-only copy,
+and cannot update itself.
+*Notices* then shows _Move the IKE Dashboard
+into your Applications folder_,
+and *Move
+and restart* moves it into the Applications folder of your home folder
+and starts it there.
+
+== Where to go next
+
+* xref:dashboard-knowledge-base-copies[Upgrading, copying and removing a knowledge base]
+* xref:dashboard-change-sets[Change sets and their repositories]
+* xref:dashboard-command-line[The ike-dashboard command]

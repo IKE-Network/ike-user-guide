@@ -1,0 +1,207 @@
+// komet-document-editing
+// Topic: Editing an IKE Document
+// Type: task
+// Status: draft
+:topic-id: komet-document-editing
+:topic-type: task
+:topic-status: draft
+:topic-keywords: right-click menu, Insert menu, new block, delete block, admonition, sentence, undo
+:topic-summary: Change an IKE Document where you read it: insert, edit and delete blocks, mark words, and save or discard your edits.
+:description: Change an IKE Document where you read it: insert, edit and delete blocks, mark words, and save or discard your edits.
+
+[[komet-document-editing]]
+= Editing an IKE Document
+
+You change an IKE Document
+where you read it,
+from one right-click menu that is the same in the Source,
+Reading and Page layout views.
+Every change is a pending edit,
+which the bar at the foot of the card offers to commit,
+save or discard.
+Marking words,
+editing a block's text,
+and committing are in
+xref:komet-stamped-document[The IKE Document card].
+
+== The right-click menu
+
+Right-click a block.
+The menu's groups,
+from the top:
+
+Affirm…, Refute…, Comment…, Retract…, Bookmark…:: See xref:komet-document-annotations[Annotating an IKE Document]
+and xref:komet-side-panel[The side panel and bookmarks].
+Edit block, Delete block…:: Act on the block your selection starts in.
+Greyed out
+when the selection is in no block you can edit,
+or while a block is open.
+Insert, Format:: Add a block after this one,
+or mark the selected words.
+Fold, Layers:: How the document is shown.
+Reading, Source, Page layout, Graph:: Switch the card to that view;
+the one you are in is checked.
+Show history, Print to PDF…, Sign annotations:: The history of the selected lines,
+the printed document,
+and whether your annotations are signed.
+
+*Edit block* opens the block in the Reading view,
+switching the card there from Source
+or Page layout.
+One block is open at a time:
+choosing another says _Finish the edit in progress first:
+Save or Cancel it._
+A block that Komet draws,
+such as a decision tree
+or an ANF statement,
+is edited as its text:
+choose *Edit block*,
+or double-click the drawing in the Reading view.
+
+In an open block,
+the bar of marks stands above *Save*,
+and a right-click offers the same marks
+and *Cancel edit*.
+Typing `+*+`,
+`+_+`, `+`+`
+or `+#+` over selected words puts that mark around them.
+Lines you leave as they were keep the STAMP of the commit
+that wrote them.
+
+== Adding a block
+
+. Select a line of the block the new one should follow.
+In a new document,
+which has only its title,
+the block goes after the title.
+. Right-click and choose *Insert*,
+then the kind of block.
+
+.The Insert menu, on a block's right-click menu.
+image::{adoc}/network.ike.guides/komet/images/document-editing-insert-menu.png["A document's right-click menu in the Reading view with Insert open, listing Paragraph, Listing, Literal, Admonition and Include Document…, then, below a line, Komet's own blocks from Decision tree to Koncept definition."]
+
+Komet adds the block to your pending edit,
+and the status line says so,
+as in _Pending:
+a paragraph of 1 line added;
+uncommitted until you commit the document in git._
+Most new blocks open for editing at once,
+with text to write over:
+a paragraph starts as _Text._
+Write yours
+and choose *Save*.
+*Cancel* leaves the block as it was added;
+*Delete block…* takes it out.
+
+.A new paragraph, open for editing.
+image::{adoc}/network.ike.guides/komet/images/document-editing-new-paragraph.png["A paragraph open for editing beneath the first one, showing the word Text., a row of mark buttons, B, I, U, S, backtick, # and Link, and Save and Cancel with the note that saved edits stay uncommitted until the document is committed in git."]
+
+The *Insert* menu offers:
+
+Paragraph, Listing, Literal:: A paragraph,
+a listing between `----` lines,
+or a literal block between `....` lines.
+Admonition:: *Note*, *Tip*,
+*Important*, *Warning*
+or *Caution*:
+a paragraph led by its label,
+as `NOTE: Text.`.
+Include Document…:: A line that shows another document in its place;
+see xref:komet-stamped-document[The IKE Document card].
+Komet's own blocks:: Below a line:
+*Decision tree*,
+*Graphlet model*,
+*Tornado*, *Complex concept*,
+*ANF statement*,
+*Calculator*, *Calculation*,
+*Value tree*,
+*Effects table*,
+*Forest plot*,
+*Koncept tree*
+and *Koncept definition*.
+Each starts as a small example,
+opened as its text for you to change;
+a *Decision tree*
+or *Tornado* added to a document that has a graphlet model draws
+that model at once instead.
+See xref:komet-decision-blocks[Decision tree blocks],
+xref:komet-calculator-blocks[Calculator blocks]
+and xref:komet-benefit-risk-blocks[Benefit-risk blocks].
+
+The menu adds no heading,
+list, table
+or image.
+
+== Deleting a block
+
+. Select a line of the block,
+right-click and choose *Delete block…*.
+. Komet asks,
+as in _Delete this paragraph of 3 lines?_,
+and says the block leaves the document as your pending edit.
+Choose *OK*.
+
+*Commit* records the removal in git,
+and *Discard…* brings the block back.
+Emptying a block in its editor does not delete it:
+*Save* says _A block keeps at least one line;
+removing a block is not an edit of its text._
+
+== Editing a sentence in the Graph view
+
+The Graph view has a shorter right-click menu of its own.
+Its *Edit block*,
+or a double-click on a block's row,
+opens the block in the Reading view.
+
+In *Elements* mode,
+the sentences the knowledge base contains for a paragraph are rows of their own
+while *Sentences in Elements mode*,
+in the toolbar's Layer menu,
+is checked.
+
+. Right-click a sentence's row
+and choose *Edit sentence…*.
+. Type the sentence's new words
+and choose *OK*.
+
+Only the lines the new words change are rewritten.
+To take a sentence out,
+edit its block.
+
+== Taking a change back
+
+No command steps back through saved edits one at a time.
+Instead:
+
+* In an open block,
+*Cancel* or Esc closes it
+without saving.
+With changes made,
+the first Esc says _Esc again discards your changes;
+Save keeps them._
+and a second discards them.
+* Once saved,
+*Discard…* in the bar at the foot of the card takes back the document's pending edit,
+and *Restore as pending* brings it back.
+
+The *Edit* menu of Komet's menu bar has *Undo*,
+*Redo*, *Cut*,
+*Copy*, *Paste*
+and *Select All* for the text field that has the focus,
+such as the find bar
+or the commit message.
+It does not act on the document's text.
+
+== When a change is refused
+
+While someone else's edit of the document is pending,
+Komet refuses yours
+and the status line names
+whose edit is in the way;
+it is committed
+or discarded first.
+A save that is refused
+or fails leaves the block open,
+with the reason after _Edit not saved:_
+on the status line.

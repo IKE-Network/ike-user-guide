@@ -1,0 +1,81 @@
+# Assembly registry — IKE User Guide topic library
+assemblies:
+  - id: using-komet
+    file: using-komet.adoc
+    title: "Using Komet"
+    description: >
+      The help for Komet's users: getting started, the building blocks,
+      IKE Documents, decision blocks, concept sets and clauses,
+      the Komet Assistant, and knowledge bases.
+    sections:
+      - heading: "Getting started with Komet"
+        topic-refs:
+          - komet-getting-started
+      - heading: "The building blocks"
+        topic-refs:
+          - komet-concepts
+          - komet-patterns-and-semantics
+          - komet-stamps
+          - komet-views
+          - komet-definitions
+          - komet-navigation
+      - heading: "IKE Documents"
+        topic-refs:
+          - komet-stamped-document
+          - komet-opening-a-document
+          - komet-side-panel
+          - komet-document-editing
+          - komet-document-pages
+          - komet-document-tables
+          - komet-document-annotations
+      - heading: "Decision blocks"
+        topic-refs:
+          - komet-decision-blocks
+          - komet-calculator-blocks
+          - komet-benefit-risk-blocks
+      - heading: "Concepts and sets"
+        topic-refs:
+          - komet-concept-sets
+          - komet-complex-clauses
+      - heading: "The Komet Assistant"
+        topic-refs:
+          - komet-assistant
+          - komet-instruction-editor
+          - komet-rules
+          - komet-actions
+      - heading: "Knowledge bases"
+        topic-refs:
+          - komet-knowledge-base-composition
+          - komet-kinds-of-data
+          - komet-stores
+          - komet-knowledge-sets
+          - komet-trash
+  - id: ike-dashboard
+    file: ike-dashboard.adoc
+    title: "Using the IKE Dashboard"
+    description: >
+      The help for the IKE Dashboard's users: its window, Notices,
+      knowledge bases and their folders, opening Komet, Komet versions,
+      change sets, projects, and the ike-dashboard command.
+    sections:
+      - heading: "Getting started with the IKE Dashboard"
+        topic-refs:
+          - dashboard-getting-started
+      - heading: "Notices"
+        topic-refs:
+          - dashboard-notices
+      - heading: "Knowledge bases"
+        topic-refs:
+          - dashboard-knowledge-bases
+          - dashboard-opening-komet
+          - dashboard-knowledge-base-copies
+          - dashboard-change-sets
+      - heading: "Komet versions on this computer"
+        topic-refs:
+          - dashboard-komet-versions
+      - heading: "Projects that build knowledge bases"
+        topic-refs:
+          - dashboard-projects
+      - heading: "The ike-dashboard command"
+        topic-refs:
+          - dashboard-command-line

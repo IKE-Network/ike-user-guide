@@ -1,0 +1,181 @@
+// komet-navigation
+// Topic: Navigating the hierarchy
+// Type: task
+// Status: draft
+:topic-id: komet-navigation
+:topic-type: task
+:topic-status: draft
+:topic-keywords: Nextgen Navigator, parents, children, stated navigation, inferred navigation, root concept, Follow Window
+:topic-summary: Browse a knowledge base's concepts from the most general to the most specific, see each concept's parents and children, and choose the stated or the inferred hierarchy.
+:description: Browse a knowledge base's concepts from the most general to the most specific, see each concept's parents and children, and choose the stated or the inferred hierarchy.
+
+[[komet-navigation]]
+= Navigating the hierarchy
+
+The concepts of a knowledge base stand in a hierarchy,
+from the most general at the top to the most specific below.
+Each concept stands beneath its parents,
+the concepts it is a kind of,
+and above its children,
+the concepts that are kinds of it.
+A concept can have more than one parent.
+In the starter set,
+_Directed tree_,
+which also has the name _DiTree_,
+is a kind of _Tree_
+and a kind of _Directed graph_,
+and both of those are kinds of _Graph_.
+Moving through the hierarchy is called navigation.
+
+== Where the hierarchy comes from
+
+The hierarchy comes from the concepts' definitions;
+see xref:komet-definitions[Stated and inferred definitions].
+Komet keeps two hierarchies,
+each as semantics of its own pattern,
+with one semantic for each concept that names its parents
+and its children.
+
+Stated navigation:: Semantics of the _Stated Navigation Pattern_.
+A concept's parents are the concepts that a necessary set
+or a sufficient set of its stated definition contains.
+A role,
+such as _Part of_,
+stands under the broader role its property set names,
+here _Role type_.
+The stated navigation is worked out from the stated definitions
+when a knowledge base is made.
+Inferred navigation:: Semantics of the _Inferred Navigation Pattern_,
+written by the ELK reasoner each time you run it.
+The reasoner works out,
+from all the stated definitions together,
+every concept that each concept is a kind of,
+and records the nearest of them as its parents.
+So a concept can have inferred parents that its author never named,
+and a stated parent that is also an ancestor of another of its parents is left out.
+
+The reasoner reasons
+with each stated definition exactly as stated,
+and never changes one.
+It reads only the definitions the view reads as active,
+so a concept
+with no active stated definition has no place in the inferred hierarchy.
+Where its results change,
+running it again adds new versions of the inferred navigation,
+and the old versions stay;
+see xref:komet-stamps[STAMPs: every version and who made it].
+A concept you add,
+or whose stated definition you change,
+takes its new place in the inferred hierarchy
+when you next run the reasoner.
+
+== Choosing the stated or the inferred hierarchy
+
+A view decides
+which hierarchy you see;
+see xref:komet-views[Views: which versions a window shows].
+Komet starts
+with the inferred navigation.
+
+The navigator follows the view set in *View Options* on the Landing Page.
+To change it for one navigator alone:
+
+. Choose the filter button at the right end of the navigator's search box.
+. In the *View Options* it opens,
+under *NAVIGATOR*,
+choose *Stated Navigation Pattern*
+or *Inferred Navigation Pattern*.
+. Choose *APPLY*.
+
+.View Options for the navigator, with the NAVIGATOR pane open and the stated hierarchy chosen.
+image::{adoc}/network.ike.guides/komet/images/navigation-view-options.png["The Nextgen Navigator tray at the left, open down to Directed tree, and beside it a popup titled View Options, its NAVIGATOR pane open with two choices, Inferred Navigation Pattern and Stated Navigation Pattern, the second chosen; SORT BY, STATUS, TIME, MODULE and PATH below."]
+
+== The top of the hierarchy
+
+Every concept descends from one root concept,
+named _IKE root concept_ in the starter set.
+The navigator does not show the root itself,
+and opens on its children.
+In the starter set,
+the root's stated children are these three:
+
+Model concept:: The concepts a knowledge base uses to describe itself,
+such as _Author_,
+_Module_ and _Path_.
+Nothing:: The concept
+with no instances,
+a kind of every concept.
+When the reasoner finds a concept the same as _Nothing_,
+that concept's definition contradicts itself.
+Phenomenon:: What the knowledge base is about,
+such as _Health concept_
+and the concepts beneath it.
+
+== Browsing the tree
+
+. In a journal's sidebar,
+choose *Nextgen Navigator*,
+and then *Concepts* at the top of its tray.
+. Click the arrow before a concept to show its children,
+and click it again to hide them.
+A concept
+with no children shows a short dash in place of the arrow.
+. Double-click a concept to open it in a Concept window,
+or drag it onto the canvas.
+
+*Patterns*, beside *Concepts*,
+lists the knowledge base's patterns instead;
+see xref:komet-patterns-and-semantics[Patterns and semantics].
+
+Children are listed in order of their names,
+as the view names them.
+A green dot before a name marks a sufficiently defined concept;
+point at the name to read _Defined Concept_
+or _Primitive Concept_.
+Select a row,
+or rest the pointer on it,
+and the navigator marks the line from it up through its ancestors.
+As you scroll,
+the nearest ancestors of the top row stay pinned above the tree;
+click one to go back to it.
+
+.The navigator searched for Directed tree, and the tree open down to it.
+image::{adoc}/network.ike.guides/komet/images/navigation-tree.png["The Nextgen Navigator tray: Directed tree typed in the search box, and beneath it the matches, each under one of its parents, Directed graph and Tree among them; below, the tree open from Model concept through IKE base model concept, Graph and Directed graph to Directed tree, which is marked, with a small tree button at the right of its row."]
+
+=== Seeing all of a concept's parents
+
+The tree shows a concept under each of its parents in turn.
+A concept
+with more than one parent has a small tree button at the right of its row,
+_View alternate parents_.
+Choose it to list the concept's other parents in a box above the row.
+Choose a parent's name to show that parent's own ancestors above it,
+and choose it again to fold them.
+
+.Directed tree's other parent, Tree, in a box above its row, with Tree's own parent, Graph, shown above it.
+image::{adoc}/network.ike.guides/komet/images/navigation-alternate-parents.png["The Directed tree row in the navigator, highlighted, with a box above it listing Tree and, above Tree, its parent Graph, joined by a line, and a close button at the box's right."]
+
+== Finding a concept in the tree
+
+. Type in the navigator's search box,
+_Search_, and press Enter.
+Each result shows a concept
+with one of its parents above it,
+so a concept
+with two parents is listed twice.
+. Rest the pointer on a result.
+The tree opens down to the concept,
+under that parent,
+and marks it.
+
+You can also go to a concept from elsewhere:
+
+* Right-click a result in *Nextgen Search*,
+or a concept in a definition in a Concept window,
+and choose *Open in Concept Navigator*.
+* Drag a concept from *Nextgen Search* onto the *Nextgen Navigator* button.
+
+Turn on *Follow Window*,
+under the search box,
+and the tree goes to the concept of each Concept window
+that gets the focus.

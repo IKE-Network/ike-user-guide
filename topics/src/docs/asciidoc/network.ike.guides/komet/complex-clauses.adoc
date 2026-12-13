@@ -1,0 +1,206 @@
+// komet-complex-clauses
+// Topic: Complex concept clauses
+// Type: task
+// Status: draft
+:topic-id: komet-complex-clauses
+:topic-type: task
+:topic-status: draft
+:topic-keywords: CQL, explicate, evaluate, verdict, value set, STAMP
+:topic-summary: Write what a concept adds beyond its definition as one clause, see it as CQL, and evaluate it.
+:description: Write what a concept adds beyond its definition as one clause, see it as CQL, and evaluate it.
+
+[[komet-complex-clauses]]
+= Complex concept clauses
+
+A complex concept clause is what a concept adds
+that its definition cannot say,
+written as one expression that can be evaluated:
+an _or_,
+a _not_,
+a value compared
+with a threshold.
+It is kept on the concept it is about,
+beside its stated
+and inferred definitions;
+a concept has at most one.
+Each part of a clause is named by a concept of the starter set.
+
+You work
+with clauses in the *Complex Clause* card.
+For concept sets built from a specification,
+see xref:komet-concept-sets[The Concept Set Specification tool];
+for a decision point stated as a complex concept,
+see xref:komet-decision-blocks[Decision tree blocks].
+
+== Opening the card
+
+Add the card from the journal's *New* menu:
+choose *Complex Clause*.
+The card reads through its own view,
+set by the crosshair button at its top,
+whose tooltip is _Coordinates_:
+the view chooses the names shown
+and decides
+which concepts are kinds of which.
+
+The toolbar,
+from left to right:
+
+Concept UUID:: Type or paste any one of the concept's UUIDs here.
+While empty,
+it reads _Concept UUID_.
+Load:: Shows the concept's clause.
+Insert sample:: Starts a clause on the loaded concept.
+Explicate → CQL:: Writes the clause as CQL.
+Evaluate:: Decides whether the clause is met.
+Save clause:: Writes the clause into the knowledge base.
+
+The toolbar's last item shows _—_
+at first,
+then the card's messages
+and each verdict.
+
+== Loading a concept's clause
+
+. Type or paste the concept's UUID into the field.
+. Choose *Load*.
+
+The card says _Loaded clause_,
+and the tree at the left shows the latest version of the clause the
+card's view sees,
+each part beneath the part it belongs to.
+A row names an operator,
+such as _OR_,
+_Not_, _In value set_
+or _GREATER_OR_EQUAL_,
+or a part
+with its content,
+such as _Code:_
+with a concept's name,
+_Property: BMI determination.value_
+or _Quantity 40.0 kg/m2_.
+
+When *Load* loads no clause,
+it says why:
+
+_Enter a concept UUID_:: The field is empty.
+_Not a valid UUID_:: The text is not a UUID.
+_No concept with that UUID in this knowledge base_:: The card also clears what it showed,
+so no clause is saved on a concept the field does not name.
+_No clause on this concept — use "Insert sample" to start one_:: The concept is loaded
+and has no clause yet.
+_This knowledge base has no clause model: its starter set is older than the clause editor needs_:: The knowledge base keeps no clauses.
+
+== Starting a clause
+
+The card shows a clause's tree,
+but does not change its parts one by one.
+To start a clause,
+load the concept
+and choose *Insert sample*.
+The sample says that the concept is in the set of its own kinds,
+or that a BMI determination's value is at least 40 kg/m2.
+It replaces any clause shown,
+and the card says _Inserted sample clause (not yet saved)_.
+With no concept loaded,
+it says _Load a concept first_.
+
+== Reading a clause as CQL
+
+Choose *Explicate → CQL* to see the clause in CQL,
+the Clinical Quality Language,
+in the pane at the right.
+Each set the clause refers to comes first,
+as a `valueset` of a concept
+and every concept below it,
+written `+ECL{ << name }+`.
+Then one `define`,
+named after the loaded concept,
+states the clause.
+A concept is named by the description the card's view chooses,
+or by a UUID
+when it has none.
+
+// FIGURE komet-complex-clauses-sample: not taken: the Complex Clause card does not open in Komet 26.1213.949 (its module does not export its ui package)
+
+Loading a concept
+or inserting the sample empties the pane.
+When the clause cannot be written,
+the pane says _// Explication failed:_
+and why.
+
+== Evaluating a clause
+
+Choose *Evaluate*.
+The verdict is _MET_ in green,
+_NOT MET_ in red,
+or _INDETERMINATE_ in amber
+when the card cannot decide.
+The card decides each part about the loaded concept:
+
+In value set:: Tests the concept of its _Code:_
+part, or else the loaded concept:
+met when that concept is a kind of the set's concept
+under the card's view,
+otherwise not met.
+Exists:: Over a retrieve of a set's records,
+met when the loaded concept is a kind of the set's concept,
+otherwise not met;
+over anything else, indeterminate.
+Comparisons:: Two numbers written into the clause are compared.
+The card is given no recorded values,
+so a comparison that reads a property is indeterminate,
+as are counts,
+sums and ranges.
+AND:: Not met
+when any part is not met;
+otherwise indeterminate
+when any part is;
+otherwise met.
+OR:: Met when any part is met;
+otherwise indeterminate
+when any part is;
+otherwise not met.
+Not:: Swaps met
+and not met,
+and leaves indeterminate as it is.
+
+So a missing value makes its part indeterminate
+rather than not met.
+
+// FIGURE komet-complex-clauses-verdict: not taken: as above
+
+== Saving a clause
+
+Choose *Save clause*.
+The card says _Saved clause_,
+and the clause shown becomes a new version of the concept's one clause.
+It is written at once,
+and nothing waits to be published.
+It is recorded
+with the author _Author_,
+the module _Development module_
+and the path _Development path_,
+whatever your own are.
+
+With no clause shown,
+*Explicate → CQL*,
+*Evaluate* and *Save clause* say _Nothing to explicate_,
+_Nothing to evaluate_
+and _Nothing to save_.
+When a save fails,
+the card says _Save failed:_
+and why.
+
+== The Komet Assistant and clauses
+
+The Komet Assistant has no tools of its own for clauses:
+it does not build,
+explicate or evaluate one,
+and proposes no change to one.
+Asked for a concept's semantics,
+it lists the clause,
+its tree written out in the names of its parts,
+and it tells how the clause changed,
+as for any semantic.
+See xref:komet-assistant[The Komet Assistant card].

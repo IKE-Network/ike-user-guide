@@ -1,0 +1,75 @@
+= Planning a patient's discharge home
+Robin Example
+
+This note describes how a patient's return home is planned, carried out and followed up.
+It is a sample for the help pictures, and every detail in it is invented.
+
+== Before the day
+
+Each discharge starts from what the patient will need at home.
+The ward team asks the patient and their family what the home is like, so that nothing is a surprise.
+A need is noted when the patient cannot yet do something alone, when a medicine is new, or when the home has stairs.
+
+The team writes the needs into the discharge plan, with the person who will meet each one.
+The plan also names the family members the team expects to see, and the day they can come in.
+A plan that asks for more than one visit from a nurse each day is talked over with the community team before it is agreed.
+
+The family receives the plan two days ahead and says whether each part of it can be met at home.
+When a part cannot be met, the family says why, and the team decides whether to change the plan or the day.
+A need that falls to someone outside the ward, such as a pharmacy or a district nurse, is asked for at once.
+
+Before the day, the nurse reads the notes of the patient's stay.
+Each change to the patient's medicines is copied into the plan, so that the family can see what is new and what has stopped.
+The nurse also checks that the patient's own doctor has been told, and that a first appointment has been made.
+
+== On the day
+
+The day opens with a short talk, in which the nurse goes through the plan with the patient and whoever is taking them home.
+The nurse then gives each medicine on the list in the order of the plan.
+For each one, the nurse says what it is for, when it is taken, and what to do if a dose is missed.
+
+A medicine that is not yet ready is noted, and the pharmacy is asked to have it ready before the patient leaves.
+Questions are answered by the person who knows most, and the answer is written into the plan for the family to keep.
+Where an answer depends on a test result, the nurse finds the result too and says when it will be known.
+
+The patient walks with the physiotherapist from the bed to the door of the ward.
+Each step of the walk is watched, the stairs are tried, and the patient says how it felt.
+A step the patient finds hard is noted, with what will help at home instead.
+
+At the end of the morning the nurse reads the plan back to the patient, so that nothing in it is missed.
+The patient may change a detail of the plan, and the change is written in with the time it was made.
+The nurse does not give new advice at this point, only what the plan already says.
+
+== After the patient is home
+
+The ward telephones the patient within two days.
+The call asks how the first night went, whether the medicines are clear, and whether help came as planned.
+A problem raised more than once in the call is written once, with each time it came up.
+
+Each problem noted in the call says what happened, what the plan said, and how soon it needs to be put right.
+A problem that matters a great deal is passed to the patient's own doctor at once, the same day.
+A problem that matters little is still written down, so that the ward can see a pattern over many patients.
+
+The family answers any question the ward leaves with them, and their answer is kept with the plan.
+For each problem, the answer says what the family will do, by when, and who they will call if it gets worse.
+The nurse reads the answer and says whether each step is enough.
+
+The first appointment starts from the problems the call found, so that each is looked at again.
+A problem that has been solved is closed, with what solved it.
+A problem that has not been solved is raised again, and the appointment notes say so first.
+
+Once a year the ward reads the calls made to every patient sent home together.
+A problem that appears in many calls, even when each was solved, is named as a pattern of its own.
+The ward asks how it will keep the pattern from appearing again, rather than how it will solve each case.
+
+The yearly reading also counts what the calls cost.
+It notes how long each call took, how many patients were reached, and how many problems were found.
+A kind of discharge where few calls find problems may be called less often, and one where many do may be called sooner.
+
+The ward writes the yearly reading as a short letter to its staff.
+The letter names the patterns, thanks those who solved the problems they found, and says what will change next year.
+A copy of the letter is kept with the plans, so that new staff start from it.
+
+When a nurse moves to another ward, the plans and notes pass to the next nurse as they are.
+Nothing in them is rewritten, so that they show what each nurse knew at the time.
+The new nurse reads them before planning a first discharge, and asks the team about anything that is not clear.

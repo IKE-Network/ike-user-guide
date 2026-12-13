@@ -1,0 +1,209 @@
+// komet-document-annotations
+// Topic: Annotating an IKE Document
+// Type: task
+// Status: draft
+:topic-id: komet-document-annotations
+:topic-type: task
+:topic-status: draft
+:topic-keywords: comment, affirmation, refutation, retraction, review queue, signing, margin notes
+:topic-summary: Comment on, affirm, refute or retract lines of an IKE Document without changing them, and follow the review queue.
+:description: Comment on, affirm, refute or retract lines of an IKE Document without changing them, and follow the review queue.
+
+[[komet-document-annotations]]
+= Annotating an IKE Document
+
+An annotation records what you make of lines of a document
+without changing them.
+A comment takes no stance;
+an affirmation says you have reviewed the lines
+and stand behind them;
+a refutation says you have reviewed them
+and dispute them.
+Each is recorded as your own commit in the document's repository;
+Komet reads it back at once,
+and does not push it.
+
+For selecting lines,
+and for annotating a document saved only in this knowledge base
+or shared
+without its file,
+see xref:komet-stamped-document[The IKE Document card].
+
+== Recording an annotation
+
+. Select the lines you have reviewed,
+within one file:
+the document,
+or one document it includes.
+. Right-click the selection
+and choose *Affirm…*,
+*Refute…* or *Comment…*.
+
+Affirm…:: Recorded at once,
+with nothing to write.
+Comment…:: In the Reading view,
+a note opens in the right margin beside the selection
+and asks for _Your comment_.
+Enter records it,
+Shift-Enter starts a new line,
+and Esc discards it.
+Refute…:: The same note asks _Why do you dispute these lines?_
+and does not record empty:
+it says _A reason is needed_.
+
+.A comment being written in the right margin of the Reading view.
+image::{adoc}/network.ike.guides/komet/images/document-annotations-margin-note.png["A selected paragraph of an IKE Document with a note open in the right margin beside it, containing Say which version this applies to., and the hint Enter records, Esc discards."]
+
+In the Source view,
+the Page layout
+and the Graph,
+a dialog,
+*Comment on Lines*
+or *Refute Lines*,
+asks for the text instead
+and shows the commit Komet will write.
+Choose *Signed Commit*
+or *Unsigned Commit* to record it.
+
+The status line then says,
+for example,
+_Comment recorded as commit 1a2b3c4
+and read into the store._
+
+Only committed text is annotated:
+lines edited in Komet are left out
+until their edit is committed.
+When the file as last committed is not the text Komet has read,
+the status line asks you to _Materialize first_.
+
+A later affirmation
+or refutation of yours on a line replaces your earlier one;
+every comment stands.
+When the words of a line change,
+the annotations on its earlier words no longer stand.
+
+== Seeing annotations
+
+The *Layer* menu on the toolbar,
+and *Layers* on the right-click menu,
+turn on
+and off what annotations draw.
+
+Annotation marks:: On at first.
+In the Source view a line shows _✓_ in green
+when it is affirmed,
+_✗_ in red
+when anyone refutes it,
+and _…_
+when it has only comments.
+In the Reading view each block's right margin counts its lines,
+as _✓ 2/5_,
+_✗ 1_
+and _… 3_,
+or just _✓_
+when every line is affirmed;
+the text of a refuted line has a red wavy underline.
+The Graph view shows the mark on the line's row.
+Comments:: On at first.
+In the Reading view each comment,
+and each refutation that gives a reason,
+is a note in the right margin beside its lines:
+its STAMP's identicon
+and day,
+then its text,
+a refutation's in red.
+Point at a note to see
+who wrote it,
+as in _Comment by Robin Example · 2026-12-13_.
+Review queue:: Off at first.
+It underlines every committed line that no one has affirmed;
+a refuted line stays in it.
+In the Reading view each block's margin counts the lines still to review,
+as _◦ 4_.
+
+.An affirmed, a refuted and a commented block.
+image::{adoc}/network.ike.guides/komet/images/document-annotations-marks.png["Three paragraphs. The first has a green check mark in the right margin. The second has a red cross with the count 1, a red wavy underline under the refuted line, and a red note giving the reason. The third has an ellipsis mark and a note with a comment."]
+
+Hover over a line to see each annotation on it,
+with who made it,
+when, and its text,
+as in _✓ Affirmed by Robin Example on 2026-12-13 10:42_.
+A committed line
+with none says _Not yet affirmed._
+*Show history*,
+with lines selected,
+adds a tab that shows the same for each of them.
+
+== Withdrawing an annotation
+
+. Select a line the annotation covers.
+. Right-click and choose *Retract…*.
+. If the lines carry annotations from more than one commit,
+choose the one to withdraw.
+A retraction withdraws every annotation its commit recorded.
+. In the *Retract Annotation* dialog,
+type why you withdraw it;
+a reason is required.
+. Choose *Signed Commit*
+or *Unsigned Commit*.
+
+.Withdrawing an affirmation.
+image::{adoc}/network.ike.guides/komet/images/document-annotations-retract.png["The Retract Annotation dialog, asking whether to withdraw the annotation recorded as an Affirm commit, with the reason Affirmed too soon. typed and the buttons Signed Commit, Unsigned Commit and Cancel."]
+
+The retraction is a commit of its own.
+The line reads as it did before the annotation:
+its mark goes,
+and it is back in the review queue
+unless another affirmation stands on it.
+A judgment the withdrawn one had replaced does not come back.
+Hover still shows the withdrawn annotation,
+greyed, with
+who retracted it
+and when.
+The Graph view's menu has no *Retract…*:
+withdraw from another view.
+
+The Komet Assistant can prepare an annotation
+or a retraction for you;
+the card opens the same dialog,
+and nothing is recorded
+until you choose.
+See xref:komet-assistant[The Komet Assistant card].
+
+== Signing
+
+A signature lets an annotation be shown to be yours;
+the dialogs say _Signing (-S) gives the annotation non-repudiation._
+
+*Sign annotations*,
+at the foot of the right-click menu,
+is a standing choice for every affirmation,
+and for every comment
+and refutation written in the margin,
+whose note then says _signed_.
+It is the same choice as the *Sign* box at the bottom of the card,
+and the status line confirms it:
+_Your commits
+and annotations are signed._
+Until you choose,
+it follows
+whether your git is set to sign commits.
+In a dialog,
+*Signed Commit*
+and *Unsigned Commit* choose for that one commit.
+
+Komet writes the commit
+with git on your computer,
+so it is signed as your other commits are,
+with the key git is set up to use.
+If git cannot sign it,
+nothing is recorded,
+and the status line shows what git said.
+
+Komet shows a signed
+and an unsigned annotation alike:
+the marks,
+the notes
+and hover say nothing of a signature.
+The signature is part of the commit,
+in the document's repository.

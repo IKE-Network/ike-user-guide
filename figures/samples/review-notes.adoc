@@ -1,0 +1,10 @@
+= Notes on the starter set
+
+The starter set is the terminology that Komet itself names.
+It contains the concepts for authors, modules, paths and patterns.
+
+A knowledge base is made from the starter set by a build.
+Classification runs during that build, so the hierarchy is ready when the knowledge base opens.
+
+Each concept has a fully qualified name and a regular name.
+The fully qualified name ends with the set's semantic tag.

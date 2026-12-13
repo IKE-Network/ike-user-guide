@@ -1,0 +1,236 @@
+// komet-getting-started
+// Topic: Getting started with Komet
+// Type: task
+// Status: draft
+:topic-id: komet-getting-started
+:topic-type: task
+:topic-status: draft
+:topic-keywords: knowledge base, author, Landing Page, project journal, Nextgen Search, navigator, concept window
+:topic-summary: Open a knowledge base, sign in as one of its authors, make a project journal, and find and open your first concept.
+:description: Open a knowledge base, sign in as one of its authors, make a project journal, and find and open your first concept.
+
+[[komet-getting-started]]
+= Getting started with Komet
+
+Komet opens one knowledge base at a time,
+and you work in it as one of its authors,
+in project journals.
+This topic takes you from starting Komet to your first open concept.
+
+== Opening a knowledge base
+
+. Start Komet.
+The *KOMET Startup* window lists the knowledge bases in the _Solor_
+folder of your home folder.
+. In *data source:*,
+choose *Open 64-bit SpinedArrayStore*.
+The other choices make a knowledge base
+or load one into memory;
+see xref:komet-stores[Persistent and memory-only stores].
+. Double-click the knowledge base,
+or choose it
+and *OK*.
+One that another Komet has open is dimmed.
+. When it has loaded,
+choose your name in the *KOMET Author selection* window,
+type your password
+and choose *SIGN IN*.
+In this version of Komet the password is your name as the list shows it.
+
+Next time Komet offers the same choices,
+and reopens the journals open
+when it last quit,
+unless you clear *Reopen windows* on the *Startup* page of *Settings*.
+
+=== Starting from a command line
+
+These options skip the windows above:
+
+`--kb=<name>`:: Opens a knowledge base in _Solor_,
+or at a path,
+with no picker.
+`--user=<name>`:: Signs in as this author
+when the password is right;
+otherwise the author window opens,
+with that author chosen
+when Komet finds one.
+`--password-file=<file>`:: A file
+whose first line is the password,
+read when the `KOMET_PASSWORD` environment variable is not set.
+Komet ignores `--password`.
+`--no-restore`:: Reopens no windows this time.
+
+== The Landing Page
+
+The *Landing Page* is the first window,
+and closing it quits Komet.
+Its header shows _User:_
+with your name
+and _Dataset:_
+with the knowledge base.
+The _GitHub Status:_
+link connects it to the repository it exchanges change sets with;
+the _Warnings
+and Errors:_
+link lists what Komet has reported.
+
+The bar at the left has these buttons:
+
+Edit Options:: The author,
+modules and paths your changes are written with.
+View Options:: The view every journal starts from:
+which versions Komet shows,
+by status,
+time, module
+and path,
+and the language of names.
+*APPLY* keeps a change.
+Settings:: Opens *Settings*,
+with its *Appearance*,
+*Components*, *Language*
+and *Startup* pages.
+
+*IMPORT* reads a dataset into the knowledge base.
+The spark button at the top right,
+_Open Komet Assistant_,
+opens the assistant beside the page;
+see xref:komet-assistant[The Komet Assistant card].
+
+.The Landing Page of a new knowledge base.
+image::{adoc}/network.ike.guides/komet/images/getting-started-landing.png["The Komet Landing Page: the user and the dataset at the top, a bar of buttons at the left, the NEW PROJECT JOURNAL and IMPORT buttons, and an empty My project journals list with a Create project journal card."]
+
+The Landing Page
+and each journal have the same menus:
+at the top of the screen on a Mac,
+and elsewhere in the window,
+before a journal's *New*.
+The *Window* menu lists every open window;
+choose one to bring it to the front.
+
+== Making a project journal
+
+A project journal is a window in
+which each concept,
+document and tool you open has a window of its own.
+
+. On the Landing Page,
+choose *NEW PROJECT JOURNAL*,
+or the *Create project journal* card.
+. The journal opens,
+named _Journal 1_,
+_Journal 2_
+and so on.
+. To rename it,
+click the name in its header,
+type and press Enter.
+
+Under *My project journals*,
+click a journal's card to open it.
+The button at the card's upper right offers *Rename*,
+and *Delete*,
+which removes a closed journal at once,
+without asking.
+
+== The journal window
+
+The journal's header has *New*,
+the journal's name,
+and a crosshair button,
+_Coordinates_, that sets the journal's own view.
+
+*New* adds a window to the journal:
+
+New Concept, New Pattern:: An empty Concept
+or Pattern window,
+in which you write a new one.
+Complex Clause:: See xref:komet-complex-clauses[Complex concept clauses].
+Concept Set Specification:: See xref:komet-concept-sets[The Concept Set Specification tool].
+Komet Assistant:: See xref:komet-assistant[The Komet Assistant card].
+Instruction Editor:: See xref:komet-instruction-editor[The Instruction Editor card].
+Knowledge Base Composition:: See xref:komet-knowledge-base-composition[The Knowledge Base Composition card].
+Rules:: See xref:komet-rules[The Rules card].
+IKE Document:: See xref:komet-stamped-document[The IKE Document card].
+Tiles:: The cards the journal has had,
+to show,
+reopen or delete.
+
+*New* also offers *Narrative Lift to ANF*,
+*Semantic Lift*
+and older windows marked _(legacy)_.
+
+.The New menu of a journal.
+image::{adoc}/network.ike.guides/komet/images/getting-started-new-menu.png["A journal window with its New menu open, listing New Concept, New Pattern, Complex Clause, Narrative Lift to ANF, Semantic Lift, Concept Set Specification, Komet Assistant, Instruction Editor, Knowledge Base Composition, Rules, IKE Document, the legacy items and Tiles."]
+
+Below the header is the canvas,
+on which the journal's windows stand.
+The map at its lower right draws each window as a block:
+click a block to go to its window,
+or drag the outlined rectangle to move about.
+The spark button at its upper right opens the assistant in a pane at the
+journal's right.
+
+=== The sidebar
+
+The buttons at the journal's left open trays;
+hover over one to see its name,
+and click it again to close its tray.
+
+Nextgen Search:: Finds concepts
+and patterns by name
+or identifier.
+Nextgen Navigator:: The knowledge base's *Concepts*,
+as a tree,
+or its *Patterns*.
+Unpublished Changes:: Edits saved in windows
+and not yet published,
+to *Publish all*
+or *Discard all*.
+Documents:: Your IKE Documents;
+see xref:komet-opening-a-document[Opening an AsciiDoc document].
+Windows:: Every window on the journal,
+to go to,
+bring here
+or close.
+Trash:: See xref:komet-trash[The Trash].
+
+== Finding and opening a concept
+
+. In the journal's sidebar,
+choose *Nextgen Search*.
+. Type a name
+or an identifier,
+such as _Decision tree_,
+and press Enter.
+. Double-click a result,
+or drag it onto the canvas.
+The concept opens in a Concept window.
+*Populate concept*,
+on a result's right-click menu,
+opens it in Komet's earlier concept window instead;
+see xref:komet-stamps[STAMPs: every version and who made it].
+
+Or choose *Nextgen Navigator*,
+open the branches of the tree,
+and double-click the concept.
+
+The Concept window shows the concept's _Fully qualified names:_,
+_Other names:_
+and _Definition:_,
+and under *Axiom* its inferred
+and stated definitions.
+
+.The concept Decision tree, found with Nextgen Search.
+image::{adoc}/network.ike.guides/komet/images/getting-started-concept-window.png["A journal with the Nextgen Search tray open at the left, showing results for Decision tree, and a concept window showing the concept's status, its fully qualified name, its other names, its definition and its axioms."]
+
+== Where to go next
+
+* Documents: xref:komet-opening-a-document[Opening an AsciiDoc document],
+then xref:komet-stamped-document[The IKE Document card].
+* Computing in a document:
+xref:komet-decision-blocks[Decision tree blocks]
+and xref:komet-calculator-blocks[Calculator blocks].
+* Changing a concept:
+xref:komet-actions[Actions in menus and in the assistant].
+* Knowledge bases:
+xref:komet-kinds-of-data[Reach of data]
+and xref:komet-knowledge-sets[Knowledge sets].

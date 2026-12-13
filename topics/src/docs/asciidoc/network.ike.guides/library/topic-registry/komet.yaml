@@ -1,0 +1,8 @@
+# komet domain — topic registry
+  - id: komet
+    title: "Using Komet"
+    description: >
+      Help topics for Komet's users: its windows and journals, the
+      building blocks of a knowledge base, IKE Documents, decision blocks,
+      concept sets and clauses, the Komet Assistant, and knowledge bases.
+    topics: []

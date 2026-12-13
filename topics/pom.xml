@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Topics — the IKE User Guide topic library
+  ═════════════════════════════════════════
+
+  Every help topic, laid out as packages (dev-adoc-packages): the group
+  directory network.ike.guides, one domain package per application
+  (komet, dashboard), and the library package that contains the all-topics preview
+  and the topic registry. Publishes the adoc-classified ZIP the books
+  read through the AsciiDoc union at the repository root.
+
+  Build:
+    ./mvnw clean verify                 # line breaks, registry, lint
+    ./mvnw clean install                # install the ZIP for the books
+-->
+<project xmlns="http://maven.apache.org/POM/4.1.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0
+         http://maven.apache.org/xsd/maven-4.1.0.xsd">
+    <modelVersion>4.1.0</modelVersion>
+
+    <parent>
+        <groupId>network.ike.guides</groupId>
+        <artifactId>ike-user-guide</artifactId>
+    </parent>
+
+    <artifactId>topics</artifactId>
+    <packaging>pom</packaging>
+
+    <name>IKE User Guide Topics</name>
+    <description>
+        The topics of every IKE User Guide book. Publishes an AsciiDoc
+        source ZIP consumed by the book modules.
+    </description>
+
+    <properties>
+        <ike.adoc.layout>packages</ike.adoc.layout>
+        <!-- Only the adoc source classifier is consumed by the books. -->
+        <ike.skip.prince>true</ike.skip.prince>
+        <ike.skip.html>true</ike.skip.html>
+        <ike.skip.html-single>true</ike.skip.html-single>
+        <ike.skip.pdf-default>true</ike.skip.pdf-default>
+        <!-- Topics are kept in the form of semantic line breaks, as the
+             lab's are: the build puts a passage that is not in the form
+             into it. -->
+        <slb.dryRun>false</slb.dryRun>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.asciidoctor</groupId>
+                <artifactId>asciidoctor-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

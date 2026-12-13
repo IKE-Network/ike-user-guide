@@ -1,0 +1,190 @@
+// komet-concepts
+// Topic: Concepts and their descriptions
+// Type: concept
+// Status: draft
+:topic-id: komet-concepts
+:topic-type: concept
+:topic-status: draft
+:topic-keywords: fully qualified name, regular name, identifier, UUID, language, dialect, acceptability, identicon
+:topic-summary: Tell a concept's identity from its names, and read its fully qualified name, other names, definition and identifiers in Komet.
+:description: Tell a concept's identity from its names, and read its fully qualified name, other names, definition and identifiers in Komet.
+
+[[komet-concepts]]
+= Concepts and their descriptions
+
+A concept is one idea that the knowledge base contains,
+such as a decision tree
+or the English language.
+This topic explains how a concept is identified,
+what its descriptions are,
+and where Komet shows them.
+
+== One idea, one identity
+
+A concept stands for exactly one idea,
+and its identity is none of its names.
+Each concept has a UUID,
+a universally unique identifier:
+a code such as `700949d7-c16c-5274-8409-6e8f78a464a7`
+that no other concept,
+pattern or semantic has.
+The concept itself contains nothing
+but that identity
+and its versions.
+Its names,
+its definition
+and everything else said about it are attached to it as semantics;
+see xref:komet-patterns-and-semantics[Patterns and semantics].
+
+Whatever refers to a concept refers to its identity,
+so a concept stays the same concept
+when its names change.
+Its identicon,
+the small picture beside its name,
+is drawn from its identity too,
+and does not change
+when a name does.
+A concept can have more than one UUID,
+as when two records of one idea were found to be the same;
+any one of them identifies it.
+
+== Seeing a concept's identifiers
+
+Open the concept in a Concept window,
+as xref:komet-getting-started[Getting started with Komet] shows.
+Under its name at the top of the window,
+Komet lists its identifiers.
+The first line reads _Komet ID:_
+and a UUID of the concept.
+Any other UUIDs follow,
+one to a line,
+and then each identifier that another code system gives the concept,
+after the name of its source
+and a colon.
+The concept _English language_,
+for one,
+has three UUIDs.
+
+.The top of the Concept window for English language, with its three UUIDs.
+image::{adoc}/network.ike.guides/komet/images/concepts-identifiers.png["The top of a Concept window: the identicon and the name English language; beneath them Komet ID: and a UUID, then two more UUIDs, one to a line; at the right the STAMP of the latest version."]
+
+To copy an identifier,
+point at it
+and choose the *Copy to Clipboard* button that appears beside it;
+the copy leaves out the label.
+To find a concept by its identifier,
+paste any one of its UUIDs into *Nextgen Search*
+and press Enter.
+
+== Descriptions
+
+A description is a piece of text that names
+or explains a concept.
+Each description has four fields:
+its text,
+its language,
+its case significance
+and its description type.
+The description type says what the text is for:
+
+Fully qualified name:: The name that tells the concept apart from every other concept,
+even one
+with a similar name.
+The fully qualified name of the concept Decision tree is _Decision tree
+(IkeFoundation)_.
+In a new concept's window,
+*Publish* stays unavailable
+until the concept has one.
+Regular name:: Another name for the same idea,
+such as _Decision tree_.
+A concept can have several.
+Definition:: Text that tells a person what the idea is.
+It is not the definition the reasoner reads,
+which is the concept's stated definition;
+see xref:komet-definitions[Stated and inferred definitions].
+
+The language of a description is itself a concept,
+such as _English language_,
+so a concept can have names in more than one language.
+The case significance says
+whether the capital letters of the text must be kept as written.
+
+A description is never overwritten.
+A reworded description is a new version of the same description,
+and one that is no longer wanted is retired;
+see xref:komet-stamps[STAMPs: every version and who made it].
+
+== Dialect and acceptability
+
+A dialect is a regional form of a language,
+such as the _US English dialect_
+and the _GB English dialect_.
+In each dialect a description can be _Preferred_,
+the one to use,
+or _Acceptable_,
+one that may also be used.
+So a concept can carry an American spelling
+and a British one side by side,
+each Preferred in its own dialect.
+Acceptability is recorded for the description in a semantic of its own,
+not in one of its fields.
+
+Komet uses all of this to choose the one name it shows for a concept,
+as at the top of its window.
+From the descriptions in the view's language,
+it takes those of the first description type the view asks for.
+Of those it takes the one marked Preferred,
+looking in the view's dialects in order.
+The view Komet starts
+with asks for English,
+a regular name before a fully qualified name,
+and the US English dialect before the GB English dialect.
+To show other names,
+change the view;
+see xref:komet-views[Views: which versions a window shows].
+
+== The Concept window
+
+A concept's window,
+whose tab reads *Concept*, shows:
+
+The top:: The concept's identicon
+and the name your view chooses,
+its identifiers under them,
+and at the right the STAMP of its latest version.
+Description:: _Fully qualified names:_
+and _Other names:_
+side by side,
+each listing the text of every description of that type,
+and _Definition:_
+below them,
+across both columns.
+Axiom:: The concept's inferred
+and stated definitions;
+see xref:komet-definitions[Stated and inferred definitions].
+
+.The Concept window for Decision tree.
+image::{adoc}/network.ike.guides/komet/images/concepts-concept-window.png["A Concept window whose tab reads Concept: at the top the identicon, the name Decision tree, its Komet ID and its STAMP; a Description section with the fully qualified name Decision tree (IkeFoundation), the other names decision-tree and Decision tree, and the definition below them; and an Axiom section with the inferred definition, marked read-only, and the stated definition, each a necessary set containing Decision tree model."]
+
+The Description section shows only the text of each description.
+To see a description's language,
+case significance
+and type:
+
+. Choose *Edit Fields*,
+the pencil at the right end of the *Description* section's title bar.
+A menu lists the concept's descriptions.
+. Choose a description.
+Its fields open under _Pattern Fields_,
+in a panel at the right of the window.
+. Choose *Cancel* to close the panel
+without changing anything.
+
+.The fields of decision-tree, one of the other names of Decision tree.
+image::{adoc}/network.ike.guides/komet/images/concepts-description-fields.png["A Concept window with a panel open at its right, titled Pattern Fields, showing the description's language, English language, its text, decision-tree, its case significance, Case sensitive, and its type, Regular name description type, with Cancel, Reset form and Submit buttons below."]
+
+To find concepts by
+where they stand among others,
+see xref:komet-navigation[Navigating the hierarchy].
+To change a concept,
+see xref:komet-actions[Actions in menus and in the assistant].

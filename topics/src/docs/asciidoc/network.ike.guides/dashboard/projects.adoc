@@ -1,0 +1,223 @@
+// dashboard-projects
+// Topic: Projects that build knowledge bases
+// Type: task
+// Status: draft
+:topic-id: dashboard-projects
+:topic-type: task
+:topic-status: draft
+:topic-keywords: deploy, git remote, working set, Maven, protobuf, Nexus
+:topic-summary: Make a knowledge base of your own from sources on Nexus, build and deploy it, give its project a git remote, and gather projects into working sets.
+:description: Make a knowledge base of your own from sources on Nexus, build and deploy it, give its project a git remote, and gather projects into working sets.
+
+[[dashboard-projects]]
+= Projects that build knowledge bases
+
+A knowledge base of your own is built by a project:
+a folder
+with a Maven POM.
+Projects are kept in `~/knowledge-bases`,
+the projects folder,
+apart from the knowledge bases Komet opens,
+in `~/Solor`;
+for those,
+see xref:dashboard-knowledge-bases[Knowledge bases and the Nexus window].
+Choose *Projects* at the top of the window.
+To do the same from a shell,
+see xref:dashboard-command-line[The ike-dashboard command].
+
+== The list and a project's page
+
+The list at the left names each project by its knowledge base's name.
+A working set is marked _W_,
+with its members beneath it.
+At the right of a line,
+_building_, _failed_,
+_not committed_
+or _no remote_ says what needs attention.
+
+The chosen project's page shows its name,
+coordinates and folder,
+then *Build*,
+*Deploy…* and *Show in Finder* (*Show in File Explorer* on Windows).
+Beneath them:
+
+Built from:: The knowledge sources,
+in load order,
+each at the version it is fixed to.
+Deploys to:: The server
+and repository a deploy goes to.
+Working set:: The working set the project is a member of,
+or _On its own._
+Repository:: The branch,
+whether everything is committed,
+and whether there is a remote
+or commits not pushed.
+Last build:: When a build last made the knowledge base,
+or _Not built yet._
+
+// FIGURE: dashboard-projects-view
+
+== Making a new knowledge base
+
+You need JDK 27
+or later
+and git;
+Maven need not be installed.
+If either is missing,
+the form says
+which and offers no draft.
+
+. Choose *New knowledge base…* below the list.
+The *New knowledge base* window opens.
+. Type a *Name*:
+lower-case letters,
+digits and hyphens.
+It also names the project's folder.
+A name already used by a project,
+by a knowledge base in `~/Solor`
+or by one on Nexus is refused,
+and a free one is offered:
+for _pizza-kb_,
+*Use pizza-2-kb*.
+. Choose the *Kind*.
+*Assembly* combines the knowledge sources,
+runs the reasoner,
+and publishes a reasoned protobuf.
+*Source* reads a release into an unreasoned protobuf,
+which an assembly then loads;
+it asks for the *Importer*
+and the *Release*.
+. Under *Built from*,
+choose *Choose knowledge sources…*.
+Each protobuf on Nexus is listed
+with a checkbox,
+its version,
+size and deploy date.
+*Single sources*
+and *Whole knowledge bases* are listed apart,
+because they cannot be combined yet.
+Check the ones you want,
+then *Use these knowledge sources*.
+Or choose *Copy inputs from KB…* to take the sources another knowledge
+base on Nexus was built from.
+. Put the sources in load order
+with *↑*
+and *↓*.
+The IKE Starter Set is always loaded first.
+. Choose *Draft*.
+It shows what will be created,
+with each knowledge source at its exact version on Nexus,
+and writes nothing.
+. Choose *Create knowledge base*.
+It is offered only for the draft you have read;
+any change to the form sets it aside.
+
+The project is made in a git repository
+with one commit
+and no remote,
+and the *Projects* view shows it.
+
+The form's other fields:
+
+Display name, Group, Version:: The name a person reads,
+the Maven group,
+and the version,
+_1-SNAPSHOT_ at first.
+Collection:: The collection dashboards list the knowledge base under.
+Size:: The sources' total size
+and the memory the build is given.
+For an assembly,
+*Rocks database* is *By size* at first:
+one is built
+when the sources total 2 GiB
+or more.
+Choose *Always*
+or *Never* to decide yourself.
+Deploys to:: Where a deploy goes;
+*Change…* sets the *Server id*
+and the *Releases*
+and *Snapshots* repositories.
+
+// FIGURE: dashboard-projects-new-knowledge-base
+
+== Building and deploying
+
+. Choose the project,
+then *Build*.
+The page says _Building_
+and the name,
+offers *Cancel*,
+and shows *Maven's output*.
+One project builds at a time.
+. The build ends
+with _Built._,
+or _The build failed:_
+and the reason.
+
+To publish the knowledge base,
+choose *Deploy…*.
+The page asks first,
+because everyone
+who can read that repository can then download it.
+Choose *Deploy*,
+which builds
+and then deploys,
+or *Do not deploy*.
+
+== Giving a project a remote
+
+Until a project has a remote,
+its page says _Its history is on this machine only._
+To keep it on a git host:
+
+. Make an empty repository there.
+. On the project's page,
+under *Repository*,
+choose *Add remote…*.
+. Type the repository's URL
+and choose *Check*.
+It shows what adding the remote will do,
+or why it cannot be added.
+. Choose *Add remote
+and push*.
+The remote is set,
+the project's POM names it,
+that change is committed,
+and the project is pushed.
+
+This is the remote of the project,
+not of the knowledge base.
+For a knowledge base's change sets,
+see xref:dashboard-change-sets[Change sets and their repositories].
+
+== Working sets
+
+A working set builds several projects together,
+in order:
+a knowledge base
+and the sources it is built from,
+for example.
+
+. Choose *New working set…* below the list.
+. Type a *Name*,
+by custom ending in `-ws`.
+. Choose *Create working set*.
+It is made empty,
+in a folder of its own in the projects folder.
+
+Add a project once it builds on its own.
+On its page,
+under *Working set*,
+choose the working set
+and *Add to working set*.
+Its folder moves into the working set's folder,
+and it still builds on its own there.
+A member's page offers *Remove from working set*,
+which moves its folder back to the projects folder.
+
+A working set's page lists its *Members* in build order
+and offers *Build*
+but not *Deploy…*:
+deploy each member from its own page.
+
+// FIGURE: dashboard-projects-working-set

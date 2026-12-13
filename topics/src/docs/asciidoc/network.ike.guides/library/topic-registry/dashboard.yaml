@@ -1,0 +1,8 @@
+# dashboard domain — topic registry
+  - id: dashboard
+    title: "Using the IKE Dashboard"
+    description: >
+      Help topics for the IKE Dashboard's users: its window, Notices,
+      knowledge bases and their folders, opening Komet, Komet versions,
+      change sets, projects, and the ike-dashboard command.
+    topics: []

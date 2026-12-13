@@ -1,0 +1,182 @@
+// komet-document-tables
+// Topic: Tables
+// Type: task
+// Status: draft
+:topic-id: komet-document-tables
+:topic-type: task
+:topic-status: draft
+:topic-keywords: columns, header row, resize, copy, clipboard, Markdown, spreadsheet, caption
+:topic-summary: Read and change tables in IKE Documents, and resize and copy tables in the Komet Assistant's replies.
+:description: Read and change tables in IKE Documents, and resize and copy tables in the Komet Assistant's replies.
+
+[[komet-document-tables]]
+= Tables
+
+Komet draws tables in two places:
+in IKE Documents,
+where a table is part of the document's AsciiDoc,
+and in the Komet Assistant's replies,
+where the assistant sets out what it found.
+You read,
+judge and print a table in a document.
+You resize
+and copy a table in a reply.
+
+== Reading a table in an IKE Document
+
+In the Reading view a titled table stands under its caption,
+numbered as the document numbers its tables,
+as in _Table 1. Clinic hours by weekday_.
+A table written
+with no title has no caption
+and is not counted.
+Rules part the rows
+and the cells,
+and the header row,
+when the table has one,
+is bold on a tint.
+Each column takes the share of the width the table's `cols` attribute gives it,
+widened where that is too narrow for its longest word.
+Marks in a cell read as they do in a paragraph,
+and a concept a cell names is drawn as its chip,
+its name folded to the width of the column.
+
+On a card too narrow for the columns,
+each row is drawn by itself,
+as xref:komet-stamped-document[The IKE Document card] describes.
+The header row is then not drawn,
+since its words name the cells,
+and a cell
+with no words is left out.
+
+.A table in the Reading view, under its numbered caption.
+image::{adoc}/network.ike.guides/komet/images/document-tables-reading.png["An IKE Document card in the Reading view showing Table 1. Clinic hours by weekday above a three-column table with the header row Weekday, What is offered, Hours on a tint, and two rows for Monday and Thursday."]
+
+Each row is a block of the document,
+with its date
+and STAMPs in the margins,
+as any block has.
+Right-click a row to affirm,
+refute or comment on its lines,
+or to fold the whole table from the *Fold* menu.
+*Find…* finds words in a table's cells.
+The side panel lists the titled tables;
+see xref:komet-side-panel[The side panel and bookmarks].
+
+On pages,
+in the Page layout
+and in Print to PDF,
+the caption stands above the table.
+A column too narrow for its longest word is widened there too,
+where the page has room,
+and the header row is set again at the top of each page a long table runs onto.
+
+== Changing a table in an IKE Document
+
+The IKE Document card does not edit a table.
+*Edit block* is unavailable on a table's rows,
+the *Insert* menu adds no table,
+and *Find
+and Replace…* leaves the words of a cell as they stand.
+A table cannot be pasted into a document,
+nor copied out of one as a table.
+To change a table,
+change the document's file
+with a text editor
+and commit it there;
+*More › Materialize* then reads the commit into the knowledge base.
+For the blocks Komet does add
+and edit,
+see xref:komet-document-editing[Editing an IKE Document].
+
+== A table in a reply
+
+A table in an assistant's reply is drawn as a grid,
+its header row bold on a tint.
+Each column keeps the alignment the reply gives it,
+and a concept a cell names is a chip,
+its name folded to the width of its column.
+A wide table is fitted to the card:
+the columns share the card's width,
+and long cells wrap.
+When the columns can be narrowed no further,
+a scroll bar appears under the table.
+
+To read a wide table whole,
+point at its lower right corner
+and choose the expand icon, *Expand*.
+The table is shown by itself,
+at its full size,
+over the conversation;
+scroll or drag it to see the rest.
+*↙ Collapse*,
+*Close* or Esc puts it back.
+
+A selection dragged through a reply takes a table whole,
+and Command-C copies it as the Markdown text described below.
+
+When you save the conversation
+with *Save…*,
+each table becomes a table of the IKE Document,
+with its header row.
+
+=== Resizing columns
+
+. Point at the rule between two columns,
+until the pointer becomes a resize pointer.
+. Drag the rule to the right to widen the column on its left,
+or to the left to narrow it.
+The other columns give way,
+down to the least they need;
+past that,
+a scroll bar appears under the table.
+
+The table's right edge cannot be dragged:
+the card decides how wide the table is.
+The widths are kept
+with the conversation,
+so the table has them
+when you come back to it,
+after Komet restarts too.
+A table
+with the same headings elsewhere in the conversation takes the same widths.
+
+// FIGURE komet-document-tables-resize: not taken: needs a reply from the Komet Assistant
+
+Tables in Komet's help window are resized the same way,
+but their widths are not kept.
+
+== Copying a table
+
+Right-click a table in a reply,
+or in the help window,
+and choose *Copy table*.
+Komet puts the table on the clipboard in two forms,
+and the application you paste into takes the form it reads:
+
+As a table:: An HTML table:
+the header row as headings,
+then the rows,
+each cell aligned as its column is.
+A word processor,
+a spreadsheet
+or an email message pastes it as a table of cells.
+As text:: A Markdown table:
+one line to a row,
+each cell between `|` characters,
+and under the header a line of dashes,
+where a colon at the left marks a column aligned left,
+at the right one aligned right,
+and at both one centred.
+A text editor pastes this.
+A `|` within a cell is written `\|`.
+
+Only the words of a cell are copied:
+bold, italics
+and the address of a link are left behind.
+A concept is copied as its _k:_
+token: `k:uuid=`,
+the concept's identifier,
+and its name in brackets.
+
+// FIGURE komet-document-tables-copy: not taken: needs a reply from the Komet Assistant

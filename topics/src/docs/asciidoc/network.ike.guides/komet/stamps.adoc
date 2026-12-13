@@ -1,0 +1,212 @@
+// komet-stamps
+// Topic: STAMPs: every version and who made it
+// Type: concept
+// Status: draft
+:topic-id: komet-stamps
+:topic-type: concept
+:topic-status: draft
+:topic-keywords: status, author, module, path origins, history, Unpublished Changes, publish, discard
+:topic-summary: See how every change to a component makes a new version with a STAMP of its own, read a version's STAMP and a component's history, and publish or discard the work you have not yet committed.
+:description: See how every change to a component makes a new version with a STAMP of its own, read a version's STAMP and a component's history, and publish or discard the work you have not yet committed.
+
+[[komet-stamps]]
+= STAMPs: every version and who made it
+
+A knowledge base keeps each concept,
+pattern and semantic as a chronology:
+the list of its versions,
+from the first to the latest.
+A change never writes over a version:
+it adds a new one,
+and the earlier versions stay.
+Each version carries a STAMP,
+five parts that say what state the version is in
+and where it came from.
+
+== The five parts of a STAMP
+
+Status:: Whether the version is in force:
+_Active_, or _Inactive_ once the component is retired.
+Time:: When the version was made;
+for your own work,
+the moment you publish it.
+The STAMPs of the starter set's own versions show _Inception_ for their time.
+Author:: Who made the version.
+Your changes are written
+with the author set in *Edit Options* on the Landing Page;
+see xref:komet-getting-started[Getting started with Komet].
+Module:: The body of content the version belongs to.
+It also decides
+who else gets the version;
+see xref:komet-kinds-of-data[Reach of data: ubiquitous, shared and local].
+Path:: The line of work the version was made on,
+such as the _Development path_.
+
+== Nothing is overwritten or deleted
+
+To change a description,
+a definition
+or any field,
+Komet writes a new version of that component
+and keeps the version it supersedes.
+A concept's stated definition is superseded the same way,
+version by version,
+and never retired
+and written again.
+
+Nothing ubiquitous,
+such as a concept,
+its descriptions
+or its definitions,
+is deleted either.
+To retire a component,
+Komet writes one more version,
+the same in every field,
+with the status _Inactive_.
+*Inactivate component*,
+on the menu of a component's identicon,
+does this;
+see xref:komet-actions[Actions in menus and in the assistant].
+The earlier versions stay in the component's history.
+
+== Paths and their origins
+
+A path is a line of work,
+like a branch in version control.
+Every path
+but the _Primordial path_ names its origin:
+the path it branches from,
+and the time up to
+which it reads that path.
+A view reads from one position,
+a path
+and a time on it:
+that path up to that time,
+and each origin up to the time its branch names.
+In the starter set,
+the _Development path_ branches from the _Sandbox path_,
+and the _Sandbox path_ from the _Primordial path_,
+which contains the starter set's own content.
+These branches read their origins
+with no end in time,
+so a view on any of them reads the starter set.
+
+Time puts two versions in order only
+when they are on the same path:
+the later one supersedes the earlier.
+On different paths,
+the version on the path nearer the view's position comes after,
+whatever the two times say.
+So, for a view on the _Development path_,
+a change made on that path supersedes the starter set's version on the
+_Primordial path_.
+A view on the _Sandbox path_ reads none of the _Development path_'s versions.
+Setting a view's _Path_
+and _Position on path_ is described in
+xref:komet-views[Views: which versions a window shows].
+
+== Seeing a STAMP and a history
+
+A concept window shows,
+beside the concept's name,
+the STAMP of the latest version its view reads:
+_Status:_, _Last Updated:_,
+_Author:_, _Module:_
+and _Path:_.
+For a concept of the starter set,
+such as _Decision tree_,
+it shows _Inception_
+and the _Primordial path_.
+When the view reads no version,
+each part says _No version for view_.
+Pattern and semantic windows show a STAMP too.
+
+.A concept window shows the STAMP of the concept's latest version: this one came with the starter set, at Inception, on the Primordial path.
+image::{adoc}/network.ike.guides/komet/images/stamps-concept-stamp.png["The top of the concept window for Decision tree, with its STAMP at the right: Status Active, Last Updated Inception, Author IKE Community, Module IkeFoundation module, Path Primordial path."]
+
+A concept's other versions are shown in the earlier concept window,
+which opens
+when you right-click a result in *Nextgen Search*
+and choose *Populate concept*.
+In that window,
+point at the _Date Added:_
+line under a name to see the STAMP of the name's latest version.
+
+To see every version,
+turn on *PROPERTIES* in the earlier window's header
+and choose *HISTORY*.
+It lists the versions of the concept,
+its descriptions
+and its definitions,
+newest first.
+Each is headed by what it is,
+such as _Description Created_
+or _Concept Changed_,
+with the values it set,
+its time
+and its author;
+point at the author to see the whole STAMP.
+The choice above the list narrows it to *Concept*,
+*Description* or *Axiom* versions.
+*Timeline*, in the header,
+draws the versions as points by date,
+one path at a time;
+choose a point to mark its versions in *HISTORY*.
+
+.HISTORY, in the earlier concept window, lists the versions of the concept, its descriptions and its definitions, newest first.
+image::{adoc}/network.ike.guides/komet/images/stamps-history.png["The earlier concept window for Decision tree, with its properties panel on the History tab: a search box and the choice All above a list whose top rows are Axiom Created, by the SnoRocket classifier, and Description Created, each with the values it set and its STAMP."]
+
+In the earlier window,
+click the STAMP itself to open a form,
+_Latest Concept Version_.
+Choose another *Status*,
+*Module* or *Path*,
+and *SUBMIT* writes a new version
+with them
+and publishes it at once;
+*CANCEL* writes nothing.
+
+== Work not yet published
+
+An edit you save in a concept,
+pattern or semantic window,
+or a change such as *Inactivate component*,
+is uncommitted at first.
+Its STAMP has no time yet,
+and Komet shows _Latest_
+or _Uncommitted_ in place of one.
+The journal's *Unpublished Changes* tray lists it
+until you publish it,
+which commits it,
+or discard it,
+which cancels it:
+
+Publish all:: Publishes everything listed:
+each version takes the time of the publish.
+Publish to:: The path the work is published on.
+It starts on the path your changes are written on.
+Discard all:: Asks first,
+since _The edits are lost
+and cannot be recovered_.
+A discarded version's status becomes _Canceled_,
+and no view
+or history reads it.
+
+Each row's menu button publishes
+or discards just that row:
+a whole reach,
+a module,
+a component
+or one change.
+
+.Work not yet published waits in the Unpublished changes tray; each row's menu publishes or discards just that row.
+image::{adoc}/network.ike.guides/komet/images/stamps-unpublished.png["The Unpublished changes tray: Ubiquitous, IkeFoundation module, and Decision tree tagged Inactivated, its row menu open on Open, Publish this component and Discard this component; below, Publish to Development path, a box to describe the changes, and Discard all and Publish all buttons."]
+
+Uncommitted work is kept
+when Komet quits,
+by design.
+In a persistent store,
+the tray lists it again
+when the knowledge base next opens.
+A memory-only store keeps nothing;
+see xref:komet-stores[Persistent and memory-only stores].

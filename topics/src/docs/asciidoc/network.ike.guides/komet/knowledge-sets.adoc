@@ -1,0 +1,187 @@
+// komet-knowledge-sets
+// Topic: Knowledge sets
+// Type: task
+// Status: draft
+:topic-id: komet-knowledge-sets
+:topic-type: task
+:topic-status: draft
+:topic-keywords: semantic tag, assembly, Download from Maven, Import Dataset, change summary, release
+:topic-summary: Open the knowledge base a knowledge set makes, check it, record what should change, and open a released set.
+:description: Open the knowledge base a knowledge set makes, check it, record what should change, and open a released set.
+
+[[komet-knowledge-sets]]
+= Knowledge sets
+
+A knowledge set is a terminology kept as source,
+in a project of its own:
+its concepts,
+their names
+and definitions,
+and its patterns.
+Maven makes a knowledge base from the set for you to open in Komet,
+and a release publishes the set for others to open.
+The starter set is one:
+it contains the concepts that Komet itself names,
+under the root _IkeFoundation root (IkeFoundation)_.
+
+Writing a set is a developer's work in Maven,
+and this topic gives that work only as far as you need it.
+In Komet you open what the set makes,
+check it,
+record what should change,
+and open the set once it is released.
+
+== Creating a set
+
+A set is created once,
+with two Maven goals given the set's name
+and its Maven group (`-DsetName`
+and `-DgroupId`).
+`ike:starter-set-create-draft` shows what will be made,
+and writes nothing.
+It shows the set's semantic tag first,
+since the tag ends the fully qualified name of every concept the set creates,
+as _(IkeFoundation)_ ends the starter set's.
+`ike:starter-set-create-publish` then makes it:
+it gives the set its permanent identity,
+creates the project,
+and builds it once to prove it works.
+
+The set's concepts are written in the project's source.
+`mvn install`,
+run in the project,
+exports the set,
+assembles a knowledge base from it,
+classifies it,
+and installs it
+where Komet finds it:
+in a folder named for the set's knowledge base,
+such as _ike-kb_ for the starter set.
+The knowledge base is classified as it is assembled,
+so you need not run the reasoner in Komet.
+
+== Opening the knowledge base the set makes
+
+. Start Komet.
+On the *KOMET Startup* screen,
+choose *Open 64-bit SpinedArrayStore* as the data source.
+A knowledge base too large for memory is made in the Rocks format instead,
+and is listed under *Open Rocks KB*.
+. Select the set's knowledge base,
+such as _ike-kb_,
+and choose *OK*.
+. Choose who you are in *choose user*,
+and choose *SIGN IN*.
+
+A knowledge base that another Komet has open is greyed in the list,
+with the reason beside its name.
+The other choices on the screen are described in
+xref:komet-stores[Persistent and memory-only stores].
+
+// FIGURE knowledge-sets-open-built: not taken: the startup screen lists every knowledge base on the machine; take it on a machine whose store folder has only the starter set
+
+== Checking it
+
+Check that the knowledge base contains the set as you meant it to:
+
+Who can sign in:: *choose user* offers each concept at the foot of the hierarchy
+under _Author_,
+read from the stated
+and the inferred hierarchies.
+A set that adds an author should show it there.
+Where the concepts stand:: In the journal's *Navigator*,
+follow the hierarchy from the root down to the set's concepts.
+Each should stand
+where the set places it.
+What they are called:: In the journal's *Search*,
+search for the names the set gives.
+What was assembled:: xref:komet-knowledge-base-composition[The Knowledge Base Composition card] shows
+when the knowledge base was assembled
+and from
+which inputs,
+so you can tell
+which version of the set you are reading.
+
+== Recording what should change
+
+Each change you publish to the terminology,
+a new concept
+or an edit to one,
+is written into the knowledge base's change sets as well as
+into the knowledge base itself.
+To read a change set,
+choose *Tools › Summarize Change Set…*;
+the chooser opens on this knowledge base's change sets.
+The summary lists what the change set contains,
+concept by concept,
+named as the open knowledge base names them.
+*Tools › Inspect Change Set…* shows how the file is made,
+and *Tools › Verify Change Set…*
+whether it is well formed.
+
+// FIGURE knowledge-sets-change-set-summary: not taken: needs Komet quit and started again after an edit
+
+Quit Komet before the set's knowledge base is made again:
+while Komet is still writing a change set,
+Maven stops
+and asks for the knowledge base to be closed.
+Making it again replaces the knowledge base,
+but Maven does not drop the change sets in it.
+When the project is set up to keep them,
+Maven copies them into the project
+and replays them on the new knowledge base;
+otherwise it stops
+and says so.
+
+Your windows
+and the views you chose are kept.
+A conversation
+with the assistant,
+and any other local data in the knowledge base,
+is not.
+Export a conversation first,
+and read it into the new knowledge base
+with *File › Import Dataset…*;
+see xref:komet-assistant[The Komet Assistant card]
+and xref:komet-kinds-of-data[Reach of data].
+
+== Opening a released set
+
+A release publishes the set to a Maven repository.
+The starter set publishes two exports of the whole set:
+_reasoned-pb_, classified,
+and _unreasoned-pb_,
+as stated.
+To open a released set as a knowledge base of its own:
+
+. On the *KOMET Startup* screen,
+choose *New 64-bit SpinedArrayStore* as the data source.
+. Choose *Download from Maven…*.
+The *Download IKE Protobuf from Maven* dialog opens.
+. Choose the *Repository*,
+give the set's *Group Id*
+and *Artifact Id*,
+or find them
+with *Search*,
+and choose a *Version*.
+*Classifiers* already lists _reasoned-pb_ first.
+. Choose *Download*.
+When the file is in,
+the dialog closes
+and the file is selected in the list.
+. Check the *New folder name* that Komet proposes,
+and choose *OK*.
+
+// FIGURE knowledge-sets-download-from-maven: not taken: the startup screen lists every knowledge base on the machine
+
+To add a set's export,
+or a change set,
+to the knowledge base you have open,
+choose *File › Import Dataset…*.
+Drop the file on the dialog
+or choose *BROWSE*,
+then choose *IMPORT*.
+After a *Refresh*,
+the Knowledge Base Composition card shows the import,
+with the file's name
+and checksum.

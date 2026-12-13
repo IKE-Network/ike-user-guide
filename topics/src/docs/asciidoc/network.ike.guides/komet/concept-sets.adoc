@@ -1,0 +1,228 @@
+// komet-concept-sets
+// Topic: The Concept Set Specification tool
+// Type: task
+// Status: draft
+:topic-id: komet-concept-sets
+:topic-type: task
+:topic-status: draft
+:topic-keywords: rule, clause, members, count, export, enumerated set, view
+:topic-summary: Define a set of concepts by rule, clause by clause, and see, count and export its members.
+:description: Define a set of concepts by rule, clause by clause, and see, count and export its members.
+
+[[komet-concept-sets]]
+= The Concept Set Specification tool
+
+A concept set specification says by rule
+which concepts are in a set.
+This tool builds the rule clause by clause,
+shows the set's members under the card's view,
+and keeps the set under its name.
+
+Add the tool from the journal's *New* menu:
+choose *Concept Set Specification*.
+
+== The toolbar
+
+Our names and ECL symbols:: How operators are named:
+in the view's own words,
+such as _Child of_,
+or as the Expression Constraint Language (ECL) writes them,
+such as `<!`,
+where it has a spelling.
+Undo, Redo, Start again:: Take back an edit,
+make it again,
+or take everything out of the specification,
+which Undo brings back.
+
+== Building a set
+
+. Choose *Set AND*
+or *Set OR* at the top.
+The sentence beside it says what it means:
+a concept is in the set
+when every clause matches it,
+or when any clause does.
+. In clause 1,
+search for a concept
+and choose it.
+The clause reads *Self*:
+the concept itself.
+. To take the concept's relatives instead,
+click *Self*
+and choose a hierarchy operator,
+such as _Descendant
+or self of_.
+Escape closes the choice
+with nothing changed.
+. Choose *+ Add clause* for a further clause.
+*Other kinds of clause* adds a clause of another kind,
+such as a reference set,
+an attribute
+or a filter.
+
+The line under the top names the next step,
+such as _Next:
+search for the concept of clause 2._
+A clause added
+but not filled closes
+with Escape,
+or with *Remove this clause* in its *⋯* menu.
+Every row has a *⋯* menu,
+also opened by a right-click,
+to change
+or remove what it says.
+Numbers, days
+and text are typed in place.
+A line starting _Still needs_ says what is missing.
+An edit that would break the specification is refused:
+the reason shows under the outline,
+and the outline stays as it was.
+
+.A concept set specification: the descendants of Status.
+image::{adoc}/network.ike.guides/komet/images/concept-sets-outline.png["A Concept Set Specification card whose one clause reads Descendant of Status, with the count of five members beneath it."]
+
+== The specification as text
+
+Once the specification is complete,
+the box headed *ECL text* shows it as text.
+You can edit the text
+and choose *Read* to make it the specification.
+To start from text you already have,
+choose *Paste ECL text…*,
+paste it,
+and choose *Read*.
+
+The text is written as the Expression Constraint Language (ECL) writes a constraint,
+with three differences:
+
+* It adds a path filter,
+`pathId`, since ECL has no paths,
+and writes a concept that has no SNOMED CT identifier by its public identifier,
+as `uuid#` followed by the identifier.
+* It leaves some parts of ECL out,
+such as description filters
+and member filters.
+Text that uses one of them is refused,
+and the reason names the line
+and the column of the part.
+* It is read under the card's view,
+at its time,
+on its path,
+in its modules
+and with its statuses,
+where ECL is read against one edition.
+
+A text that uses none of the additions is standard ECL,
+which another tool can read.
+
+== Naming the set
+
+With no name,
+the tool is a place to try a specification,
+and writes nothing to the knowledge base.
+
+. Type a name in the *Name* row.
+Sets whose names contain what you type are offered at once;
+when you stop typing,
+concepts are offered too,
+under _Concepts that name no set yet_.
+. Press Return.
+If a set goes by the name,
+it is shown.
+If none does,
+the set is new,
+and is made
+with the first thing you build.
+. To put a specification on a concept the knowledge base has already,
+choose it from the offers,
+or drag it onto the *Name* row.
+
+*Add name* gives the set a further name;
+type it
+and press Return.
+The other names show after _Also named:_.
+
+Once the set is named,
+each change is written at once as your own unpublished version,
+which you publish
+or discard in *Unpublished Changes*.
+While someone else's edit,
+such as the Komet Assistant's,
+is waiting there,
+the outline is read-only
+and says
+whose edit it is.
+
+== The members
+
+When the specification is complete,
+Komet counts the members under the card's view,
+as in _5 members · counted 2026-12-12 17:08_.
+The line under it names the view's path,
+position, modules
+and allowed states.
+Change the card's view
+and the count follows.
+If a change the view sees is published after the count,
+an orange line starts _May be out of date_;
+*Count again* counts again.
+
+*List* shows every member in alphabetical order,
+as other lists of concepts show them;
+a retired member's name is struck through.
+Above the list:
+
+Simple:: Type in *Search the members*.
+Members whose shown name contains what you type are kept at once.
+When you stop typing,
+members are also found by their other names,
+with every word required.
+Advanced:: Build clauses,
+as for the set,
+and the list keeps the members they match.
+*Start the search again* takes the clauses out.
+
+A summary such as _4 of 5 · A–Z_ says how many are listed.
+
+.The same specification with its members shown.
+image::{adoc}/network.ike.guides/komet/images/concept-sets-members.png["The Concept Set Specification card with its members listed beneath the clause: Active, Canceled, Inactive, Primordial and Withdrawn."]
+
+== Exporting the members
+
+*Export…* writes the members to a file of tab-separated text,
+offered as _<set name> members.tsv_.
+Lines starting
+with `#` say
+where the members came from;
+then each member has a line
+with its public identifier,
+its name,
+and _Active_
+or _Inactive_.
+
+== Saving the members
+
+*Save members…* saves the members as an enumerated set:
+a membership on each member.
+
+. Choose *Save members…*.
+. In *Save to*,
+choose the set being specified
+or another enumerated set.
+A line says how many members would be added,
+retired and left as they are,
+or why nothing can be saved.
+. Choose *Save*.
+The save is one change,
+waiting in *Unpublished Changes*.
+*Cancel* gives up a save that is running.
+
+Publish the specification
+and the set's concept first:
+a saved set says
+which published specification its members came from.
+A set
+with saved members shows a line such as _Saved members:
+5, counted 2026-12-12 17:08._,
+which turns orange
+when something the view sees was published after them.

@@ -1,0 +1,215 @@
+// komet-patterns-and-semantics
+// Topic: Patterns and semantics
+// Type: concept
+// Status: draft
+:topic-id: komet-patterns-and-semantics
+:topic-type: concept
+:topic-status: draft
+:topic-keywords: field, meaning, purpose, data type, reference component, membership, Nextgen Navigator
+:topic-summary: Understand how a pattern gives one kind of record its meaning, purpose and fields, how each semantic records one component in that shape, and where Komet shows both.
+:description: Understand how a pattern gives one kind of record its meaning, purpose and fields, how each semantic records one component in that shape, and where Komet shows both.
+
+[[komet-patterns-and-semantics]]
+= Patterns and semantics
+
+A knowledge base contains four kinds of component.
+A _concept_ is an idea
+with an identity of its own;
+even its names are records about it,
+not part of it.
+A _pattern_ is the shape of one kind of record about a component.
+A _semantic_ is one such record:
+a name,
+a definition,
+an identifier,
+a membership.
+A _STAMP_ gives the status,
+time, author,
+module and path of each version of a concept,
+pattern or semantic;
+nothing is overwritten,
+and a change makes a new version.
+
+All that a knowledge base says about a concept,
+its names included,
+it says in semantics of patterns.
+For concepts,
+see xref:komet-concepts[Concepts and their descriptions];
+for STAMPs,
+see xref:komet-stamps[STAMPs: every version and who made it].
+
+== What a pattern is
+
+A printed form is a good picture of a pattern:
+it says what it is about
+and why it is filled in,
+and it has a box for each thing to write;
+each filled-in copy is a semantic.
+
+A pattern has:
+
+Meaning:: What a semantic of the pattern is about.
+Purpose:: Why semantics of the pattern are kept.
+Fields:: The values every semantic of the pattern gives,
+in order;
+a pattern may have none.
+
+Each field has its own meaning
+and purpose:
+what a value in that field is about,
+and why it is recorded.
+Each field also has a data type:
+the kind of value it takes,
+such as text,
+a whole number,
+true or false,
+a tree,
+or another component.
+
+The starter set's _Identifier Pattern_ is an example.
+Its meaning is _Identified Component_
+and its purpose is _External Identity Mapping_.
+It has two fields:
+the identifier's source,
+a component,
+and the identifier's value, text.
+
+A pattern has names,
+and may have a definition,
+as a concept does.
+Once a pattern exists,
+its fields are fixed:
+the Pattern window adds no field to it
+and changes no field's data type,
+though a field's meaning can still be corrected.
+
+== What a semantic is
+
+A semantic gives one record in the shape of its pattern:
+
+Pattern:: The pattern it is a semantic of.
+Reference component:: The component it is about:
+a concept,
+a pattern,
+or another semantic.
+Field values:: A value for each field of its pattern,
+in the pattern's order.
+
+A semantic's pattern
+and reference component never change;
+a change to its field values is a new version of the same semantic.
+Komet also calls the semantics of a pattern its _instances_
+or its _semantic elements_.
+
+== Semantics in the starter set
+
+Descriptions:: Each fully qualified name,
+regular name
+and text definition is a semantic of the _Description Pattern_,
+whose four fields give the language,
+the text,
+the case significance
+and the description type.
+See xref:komet-concepts[Concepts and their descriptions].
+Acceptability:: Whether a description is _Preferred_
+or _Acceptable_ in a dialect is a semantic of a dialect pattern,
+such as the _US Dialect Pattern_,
+about that description:
+a semantic about a semantic.
+Definitions:: A concept's stated definition is a semantic of the _Stated definition pattern_,
+and its inferred definition,
+which the reasoner writes,
+is one of the _Inferred definition pattern_;
+each has one field,
+a tree of axioms.
+See xref:komet-definitions[Stated and inferred definitions].
+Identifiers:: A semantic of the _Identifier Pattern_ gives one identifier of its
+reference component.
+Memberships:: A pattern
+with no fields records memberships:
+an active semantic of it is the membership.
+A concept in the Komet base model has a semantic of the _Komet base
+model component pattern_,
+which the actions *Add to Komet base model*
+and *Remove from Komet base model* write;
+see xref:komet-actions[Actions in menus and in the assistant].
+
+== Where Komet shows patterns and semantics
+
+=== In the navigator
+
+. In the journal's sidebar,
+choose *Nextgen Navigator*,
+then *Patterns*.
+. Open *SEMANTIC ELEMENTS* under a pattern to list its semantics,
+each named for its reference component
+and its pattern,
+as _… in Identifier Pattern_.
+A pattern
+with no semantics has no such list,
+and a long list ends by counting the semantics it leaves out.
+. Hover over a semantic to see each field's meaning
+and value.
+. Double-click a pattern to open it in a Pattern window,
+or a semantic to open it in a Semantic window.
+
+To find every semantic about one component,
+type its name in *Search instances by component*
+and choose it.
+Each pattern's list narrows to the semantics about that component,
+and the patterns that have some come first.
+
+.The navigator's Patterns, narrowed to the semantics about Decision tree.
+image::{adoc}/network.ike.guides/komet/images/patterns-and-semantics-navigator.png["The Nextgen Navigator tray with Patterns chosen and Decision tree typed in the search box; the patterns listed have semantics about Decision tree, each open to its SEMANTIC ELEMENTS: one in Block notation words pattern, four in Description Pattern, and one in Expression Language Keyword Pattern."]
+
+=== The Pattern window
+
+Under the pattern's name,
+identifiers and latest STAMP,
+the Pattern window has three sections:
+
+Pattern Definition:: The pattern's _Meaning_
+and _Purpose_.
+Description:: Its names,
+under _Fully qualified names:_
+and _Other names:_.
+Fields:: A table
+with a row for each field:
+its meaning,
+then its data type.
+
+To list the pattern's semantics,
+turn on *PROPERTIES* at the right of the toolbar
+and choose *INSTANCES*.
+The number beside _Instances_ counts them all,
+and *Search instances* narrows the list to the semantics about one component.
+Double-click a semantic to open it.
+
+.The Description Pattern in a Pattern window, with its instances listed.
+image::{adoc}/network.ike.guides/komet/images/patterns-and-semantics-pattern-window.png["A Pattern window for the Description Pattern: its name, Komet ID and STAMP at the top; a Pattern Definition section giving the meaning, Description semantic, and the purpose, Description Attachment; a Description section with its names; a Fields table with four rows, Language for description, Text, Description case significance and Description type, each with its data type; at the right, the INSTANCES tab, counting 6,507 instances and listing them."]
+
+=== The Semantic window
+
+The Semantic window's tab names its pattern,
+as _Description semantic_ does,
+and its title names the reference component
+and the pattern.
+The line beneath gives _Pattern:_,
+a link that opens the pattern,
+and the pattern's _Meaning:_
+and _Purpose:_.
+
+Reference Component:: The component the semantic is about,
+headed _Concept_,
+_Pattern_ or _Semantic_;
+double-click it to open it.
+Semantic Details:: The field values,
+each headed by its field's meaning.
+
+.A description semantic in a Semantic window: the concept it describes and its four field values.
+image::{adoc}/network.ike.guides/komet/images/patterns-and-semantics-semantic-window.png["A Semantic window whose tab reads Description semantic; its title reads Decision tree in Description Pattern, and the line beneath reads Pattern: Description Pattern, Meaning: Description semantic, Purpose: Description Attachment; the Reference Component section shows the concept Decision tree, headed Concept; the Semantic Details section shows the language, English Language, the text, decision-tree, the case significance and the description type."]
+
+The Concept window's sections show semantics too:
+its *Description* section shows the concept's descriptions,
+and its *Axiom* section its inferred
+and stated definitions.

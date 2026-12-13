@@ -1,0 +1,45 @@
+= Two exercise programmes for knee pain
+
+A comparison of two exercise programmes for a person with knee pain.
+Every number here is invented for the help pictures, and none of it is advice.
+
+[value-tree, id=knee-choice]
+----
+goal: k:KneeProgramme[Choice of exercise programme] @id=kp-goal
+  gate: k:HeartSafe[Safe with the person's heart condition] @id=kp-heart pass=safe
+  domain: k:KneeFavorable[Favorable effects] @id=kp-favorable polarity=favorable
+    criterion: k:PainReduction[Reduction in pain] @id=kp-pain better=higher
+    criterion: k:WalkingDistance[Walking distance] @id=kp-walking better=higher
+  domain: k:KneeUnfavorable[Unfavorable effects] @id=kp-unfavorable polarity=unfavorable
+    criterion: k:Falls[Falls] @id=kp-falls better=lower
+    criterion: k:SessionsMissed[Sessions missed] @id=kp-missed better=lower
+    criterion: k:MuscleSoreness[Muscle soreness] @id=kp-soreness better=lower
+----
+
+[effects-table, id=knee-effects, tree=knee-choice]
+----
+alternative: k:StrengthClasses[Strength classes] @id=strength-classes
+alternative: k:WaterExercise[Water exercise] @id=water-exercise
+row: k:HeartSafe[] @id=kp-heart
+  arm: strength-classes result=safe source=heart-check
+  arm: water-exercise result=safe source=heart-check
+row: k:PainReduction[] @id=kp-pain
+  arm: strength-classes mean=2.4 sd=1.1 n=30 source=group-1
+  arm: water-exercise mean=1.6 sd=1.2 n=30 source=group-1
+row: k:WalkingDistance[] @id=kp-walking
+  arm: strength-classes mean=410 sd=60 n=30 source=group-1
+  arm: water-exercise mean=420 sd=65 n=30 source=group-1
+row: k:Falls[] @id=kp-falls
+  arm: strength-classes count=10 of=40 source=class-register
+  arm: water-exercise count=2 of=40 source=class-register
+row: k:SessionsMissed[] @id=kp-missed
+  arm: strength-classes mean=2.0 sd=1.2 n=30 source=class-register
+  arm: water-exercise mean=3.4 sd=1.4 n=30 source=class-register
+row: k:MuscleSoreness[] @id=kp-soreness
+  arm: strength-classes low=2 likely=3 high=5 source=physio-panel
+  arm: water-exercise mean=1.5 sd=1.0 n=30 source=group-1
+----
+
+[forest-plot, table=knee-effects]
+----
+----

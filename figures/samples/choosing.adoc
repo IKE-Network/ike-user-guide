@@ -1,0 +1,25 @@
+= Choosing What to Ask For
+Robin Example
+:revdate: 2026-12-01
+:toc:
+
+[abstract]
+--
+This note proposes one way to record a decision, so that a second reader can check it.
+Every example in it is invented.
+--
+
+== The question
+
+A decision starts from a question that a reader can answer yes or no.
+The question names what is decided and for whom.
+
+== The choices
+
+Each choice is written as what would be done, not as a preference.
+A choice that cannot be carried out is left out.
+
+== The record
+
+The record keeps the question, the choices and the reasons, in the order they were written.
+A second reader checks the record against the evidence it names.

@@ -1,0 +1,208 @@
+// dashboard-change-sets
+// Topic: Change sets and their repositories
+// Type: task
+// Status: draft
+:topic-id: dashboard-change-sets
+:topic-type: task
+:topic-status: draft
+:topic-keywords: git, remote, push, preferences, sync, shared data, local data
+:topic-summary: See whom each kind of change set in a knowledge base's folder reaches, read the sync state of its git repositories, and give its change sets or your preferences a remote.
+:description: See whom each kind of change set in a knowledge base's folder reaches, read the sync state of its git repositories, and give its change sets or your preferences a remote.
+
+[[dashboard-change-sets]]
+= Change sets and their repositories
+
+Komet writes what changes in a knowledge base as change sets,
+in folders inside the knowledge base's folder in `~/Solor`.
+Each folder of a knowledge base is a separate copy
+with its own change sets,
+some of them in git repositories that sync
+with a remote.
+The Dashboard lists those repositories,
+gives the change sets
+and your preferences a remote,
+and says on *Notices*
+when a repository has work at risk
+or is behind.
+
+== What each kind of change set reaches
+
+Knowledge:: In `changeSets`,
+which the window calls _change sets_.
+Komet's sync shares them
+with the others
+who author the knowledge base.
+Shared:: In `sharedChangeSets`,
+which the window calls _shared data_.
+Komet's sync keeps them in a repository of their own,
+with the same remote as the knowledge,
+on the branch `shared`.
+Local:: Local data,
+such as a conversation
+with the assistant,
+does not sync
+with the knowledge base.
+Its change sets are in no repository,
+so they are only in this folder.
+Set aside:: In `unprocessedChangeSets`:
+change sets an upgrade could not load,
+which you chose to set aside.
+Komet does not load them.
+Documents in files:: Komet reads a document saved in a file from that file again,
+so the Dashboard does not count its change sets as unsaved work,
+and an upgrade leaves them behind.
+
+Your preferences,
+in `preferences`,
+are yours alone:
+your window layout,
+your journals,
+and your conversations
+with the assistant.
+They reach no one
+until you give them a remote
+and send them.
+
+== Seeing the repositories of a knowledge base
+
+. In the *Knowledge Bases* view,
+choose a knowledge base.
+. Under *Repositories*,
+the detail lists each git repository inside its newest folder,
+as in _Change sets · branch main · everything committed · has a remote_.
+
+A line may instead say _2 files not committed_,
+_no remote yet_
+or _2 commits not pushed_.
+The change sets
+or the preferences,
+while no repository yet,
+say _not a git repository yet_.
+Any other repository is shown by its path.
+
+The Dashboard reads the repositories
+when it starts,
+when you choose *↻* (Refresh),
+and every hour.
+It asks each remote
+whether it has commits the folder lacks,
+and pulls nothing itself.
+It needs git installed;
+without it,
+no repositories are listed.
+
+// FIGURE: dashboard-change-sets-repositories
+
+== Giving the change sets or your preferences a remote
+
+The change sets
+and your preferences each offer *Add remote…*
+until they have a remote.
+For the change sets,
+use the repository the other authors share,
+or an empty one.
+For your preferences,
+use a private repository;
+one can keep the preferences of all your knowledge bases,
+each on a branch named for its knowledge base.
+
+. Make the repository on your git host first.
+. Choose *Add remote…* under the change sets
+or the preferences.
+. Type the git address:
+`+https://…+`, `+ssh://…+`
+or `+user@host:path+`.
+. For your preferences,
+leave *Commit
+and push what is there now* ticked to send them at once,
+or clear it to set the remote alone.
+. Choose *Check*.
+The Dashboard asks the remote what it has
+and changes nothing.
+It lists,
+numbered, what adding the remote will do,
+or says in red why it cannot.
+. Choose *Add remote
+and push*,
+or *Add remote*
+when nothing is to be pushed.
+It is offered only
+while the address is the one checked.
+
+Adding the remote makes the folder a git repository
+when it is none,
+sets its remote,
+`origin`, and pushes only what adds to what the remote has.
+When the remote already has change sets
+or preferences that the folder lacks,
+nothing is pushed
+or merged.
+For the change sets,
+the Dashboard then says _Connect Komet's sync in Komet,
+with the same address._
+
+*Check* refuses a remote that _could not be read_,
+and, for your preferences,
+a knowledge base open in Komet,
+which writes its preferences
+while it runs.
+
+// FIGURE: dashboard-change-sets-add-remote
+
+== Sending your preferences
+
+Nothing sends your preferences by itself.
+When they have a remote
+and files not committed
+or commits not pushed,
+*Commit and push* shows under them.
+It commits what is in the folder
+and pushes it,
+as in _Committed 3 files
+and pushed._
+It does nothing
+while the knowledge base is open in Komet.
+It never merges:
+when the remote has preferences from another computer
+that this folder lacks,
+nothing is pushed,
+and the Dashboard says so.
+
+== What Notices says about a repository
+
+*Notices* has a card for each finding about the repositories of a
+knowledge base's newest folder:
+
+_2 files not committed in pizza-kb, preferences_:: Work at risk:
+commit them,
+so they can be pushed.
+_3 commits not pushed from pizza-kb, change sets_:: Work at risk:
+_Until they are pushed they are only on this machine._
+_4 commits to pull into pizza-kb, change sets_:: The remote has changes this folder does not have:
+pull them before you change the same things.
+_Could not check pizza-kb, change sets against its remote_:: The remote could not be asked,
+as when you are offline.
+
+Each card says what does the work:
+_Komet's sync does this._ for the change sets
+and the shared data,
+*Commit and push* for your preferences,
+and git for any other repository.
+For how cards are ordered
+and dismissed,
+see xref:dashboard-notices[Notices].
+
+// FIGURE: dashboard-change-sets-notice
+
+== Upgrades, removal and the command line
+
+An upgrade keeps a folder's change sets,
+preferences and repositories,
+and does not start
+while a repository has files not committed
+or commits not pushed.
+Removing a folder first names the work in it that is saved nowhere else.
+See xref:dashboard-knowledge-base-copies[Upgrading, copying and removing a knowledge base].
+To give a remote
+or send your preferences from a command line,
+see xref:dashboard-command-line[The ike-dashboard command].

@@ -1,0 +1,72 @@
+// komet-trash
+// Topic: The Trash
+// Type: reference
+// Status: draft
+// Seeded 2026-12-13 from the in-app help of komet-claude-plugin (META-INF/komet-help/komet-claude-plugin/trash.adoc).
+:topic-id: komet-trash
+:topic-type: reference
+:topic-status: draft
+:topic-keywords: put back, empty, delete, quit, conversation
+:topic-summary: Put back, delete or empty what you moved to Komet's Trash from an assistant card or an Instruction Editor card.
+:description: Put back, delete or empty what you moved to Komet's Trash from an assistant card or an Instruction Editor card.
+
+[[komet-trash]]
+= The Trash
+
+What you remove from an assistant card
+or an Instruction Editor card goes to Komet's Trash first,
+so a mistake can be undone.
+
+Move to Trash:: Right-click a conversation
+or an instruction set
+and choose *Move to Trash*.
+It leaves the list at once.
+Opening the Trash:: Choose the bin in the journal's left-hand sidebar;
+a count on it shows how many items the Trash contains.
+*🗑 Trash* below a card's list opens the same Trash.
+It lists everything in it,
+conversations and instruction sets alike,
+with what each is
+and when it was moved there.
+Put Back:: Select items
+and choose *Put Back*.
+Each returns to the card it came from.
+Delete:: Select items
+and choose *Delete…* to delete them for good.
+Empty Trash:: Deletes everything in the Trash for good.
+
+Deleting is final.
+A conversation is deleted
+with its file
+and with its journal in the knowledge base:
+every exchange recorded there,
+which is local data this knowledge base alone contains.
+To keep a copy,
+export the conversation first:
+see xref:komet-assistant[The Komet Assistant card].
+*View › Storage* moves a conversation to the Trash too,
+and the journal of one
+whose file is gone.
+An instruction set is deleted
+with its file.
+
+== Emptying when Komet quits
+
+*Empty the Trash
+when Komet quits*,
+at the bottom of the Trash,
+is on
+unless you turn it off.
+With it on,
+everything in the Trash is deleted as Komet quits,
+while the knowledge base is still open.
+With it off,
+the Trash keeps its contents
+until you empty it.
+
+Conversations that an earlier version of Komet only hid
+when they were deleted are in the Trash too,
+so they are deleted
+when it is next emptied.
+
+See xref:komet-kinds-of-data[Reach of data] for what local data is.

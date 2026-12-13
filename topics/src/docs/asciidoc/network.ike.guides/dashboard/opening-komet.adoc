@@ -1,0 +1,190 @@
+// dashboard-opening-komet
+// Topic: Opening a knowledge base in Komet
+// Type: task
+// Status: draft
+:topic-id: dashboard-opening-komet
+:topic-type: task
+:topic-status: draft
+:topic-keywords: pinned version, authors, assistant, heap, Memory window, UI driver, Developer options, process
+:topic-summary: Open a knowledge base from the Dashboard in the Komet version you choose, as yourself with or without your assistant, and with the memory it needs.
+:description: Open a knowledge base from the Dashboard in the Komet version you choose, as yourself with or without your assistant, and with the memory it needs.
+
+[[dashboard-opening-komet]]
+= Opening a knowledge base in Komet
+
+The Dashboard opens a knowledge base by starting a Komet on it.
+That Komet runs as a program of its own,
+so closing the Dashboard leaves it running.
+
+== Opening a knowledge base
+
+. In the *Knowledge Bases* view,
+choose the knowledge base in the list.
+. In its detail,
+find the row that starts
+with *Open*.
+It reads as one sentence:
+*Open*, in a Komet,
+as an author.
+. Choose *Open*.
+
+The footer says what was started,
+such as _Opening pizza-kb in Komet 26.1203.1802
+with 4 GB heap_,
+and *Show last log*,
+beside it,
+opens what that Komet writes.
+Komet then opens its author screen,
+where you sign in.
+
+// FIGURE: dashboard-opening-komet-open-row
+
+When a knowledge base has more than one folder,
+the *Folders* table lists them,
+and the *Open* row opens the one chosen there.
+Double-click a folder to open it,
+or right-click it:
+
+Open:: Opens it as the row would.
+Open with:: Opens it this time only in the installed Komet you choose,
+leaving the Komet set beside *Open* as it was.
+Memory…:: Opens the *Memory* window;
+see below.
+
+== Choosing the Komet
+
+The choice after _in_ sets the Komet the knowledge base opens in,
+whichever of its folders you open:
+
+Latest Komet:: Shown with its version,
+such as _Latest Komet (26.1203.1802)_;
+the knowledge base follows each new Komet you install.
+Komet and a version:: The knowledge base stays on that version
+until you change the choice.
+
+The choice lists every installed Komet that can open the knowledge base.
+One listed as _built on this computer_ is never the latest:
+a knowledge base opens in it only
+when you choose it.
+When no installed Komet can open it,
+*Open* is dimmed
+and the panel says what it needs,
+such as _Needs Komet 26.1021
+or later._
+
+== Choosing who Komet opens as
+
+The choice after _as_ comes from your file of authors,
+`.ike/authors.properties` in your home folder,
+which names you
+and may name the assistant you direct:
+
+_Robin Example, assisted by Robin's Claude_:: Your own work is committed as you,
+and the assistant's work as the assistant,
+with you as committer.
+_Robin Example, with no assistant_:: Every commit names you,
+the assistant's work included.
+
+The choice is kept for each folder,
+and a new folder starts
+with the assistant.
+A file that names no assistant gives your name alone.
+With no file,
+or one that cannot be used,
+the row ends at the Komet,
+and Komet's commits name whoever git's own settings name.
+From Komet 26.1122.2027 on,
+the author screen opens
+with you already chosen
+when the knowledge base has you as a user.
+
+== Memory
+
+The *Memory* line under the row says what the knowledge base opens
+with and
+whether that fits beside every Komet running on the computer,
+such as _Memory 20 GB heap · fits beside what is running_.
+
+When it does not fit,
+*Open* first asks in a window titled *Memory*,
+which says what is needed
+and what is free,
+such as _pizza-kb needs 24 GB;
+10 GB is free beside what is running._
+When closing other Komets would make room,
+it names them.
+It offers:
+
+Cancel:: Opens nothing.
+Open with 24 GB:: Opens it
+with all it needs,
+though the Komets together may then claim more memory than the computer has.
+Open with 10 GB:: Opens it
+with less,
+offered only
+when the folder's kind is _Rocks_,
+which keeps its data off the heap;
+it may run out under a heavier load.
+A spined-array knowledge base keeps all of its data on the heap,
+so it is never offered less.
+
+// FIGURE: dashboard-opening-komet-memory-question
+
+*Change…*, beside the line,
+and *Memory…*,
+on a folder's menu,
+open the *Memory* window.
+Under *This store*,
+clear *Use what it needs* to give this folder a heap of your own,
+kept on this computer.
+*Every store* sets the rule for all of them.
+
+== Opening with the UI driver
+
+The UI driver lets a program on this computer press buttons in a running Komet
+and take pictures of its windows.
+
+. In the *Komet* view,
+tick *Developer options*,
+at the foot of the list.
+The Dashboard keeps this setting.
+. Every *Open* row now ends
+with *with the UI driver*.
+Tick it,
+then choose *Open*.
+
+The footer gives Komet's port,
+which only programs on this computer can reach.
+A Komet
+with no UI driver ignores the port,
+so within 30 seconds the footer says
+whether a UI driver answers.
+A Komet that takes no option from the Dashboard cannot be given a port,
+and is not opened.
+The tick is cleared each time the Dashboard starts.
+
+== When the knowledge base is already open
+
+A folder is open in one Komet at a time,
+and its panel then says _Open in a Komet now._
+If you open it again,
+the new Komet says _This datastore is open in another process_
+and offers its own list of knowledge bases instead.
+Quit the other Komet first,
+in Komet
+or from the *Running* list described in
+xref:dashboard-komet-versions[Komet versions on this computer],
+or open another folder,
+such as a copy;
+see xref:dashboard-knowledge-base-copies[Upgrading, copying and removing a knowledge base].
+
+== Trial copies
+
+A trial copy opens like any folder,
+and its panel says what it is for,
+such as _Trial copy for:
+the new reading view._
+The window does not ask what a Komet is started for;
+the `open` command takes those words
+with `for=`,
+as xref:dashboard-command-line[The ike-dashboard command] describes.

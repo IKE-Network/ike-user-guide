@@ -1,0 +1,17 @@
+# topic-registry.yaml
+# Thin index — per-domain topic lists live in topic-registry/{domain-id}.yaml
+# Assembly definitions live in topic-registry/assemblies.yaml
+registry-version: "1.1"
+topic-count: 0
+
+domains:
+  - id: komet
+    title: "Using Komet"
+    file: topic-registry/komet.yaml
+    topic-count: 0
+  - id: dashboard
+    title: "Using the IKE Dashboard"
+    file: topic-registry/dashboard.yaml
+    topic-count: 0
+
+assemblies-file: topic-registry/assemblies.yaml

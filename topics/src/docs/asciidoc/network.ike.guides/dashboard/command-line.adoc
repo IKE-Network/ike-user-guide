@@ -1,0 +1,212 @@
+// dashboard-command-line
+// Topic: The ike-dashboard command
+// Type: reference
+// Status: draft
+:topic-id: dashboard-command-line
+:topic-type: reference
+:topic-status: draft
+:topic-keywords: terminal, script, exit status, refusal, trial copy, self-update
+:topic-summary: Run the Dashboard's actions from a terminal or a script, and read how each command answers or refuses.
+:description: Run the Dashboard's actions from a terminal or a script, and read how each command answers or refuses.
+
+[[dashboard-command-line]]
+= The ike-dashboard command
+
+`ike-dashboard`, a second program installed beside the one
+that opens the IKE Dashboard's window,
+runs the window's actions,
+and a few more,
+from a terminal
+or a script.
+
+== Where it is
+
+On a Mac it is `/Applications/IKE Dashboard.app/Contents/MacOS/ike-dashboard`,
+or the same under `~/Applications`.
+On Windows it is `ike-dashboard.exe` in `%LOCALAPPDATA%\IKE Dashboard`;
+run it from a command prompt.
+Below, `ike-dashboard` stands for the whole path.
+With no command,
+it runs `list`.
+
+== How a command answers
+
+A command that did what it was asked ends
+with status 0.
+One that is refused,
+or not written as it must be,
+ends with status 1
+and writes its reason alone.
+A failure nobody foresaw ends
+with status 2
+and a stack trace.
+
+A command asks nothing.
+Where the window would ask a question,
+the command refuses,
+and its refusal names the word that answers it
+when added to the command:
+
+`memory=full`, `memory=less`:: For `open`,
+when the knowledge base does not fit in the memory that is free:
+open it
+with all it needs,
+or with the most that fits.
+`unsaved=trash`:: For `trash`,
+when a folder contains work that is saved nowhere else.
+`unopenable=accept`:: For `komet-trash`,
+when no Komet left could open some knowledge base.
+`for=none`:: For `quit`,
+for a Komet started
+with no words for what it is for,
+which may be someone's own.
+`signal=terminate`:: For `quit`,
+when the Komet is still running after the wait.
+
+== The window's actions
+
+A folder is named by its name in `~/Solor`,
+or its path there;
+a command acts on no other folder.
+
+`copy <folder> <new-name> [for=<a few words>] [by=person|assistant]`:: Copies the folder beside itself,
+with its change sets,
+preferences and repositories,
+as *Copy to a new folder…* does.
+`for=`, at most 80 characters,
+says what the copy is for
+and makes it a trial copy;
+`by=assistant` records your assistant as its maker.
+`open <folder> [komet=<version>] [assistant=yes|no] [memory=full|less] [for=<a few words>] [driver]`:: Opens the folder in the Komet it is set to,
+else the latest,
+with or
+without your assistant as the folder is set.
+`komet=` and `assistant=` are used once,
+not kept.
+`for=` says what the Komet is started for.
+`driver`, a developer option,
+starts Komet
+with its UI driver
+and gives the port.
+The reply gives Komet's log and,
+on a Mac,
+its process.
+`trash <folder> … [unsaved=trash]`:: Moves folders to the Trash,
+as *Move to Trash…* does.
+`open` and `trash` refuse a folder that a Komet has open.
+`komet-trash <version> … [unopenable=accept]`:: Moves installed Komets to the Trash,
+refusing one that is running.
+Knowledge bases set to open in one then open in the latest Komet.
+`komet-install-folder <folder> [version=<version>]`:: Installs a Komet built on this computer,
+from its folder
+or the working set that built it,
+as *Install from a folder…* does.
+It is listed as _built on this computer_
+and opens a knowledge base only
+when chosen,
+in the *Open* row
+or with `komet=`.
+`running`:: The Komets running on this computer,
+whoever started them,
+with what the *Running* list shows of each.
+`quit <process> [for=none] [signal=terminate] [threads=komet|dashboard|both|none]`:: Asks the Komet
+with that process number to quit,
+as its own *Quit* does,
+and waits 30 seconds.
+With `signal=terminate`,
+`threads=` first writes what Komet's threads are doing to a file.
+
+On Windows the Trash is the Recycle Bin,
+`running` may leave out a Komet the dashboard installed,
+and `quit` refuses:
+quit the Komet in its own window.
+The window's side is in
+xref:dashboard-knowledge-base-copies[Upgrading, copying and removing a knowledge base],
+xref:dashboard-opening-komet[Opening a knowledge base in Komet]
+and xref:dashboard-komet-versions[Komet versions on this computer].
+
+[source,bash]
+----
+ike-dashboard copy pizza-kb pizza-trial for="the new reading view"
+ike-dashboard open pizza-trial assistant=no
+ike-dashboard running
+ike-dashboard quit 4711
+----
+
+== Looking
+
+`list`:: The knowledge bases in `~/Solor`,
+with kind,
+size, the Komet that opens each,
+and other copies;
+`*` marks the copy the window shows in bold.
+`check`:: The same,
+with whether Nexus has a newer version.
+`notices`:: What xref:dashboard-notices[Notices] would show,
+changing nothing there.
+`komets`:: The Komet versions installed,
+with their folders.
+`authors`:: The person Komet is started as,
+then their assistant,
+from `~/.ike/authors.properties`.
+
+== Knowledge bases and projects
+
+These do what the *Projects* tab does,
+in `~/knowledge-bases`;
+see xref:dashboard-projects[Projects that build knowledge bases].
+All but `projects` need JDK 27
+or later,
+and git.
+
+`projects`:: The projects,
+with their knowledge sources,
+members, and git state.
+`kb-draft <name> knowledgeSources=<…> [folder=<path>] [property=value …]`:: What `kb-new`,
+with the same words,
+would create in a local git repository,
+writing nothing.
+`knowledgeSources=` lists the knowledge sources in load order,
+separated by commas.
+The folder is `~/knowledge-bases/<name>`
+unless `folder=` names another.
+A name already used is refused,
+and a free one offered.
+`kb-remote-draft <project> <git-url>`:: What `kb-remote`,
+with the same words,
+would do:
+give the project its remote,
+commit that change
+and push.
+`ws-new <name> [groupId]`:: Makes an empty working set.
+`ws-add <working-set> <project>`, `ws-remove <working-set> <member>`:: Moves a project into a working set,
+or back out.
+
+== Remotes for change sets and preferences
+
+The window's side is in
+xref:dashboard-change-sets[Change sets and their repositories].
+
+`changes-remote <folder> <git-url>`:: Gives a knowledge base's change sets their remote:
+makes their repository
+when there is none,
+sets the remote,
+and pushes only what adds to it.
+`preferences-remote <folder> <git-url>`:: The same for your preferences,
+committed on a branch named for the knowledge base;
+use a private repository.
+`changes-remote-check`, `preferences-remote-check`:: Say, step by step,
+what the command
+without `-check` would do.
+`preferences-send <folder>`:: Commits your preferences
+and pushes them,
+never while the knowledge base is open in Komet,
+and merging nothing.
+
+== Keeping the dashboard current
+
+`dashboard-latest`:: The newest version of the IKE Dashboard on Nexus.
+`self-update [application]`:: Replaces this dashboard,
+or the application named,
+with the newest version once the command has ended,
+and opens it.

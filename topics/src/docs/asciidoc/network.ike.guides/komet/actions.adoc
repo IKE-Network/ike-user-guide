@@ -1,0 +1,192 @@
+// komet-actions
+// Topic: Actions in menus and in the assistant
+// Type: concept
+// Status: draft
+:topic-id: komet-actions
+:topic-type: concept
+:topic-status: draft
+:topic-keywords: identicon, Inactivate component, unpublished change, refusal, rules, stated definition
+:topic-summary: Run Komet's actions from a component's menu or through the Komet Assistant, and see where an action's change waits until you publish it.
+:description: Run Komet's actions from a component's menu or through the Komet Assistant, and see where an action's change waits until you publish it.
+
+[[komet-actions]]
+= Actions in menus and in the assistant
+
+An action is one thing done to the knowledge base through Komet:
+retiring a component,
+editing a block of an IKE Document,
+sharing a document.
+Komet offers each action
+where it makes sense:
+on a menu,
+on a card's own controls,
+or to the Komet Assistant.
+Wherever you start an action,
+it does the same thing,
+it is refused for the same reasons,
+and what it writes waits for you in the same way.
+
+== Seeing what you can do with a component
+
+. Open the concept
+or pattern in a window of the journal.
+. Right-click the identicon beside its name,
+at the top of the window.
+
+In a concept's window the menu starts
+with an *Add to*
+or *Remove from* item for each membership pattern,
+which publishes the change at once.
+Then come the actions the rules offer for the component as the window's
+view shows it now:
+
+Inactivate component:: For an active component.
+Writes a new version of it,
+inactive, with every field as it was.
+Nothing is deleted,
+and the component can be made active again.
+Activate component:: For an inactive component:
+the same,
+made active.
+Add to Tinkar base model and Add to Komet base model:: For a concept that is not a member of that model;
+a member offers *Remove from Tinkar base model*
+or *Remove from Komet base model* instead.
+
+A plugin's rules add items of their own,
+such as *Copy as HTML (for email)*,
+which copies the component,
+formatted, to paste into an email.
+*Inactivate component*
+and *Activate component* take their names from their concepts,
+as your view names them.
+
+.The identicon menu of a concept window.
+image::{adoc}/network.ike.guides/komet/images/actions-identicon-menu.png["A concept window for Decision tree with a menu open beside its identicon, listing Add to SOLOR concept assemblage, Add to Komet base model, Add to Tinkar base model, Configure Zulip connection, Copy as HTML (for email), Inactivate component and Post state + history to Zulip."]
+
+== After you choose a change
+
+A change the rules offer is written at once,
+with no message
+when it succeeds.
+It waits in the journal's *Unpublished Changes* tray,
+where an inactivation is marked _Inactivated_,
+until you publish
+or discard it there.
+
+*Inactivate component*
+and *Activate component* are refused
+when the component does not allow them,
+and nothing is written;
+a dialog headed
+with the action's name says why.
+The items Komet's own rules offer never write on top of a change
+that is not yet settled.
+Choose *Activate component* on a component
+whose inactivation you have not published,
+and the dialog says that it _has an uncommitted change;
+commit or cancel it first_:
+discard the inactivation in the tray instead.
+
+.An inactivation waits in the Unpublished changes tray until you publish or discard it.
+image::{adoc}/network.ike.guides/komet/images/actions-unpublished-inactivated.png["The Unpublished changes tray listing Decision tree, struck through and tagged Inactivated, with Discard all and Publish all at its foot; beside it, the concept window shows Status: Inactive."]
+
+== Knowing what an action leaves for you
+
+Komet's actions are concepts of the starter set,
+beneath _Komet action_,
+each with a definition that says what it does;
+search for one as for any concept.
+Its kind says what becomes of its work:
+
+Change action:: Writes a new component,
+or a new version of one,
+which waits for you to publish
+or discard it;
+in an IKE Document,
+for you to commit,
+save or discard the edit.
+_Inactivate component_,
+_Edit document block_
+and _Add concept set_ are change actions.
+Storage action:: Takes a whole document out of the knowledge base,
+shares it,
+makes it local,
+deletes it,
+or brings data in from a file.
+It is complete
+when it ends,
+with nothing left to publish,
+so most storage actions ask you first.
+Read action and Navigate action:: Report on the knowledge base,
+or change what you see,
+and write nothing in it.
+
+A storage action
+or an export says how it went in a brief notice in the window,
+and keeps the outcome as a line in *View › Warnings
+and Errors*.
+
+== The same action on a card and in the assistant
+
+A card
+and the assistant perform the very same actions:
+
+* *Edit block*,
+*Insert* and *Delete block…* on an IKE Document's right-click menu,
+and *Edit sentence…* in its Graph view,
+are what the assistant performs
+when it edits the document for you.
+See xref:komet-stamped-document[The IKE Document card].
+* The concept set editor writes a set's names
+and specification through the actions the assistant uses.
+See xref:komet-concept-sets[The Concept Set Specification tool].
+* The storage gestures,
+such as *Share…*
+and *Make Local…* on an IKE Document
+or in *View › Storage*,
+and *Export…* of a conversation,
+are what the assistant can only offer,
+as a button you choose.
+
+So both refuse an edit for the same reasons:
+the card's status line gives the reason,
+as in _Edit not saved:_
+and why,
+and the assistant is given the same reason to tell you.
+What the assistant writes carries its own name,
+and waits for you as your own changes do;
+xref:komet-assistant[The Komet Assistant card] says how you settle each kind.
+
+== What the rules offer
+
+Rules decide what a component's menu offers:
+each looks at what you right-clicked
+and offers the actions that make sense there.
+The menu is worked out each time you open it,
+so it follows the component as it stands.
+
+Rules also decide the edits of a stated definition.
+In a stated definition you are editing,
+right-click a row,
+or choose the *+* that appears
+when you point at it,
+to see edits such as *Add is-a*,
+*Add role group*,
+*Change role type*
+and *Remove axiom*.
+*Add necessary set* is offered only
+while the definition has none.
+
+A rule set you save
+or accept in xref:komet-rules[The Rules card] takes part at once,
+and what it offers appears in the same menus.
+A rule can offer one of Komet's actions,
+such as *Inactivate component*,
+and its item behaves as Komet's own.
+If a rule written in Komet fails
+while a menu is worked out,
+Komet takes its rule set out of use
+and makes the menu from the other rules;
+after *Refresh*,
+the Rules card lists that rule set as _Not in use_,
+with what went wrong.

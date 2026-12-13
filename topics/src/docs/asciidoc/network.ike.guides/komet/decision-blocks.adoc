@@ -1,0 +1,244 @@
+// komet-decision-blocks
+// Topic: Decision tree blocks
+// Type: task
+// Status: draft
+:topic-id: komet-decision-blocks
+:topic-type: task
+:topic-status: draft
+:topic-keywords: graphlet model, tornado chart, ledger, cohort, what-if, expected cost, complex concept
+:topic-summary: Draw a decision as a tree in an IKE Document, compare its alternatives, and see which values would change the choice.
+:description: Draw a decision as a tree in an IKE Document, compare its alternatives, and see which values would change the choice.
+
+[[komet-decision-blocks]]
+= Decision tree blocks
+
+A decision tree draws a choice:
+a square
+where someone chooses,
+a circle
+where chance decides,
+a triangle
+where a path ends.
+Komet works out what each alternative is expected to cost,
+and marks the one that costs least.
+The tree
+and its numbers are one block,
+the model,
+which a decision tree block
+and a tornado block draw.
+
+== Asking the assistant for a tree
+
+. In a Komet Assistant card,
+describe the decision:
+the alternatives,
+what may follow each,
+how likely,
+and at what cost.
+. Ask for a decision tree,
+counted out for 100 to see how many go each way.
+
+The assistant replies
+with a model,
+a tree
+and a tornado chart,
+and Komet draws each in place of its text.
+When Komet finds a fault,
+it sends its findings back in a turn headed _Komet_,
+and the reply is corrected,
+at most twice.
+
+To keep the decision,
+ask the assistant to write it up in a document,
+or choose *Document › Open beside…* to pair a document
+with the conversation.
+See xref:komet-assistant[The Komet Assistant card].
+
+== Writing one in an IKE Document
+
+. Click in the paragraph the decision should follow,
+right-click, and choose *Insert › Graphlet model*.
+A small model opens for editing:
+change its names
+and numbers,
+and save the edit.
+. Click in a paragraph
+where the drawing should go,
+right-click, and choose *Insert › Decision tree*
+or *Insert › Tornado*.
+Each draws the document's first model.
+
+See xref:komet-document-editing[Editing an IKE Document] for saving
+and committing an edit.
+A model has a line for each part of the tree,
+indented beneath the part it follows:
+
+[source,asciidoc]
+-----
+[graphlet-model, id=infection-model]
+----
+decision: k:TreatNow[Treat the suspected infection at once?] @id=treat-decision
+  parameter = [0.15,0.15] k:Prior[Chance the infection is present] @id=prior basis=estimated
+  alternative: k:TreatAtOnce[Treat at once] @id=treat-at-once
+    money = [2000,2000] k:Usd[US dollar] @id=usd
+    outcome: k:Recovered[Recovered] @id=recovered
+  alternative: k:WaitAndWatch[Wait and watch] @id=wait-and-watch
+    chance: k:Infection[Whether the infection is present] @id=infection
+      event: k:Present[Infection present] @id=present
+        p = from k:Prior[] @id=prior
+        money = [25000,25000] k:Usd[US dollar] @id=usd
+        outcome: k:Complication[Complication of an untreated infection] @id=complication
+      residual: k:Absent[Infection absent] @id=absent
+        outcome: k:Recovered[Recovered] @id=recovered
+----
+
+[decision-tree, model=infection-model, cohort=100]
+----
+----
+-----
+
+Each part names a concept,
+`k:Key[Name] @id=identity`:
+its fully qualified name,
+and the knowledge base's identifier
+or a symbol of your own.
+
+`decision:`, `alternative:`:: A choice
+and its courses;
+the first line is a decision.
+`chance:`, `event:`, `residual:`:: What chance decides,
+each event's share on a `p =` line,
+and one residual that takes the share left.
+`outcome:`:: Where a path ends.
+`money =`, `health =`, `count =`:: A branch's cost in money
+or healthy years,
+or what it counts:
+an interval,
+then its unit.
+`parameter =`:: A value stated once under the first line,
+which another reads
+with `from`.
+
+A drawing may add `health-price=`,
+the price of a healthy year,
+100000 unless set.
+
+== Reading the tree
+
+.A decision tree for 100 patients with a sore throat: testing and treating the positives is chosen, at an expected $42 a patient against $50 and $60.
+image::{adoc}/network.ike.guides/komet/images/decision-blocks-tree.png["A decision tree with a square for the choice, circles for chances and triangles for outcomes. The run for test, treat the positives is heavy and open, through the cause of the sore throat, the test result and a side effect; treat everyone and treat no one are crossed and folded. Beneath it, the ledger per 100 who take each alternative, the sentences comparing them, and the legend."]
+
+Beside each square,
+circle and triangle,
+⇒ gives the expected cost per patient from that point on.
+The chosen alternative is drawn heavy
+and a rejected one crossed.
+Above a branch are its name
+and share;
+beneath it,
+how many of the cohort take it,
+then what it costs.
+Hover a number to see how it was worked out;
+click a square
+or circle to fold
+or open it.
+
+Beneath the tree:
+
+Ledger:: _Per 100
+who take each alternative_,
+what each costs
+and counts;
+the chosen row is bold.
+Sentences:: What the chosen alternative costs
+or spares against the next best.
+Legend:: What the numbers mean.
+
+The sign ⊢ beside a node shows the ANF statements it reads;
+click it to edit one.
+
+== Trying other values
+
+.The tornado chart, with Set a value open on one of its values.
+image::{adoc}/network.ike.guides/komet/images/decision-blocks-tornado.png["A tornado chart of eight bars around the base value of $8, four of them marked where the choice flips, with the Set a value panel open beneath the name of the chance that the sore throat is bacterial, showing its range from 0.1000 to 0.4000, a slider and the value 0.300; beneath the chart, the answer at that value: an expected cost of $51, still choosing test, treat the positives."]
+
+The tornado chart moves one value at a time across its range.
+Its axis is what the next best alternative would cost less what the
+chosen one costs:
+zero is break-even,
+and _flips at_ marks
+where the choice changes.
+
+. Click a value's name in the chart.
+*Set a value* opens,
+with a slider.
+. Move the slider;
+the trees follow once it rests for a second.
+. Press Esc to close it;
+the model takes the value.
+
+A click on a bar,
+or on a dotted number in the tree,
+tries a value too.
+The *Expand* button at a block's corner opens a review of every value
+beside the tree,
+saved only
+with *Save in document*.
+
+== Concepts the knowledge base lacks
+
+A name
+whose identifier the knowledge base contains is drawn as its concept.
+Any other name has a dashed edge:
+_Not in the knowledge base:
+read as a concept local to this block_.
+To use the knowledge base's concepts,
+write their identifiers after `@id=`,
+or ask the assistant to find them.
+
+Saving an edit of a model in an IKE Document also writes the model
+into the knowledge base,
+uncommitted, with a concept for each name it lacked.
+If the decision's name already has a different tree,
+nothing is written:
+give the new decision a more specific name.
+
+== The decision point as a complex concept
+
+To say whom a decision is for,
+write a `complex-concept` block
+whose `concept:`
+line has the decision's `@id`,
+or ask the assistant for one.
+The decision's chip then carries ⊞;
+rest on it to read the concept's prerequisites.
+
+. Click ⊞,
+or right-click the chip
+and choose *Edit complex concept*.
+. The concept opens beside the chip;
+change it there.
+. Press Esc to close it.
+
+.The decision point as a complex concept, opened from the mark on its chip.
+image::{adoc}/network.ike.guides/komet/images/decision-blocks-decision-point.png["A panel titled Complex concept beside the decision's chip, Test before treating?, saying what it is a kind of, what it is focused on, and its one given, Sore throat, present, with the buttons Edit, Write back to the block and Propose."]
+
+== Correcting a block
+
+Komet lists its findings beneath the tree,
+each naming the part it is about.
+A block it cannot read says _Decision tree not read_
+or _Model not read_,
+with the reasons.
+
+In an IKE Document,
+right-click the block,
+choose *Edit block*,
+and correct its lines.
+In a conversation,
+ask the assistant to change the tree.
+
+For values a calculator works out,
+see xref:komet-calculator-blocks[Calculator blocks];
+for weighing benefits against risks,
+xref:komet-benefit-risk-blocks[Benefit-risk blocks].

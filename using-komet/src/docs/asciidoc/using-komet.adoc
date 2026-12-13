@@ -1,0 +1,103 @@
+= Using Komet
+:doctype: book
+:toc: left
+:toclevels: 2
+:icons!:
+:webfonts!:
+:data-uri:
+:author: IKE Network
+:description: How to use Komet: the building blocks of a knowledge base, IKE Documents, decision blocks, concept sets, the Komet Assistant and knowledge bases.
+:komet-version: 26.1213.949
+
+[preface]
+== About this book
+
+This book is the help for Komet,
+the IKE Network's application for knowledge bases
+and the documents written from them.
+It starts
+with Komet's first windows
+and the building blocks every knowledge base is made of:
+concepts, patterns
+and semantics,
+STAMPs, views,
+definitions and the hierarchy.
+Then it takes each part of Komet in turn:
+IKE Documents,
+decision blocks,
+concept sets
+and clauses,
+the Komet Assistant,
+and knowledge bases.
+
+The pictures are taken from Komet {komet-version},
+opened on the starter set's knowledge base.
+A Komet of another version may look a little different.
+
+include::{adoc}/network.ike.guides/komet/getting-started.adoc[leveloffset=+1]
+
+== The building blocks
+
+include::{adoc}/network.ike.guides/komet/concepts.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/patterns-and-semantics.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/stamps.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/views.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/definitions.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/navigation.adoc[leveloffset=+2]
+
+== IKE Documents
+
+include::{adoc}/network.ike.guides/komet/stamped-document.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/opening-a-document.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/side-panel.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/document-editing.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/document-pages.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/document-tables.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/document-annotations.adoc[leveloffset=+2]
+
+== Decision blocks
+
+include::{adoc}/network.ike.guides/komet/decision-blocks.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/calculator-blocks.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/benefit-risk-blocks.adoc[leveloffset=+2]
+
+== Concepts and sets
+
+include::{adoc}/network.ike.guides/komet/concept-sets.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/complex-clauses.adoc[leveloffset=+2]
+
+== The Komet Assistant
+
+include::{adoc}/network.ike.guides/komet/assistant.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/instruction-editor.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/rules.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/actions.adoc[leveloffset=+2]
+
+== Knowledge bases
+
+include::{adoc}/network.ike.guides/komet/knowledge-base-composition.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/kinds-of-data.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/stores.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/knowledge-sets.adoc[leveloffset=+2]
+
+include::{adoc}/network.ike.guides/komet/trash.adoc[leveloffset=+2]

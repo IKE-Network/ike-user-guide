@@ -1,0 +1,236 @@
+// komet-benefit-risk-blocks
+// Topic: Benefit-risk blocks
+// Type: task
+// Status: draft
+:topic-id: komet-benefit-risk-blocks
+:topic-type: task
+:topic-status: draft
+:topic-keywords: value tree, effects table, forest plot, criterion, gate, effect size, Insert menu
+:topic-summary: Compare two alternatives on criteria that share no unit, with a value tree, an effects table and a forest plot in an IKE Document.
+:description: Compare two alternatives on criteria that share no unit, with a value tree, an effects table and a forest plot in an IKE Document.
+
+[[komet-benefit-risk-blocks]]
+= Benefit-risk blocks
+
+A benefit-risk assessment compares two alternatives on criteria
+that share no unit.
+An IKE Document states one in three blocks:
+a *value tree* says what is compared,
+an *effects table* what was found for each alternative,
+and a *forest plot* draws the effects on one scale.
+Komet computes each effect
+and which alternative it favors,
+and draws all three in the Reading view.
+
+The blocks are only the document's text:
+Komet writes nothing of them into the knowledge base.
+Like the blocks of xref:komet-decision-blocks[Decision tree blocks]
+and xref:komet-calculator-blocks[Calculator blocks],
+they are written as indented lines.
+
+== Adding the three blocks
+
+. In the Reading view,
+  right-click the block the new one should follow
+  and choose *Insert › Value tree*.
+  Komet adds a tree
+  with a goal,
+  two domains
+  and a criterion in each,
+  and opens it for editing.
+. Write your own parts in their place,
+and choose *Save*.
+. Right-click beside the tree,
+choose *Insert › Effects table*,
+write your evidence,
+and choose *Save*.
+. Right-click beside the table
+and choose *Insert › Forest plot*.
+A plot needs nothing written,
+so choose *Cancel* to close its editor.
+
+The new table names the new tree by its `id`,
+and the new plot names the table;
+if you rename an `id`,
+change the block that names it too.
+To change a block later,
+double-click it,
+or right-click beside it
+and choose *Edit block*:
+each is edited as its text;
+see xref:komet-document-editing[Editing an IKE Document].
+
+== Writing a value tree
+
+The attribute line gives the tree an identifier,
+as `[value-tree, id=knee-choice]`.
+Each line is one part,
+indented beneath its parent:
+a word
+and a colon,
+the part's concept,
+and what is said of it,
+as `criterion: k:PainReduction[Reduction in pain] @id=kp-pain better=higher`.
+
+`goal`:: The root:
+what the assessment decides.
+`domain`:: A group of criteria.
+`polarity=favorable` or `polarity=unfavorable` says
+whether its effects count for an alternative
+or against it.
+`criterion`:: A leaf the alternatives are compared on.
+`better=higher` or `better=lower` says
+which way is better.
+`gate`:: A leaf
+whose result is not traded against the others.
+`pass=` names the result an alternative must have,
+as `pass=safe`.
+
+Komet draws the tree from left to right,
+each part a concept chip,
+with _lower is better_
+or _higher is better_ under a criterion
+and _gate:
+must be_
+and that result under a gate,
+as _gate:
+must be safe_.
+A tree
+without a single goal at its root,
+or a criterion that does not say
+which way is better,
+is reported in orange beneath it.
+
+.A value tree: one gate and two domains of criteria.
+image::{adoc}/network.ike.guides/komet/images/benefit-risk-blocks-value-tree.png["A value tree drawn from left to right: the goal Choice of exercise programme, the gate Safe with the person's heart condition marked must be safe, the domain Favorable effects with Reduction in pain and Walking distance, each marked higher is better, and the domain Unfavorable effects with Falls, Sessions missed and Muscle soreness, each marked lower is better. Each chip carries a question mark, since the sample's concepts are not in the knowledge base."]
+
+== Writing an effects table
+
+The attribute line names the tree,
+as `[effects-table, id=knee-effects, tree=knee-choice]`.
+
+`alternative`:: One of the two alternatives,
+with its `@id`.
+A positive effect favors the first.
+`row`:: The evidence on one leaf of the tree,
+named by the leaf's `@id`.
+`arm`:: Under a row,
+what is known of one alternative,
+starting with that alternative's identifier,
+as `arm: strength-classes`:
+`mean=`, `sd=`
+and `n=` for a measured sample;
+`count=` and `of=` for how many had the outcome;
+`low=`, `likely=`
+and `high=` for a range a person gave;
+or `result=` for a word,
+which a gate reads.
+`source=` says
+where the value came from.
+
+[source,text]
+-----
+[effects-table, id=knee-effects, tree=knee-choice]
+----
+alternative: k:StrengthClasses[Strength classes] @id=strength-classes
+alternative: k:WaterExercise[Water exercise] @id=water-exercise
+row: k:Falls[] @id=kp-falls
+  arm: strength-classes count=10 of=40 source=class-register
+  arm: water-exercise count=2 of=40 source=class-register
+----
+-----
+
+== Reading the effects table
+
+The table has a row for every criterion
+and gate,
+in the tree's order,
+under its domain's name;
+gates stand under _Gates,
+not traded_.
+A leaf
+with no evidence keeps its row,
+which reads _No evidence_.
+The columns are the criterion,
+the two alternatives,
+_Effect (95% CI)_
+and _Favors_.
+
+Komet computes the effect:
+Hedges' g from two measured samples,
+and from two counts an odds ratio
+whose logarithm is divided by 1.81,
+unless a count is none
+or all of its sample.
+It turns the sign
+where lower is better,
+so a positive effect always favors the first alternative.
+_Favors_ names that alternative
+when the interval leaves out zero,
+says _Not separated_
+when it does not,
+and _Not determinable_
+when there is nothing to compute from,
+such as a range a person gave.
+A gate's row says _Both pass_,
+_Neither passes_,
+or which alternative _does not pass_.
+
+Point at an effect to see how it was computed,
+as _Computed by Komet:
+Hedges' g_,
+or at an arm to see its source.
+Beneath the table a sentence counts the rows,
+as _2 favor Strength classes,
+1 favor Water exercise,
+1 not separated,
+1 with nothing to compute from._
+In orange beneath it come a leaf
+with no evidence,
+a value
+with no source,
+and a row that names no leaf.
+The rows are not weighed against each other.
+
+.The effects table Komet works out from the evidence.
+image::{adoc}/network.ike.guides/komet/images/benefit-risk-blocks-effects-table.png["An effects table of Strength classes against Water exercise, grouped under Gates, not traded, Favorable effects and Unfavorable effects, with each row's two arms, its effect and 95% interval, and the alternative it favors: both pass the heart gate, and Muscle soreness, a range against a measured sample, is not determinable; beneath it, the sentence counting the rows."]
+
+== Reading the forest plot
+
+A plot contains nothing of its own:
+`[forest-plot, table=knee-effects]`,
+with nothing between its fences.
+It draws one line for each criterion,
+under _Favorable_
+or _Unfavorable_ as its domain's polarity says;
+gates are not drawn.
+A square marks the effect
+and a line its interval:
+a filled square
+when the interval leaves out zero,
+a hollow one
+when it does not.
+Beside each line its effect stands in words,
+or _Nothing to compute from_.
+Beneath the axis,
+_← Favors Water exercise_
+and _Favors Strength classes →_ name the two sides.
+
+.The forest plot of the same table.
+image::{adoc}/network.ike.guides/komet/images/benefit-risk-blocks-forest-plot.png["A forest plot with one line per criterion under Favorable and Unfavorable: filled squares where the interval leaves out zero, a hollow square for Walking distance, and Nothing to compute from for Muscle soreness."]
+
+== When a block is waiting
+
+A table draws once the tree it names has been drawn,
+and a plot once its table has.
+Until then it says _Waiting for the value tree this table names._
+or _Waiting for the effects table this plot names._
+Check that its `tree=`
+or `table=` matches an `id=`,
+and that the table names exactly two alternatives.
+
+In the Page layout
+and in a PDF,
+each block prints as a figure.
+A block still waiting prints as its text;
+see xref:komet-document-pages[An IKE Document on pages].

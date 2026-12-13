@@ -1,0 +1,188 @@
+// dashboard-notices
+// Topic: Notices
+// Type: reference
+// Status: draft
+:topic-id: dashboard-notices
+:topic-type: reference
+:topic-status: draft
+:topic-keywords: first screen, work at risk, New on Nexus, Dismiss, Show, Refresh, newer version
+:topic-summary: See what needs your attention on this computer, from work not yet committed or pushed to newer versions on Nexus, and act on each finding or dismiss it.
+:description: See what needs your attention on this computer, from work not yet committed or pushed to newer versions on Nexus, and act on each finding or dismiss it.
+
+[[dashboard-notices]]
+= Notices
+
+*Notices* is the first screen of the IKE Dashboard.
+It shows one card for each finding of the Dashboard's checks,
+each with the action that deals
+with it.
+To come back to it from another view,
+choose *Notices*,
+at the right of the switch at the top of the window.
+The switch counts the cards
+and those at risk,
+as in _Notices · 3 (1 at risk)_,
+in red
+while a card is at risk.
+With no cards,
+the screen says _Nothing needs your attention._
+
+// FIGURE: dashboard-notices-screen
+
+== The order of the cards
+
+Work at risk comes first,
+on pale red,
+then what you can do,
+on pale orange,
+then news,
+on pale blue.
+Within each group the cards are in the order of their titles.
+
+A card about what Nexus
+or a remote said ends
+with when that was checked,
+as in _checked 2026-12-13 09:30_.
+When the latest check failed,
+the card shows what the last check found
+and says _The latest check failed._
+
+== The cards
+
+The titles below are examples.
+
+=== Work at risk
+
+These cards are about the git repositories in the newest folder of each
+knowledge base,
+each named by what it contains,
+such as _change sets_,
+_shared data_
+or _preferences_.
+
+_2 files not committed in pizza-kb, change sets_:: Files the repository has not committed.
+_1 commit not pushed from pizza-kb, preferences_:: Commits that are only on this computer
+until they are pushed.
+
+The line under each card says what syncs that repository;
+see xref:dashboard-change-sets[Change sets and their repositories].
+
+=== Something to do
+
+_3 commits to pull into pizza-kb, change sets_:: The remote has commits this folder lacks.
+Pull them before you change the same things.
+_No installed Komet opens pizza-kb_:: When Nexus has a Komet that opens it,
+the action is *Install Komet*
+and that version.
+_A newer version of pizza-kb is on Nexus_:: *Upgrade* updates your folder
+and keeps your work in it.
+When no Komet here can check an upgrade,
+*Install a new copy* puts the new version beside your folder instead.
+See xref:dashboard-knowledge-base-copies[Upgrading, copying and removing a knowledge base].
+_Komet 26.1213.0900 is available_, or _No Komet is installed_:: *Install Komet 26.1213.0900* installs it beside the Komets you have.
+See xref:dashboard-komet-versions[Komet versions on this computer].
+_New on Nexus: pizza-kb_:: A knowledge base that appeared on Nexus
+after the Dashboard first looked there.
+The card stays
+until you download it
+or dismiss it.
+_A version of pizza-kb that the dashboard can manage is on Nexus_:: You have a copy that the Dashboard cannot manage.
+This card
+and the one above offer *Download*;
+see xref:dashboard-knowledge-bases[Knowledge bases and the Nexus window].
+_IKE Dashboard <version> is available_:: *Update and restart* installs the new version
+and starts it;
+running Komets keep running.
+_Move the IKE Dashboard into your Applications folder_:: On a Mac,
+a Dashboard opened straight from its download cannot update itself;
+*Move and restart* moves it
+and starts it again.
+
+=== News
+
+_Could not check pizza-kb, change sets against its remote_:: The line under it says why.
+_2 SOLOR knowledge bases not downloaded_:: The knowledge bases of a collection checked
+under *Collections* in the Nexus window
+that are not in your `~/Solor` folder.
+_SOLOR_ is checked
+until you change it.
+_5 more knowledge bases on Nexus_:: The other knowledge bases on Nexus that are not in your `~/Solor` folder.
+_2 trial copies are older than two weeks_:: Old trial copies,
+with the space they take;
+see xref:dashboard-knowledge-base-copies[Upgrading, copying and removing a knowledge base].
+
+== Actions that open inside their card
+
+Three actions open under the card's words,
+not in a window of their own,
+and one card is open at a time.
+
+*Upgrade*:: Asks, for example,
+_Upgrade pizza-kb to the latest version?_,
+says what the upgrade does,
+and offers *Cancel*
+and *Upgrade*.
+*Browse Nexus*:: Shows the Nexus window's list of knowledge bases in the card,
+to download
+or dismiss one.
+*Show the list*:: Lists the old trial copies,
+each with what it is for
+and its size.
+Choose the ones to remove,
+then *Move to Trash…*,
+which says *Move to Recycle Bin…* on Windows.
+
+After the last two,
+the card's button reads *Close*.
+The other actions start at once.
+While a download,
+an upgrade
+or an update runs,
+its button reads _Downloading …_,
+_Upgrading …_
+or _Updating …_.
+
+// FIGURE: dashboard-notices-upgrade-question
+
+== Show and Dismiss
+
+*Show*, on a card about one knowledge base,
+opens that knowledge base in the *Knowledge Bases* view.
+On a card
+where showing it is the only action,
+*Show* is the card's button.
+
+*Dismiss*, on every card,
+removes the card.
+The Dashboard remembers this on this computer,
+and shows the card again
+when what it says changes,
+such as a newer version
+or another count of files.
+A _New on Nexus_ card stays dismissed however often
+that knowledge base is published again,
+and the counts leave it out.
+*Undo Dismiss*,
+in the Nexus window,
+brings it back.
+
+== When the checks run again
+
+The Dashboard checks
+when it starts,
+then every hour
+while it runs:
+it reads your `~/Solor` folder
+and the Komets installed,
+then asks Nexus
+and the remotes of the repositories.
+The *↻* button at the top right of every view,
+_Refresh_, does the same at once.
+The Dashboard also reads `~/Solor` again after a change it makes there.
+When the network cannot be reached,
+the cards keep what the last check found.
+Repositories are checked only
+when the Dashboard finds git on this computer.
+
+To print the same cards in a terminal,
+see xref:dashboard-command-line[The ike-dashboard command].

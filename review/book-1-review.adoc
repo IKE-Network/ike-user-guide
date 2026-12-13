@@ -1,0 +1,268 @@
+= IKE User Guide: Using Komet and Using the IKE Dashboard, for review
+:toc: left
+:toclevels: 2
+:icons: font
+:data-uri:
+
+The user guide repository exists at `~/ike-dev/ike-user-guide`, with two books drafted: _Using Komet_, with pictures, and _Using the IKE Dashboard_, text only.
+Nothing is committed or pushed, and no GitHub repository is created.
+
+== Since the second review
+
+. *A new chapter, _The building blocks_,* after _Getting started_: six topics on what every knowledge base is made of, each drafted from the lab's design topics and checked against the code on main, with an evidence file.
+** _Concepts and their descriptions_: identifiers, fully qualified and regular names, definitions, case significance, a description's fields.
+** _Patterns and semantics_: what a pattern defines, the navigator's *Patterns*, the Pattern and Semantic windows.
+** _STAMPs: every version and who made it_: status, time, author, module and path; paths and their origins; history; work not yet published.
+** _Views: which versions a window shows_: the parts of a view, changing it, how a window or card follows its journal.
+** _Stated and inferred definitions_: description logic as Komet shows it, roles and property sets, running the reasoner.
+** _Navigating the hierarchy_: the stated and inferred hierarchies, the top of the tree, browsing, alternate parents, finding a concept.
+. *Eighteen pictures for the chapter*, taken on Komet 26.1213.949 and scripted in `figures/capture.sh`.
+The driver cannot double-click, which is how the standard Concept, Pattern and Semantic windows open; the script reaches them through the *Unpublished changes* tray and discards what it changed (`figures/README.adoc` says how).
+_Getting started_'s concept window was taken again in the standard window, and its steps now say that *Populate concept* opens Komet's earlier concept window.
+. *One source for help* (your ruling of 2026-12-13): this repository is the only copy of Komet's help topics.
+The plugins reference its `komet-help` jar and keep no copies.
+The one later change to a plugin's copy, the Komet Assistant's _Help on Komet_ section, is carried into _The Komet Assistant card_.
+The preface no longer says some topics are also in Komet's own help.
+. *Renamed* (your rulings of 2026-12-13): the repository is `ike-user-guide`, the group `network.ike.guides`, and the topics' package `network.ike.guides`.
+
+== Since the first review
+
+. *A one-sentence summary for every topic.*
+Each of the 22 Komet topics, the ten seeds among them, and each Dashboard topic has one in its header, as `:description:` (what the Komet Assistant reads to choose a topic) and the same words as `:topic-summary:` (what the registry records).
+Each is written for someone choosing what to read: what the topic lets them do.
+Titles and topic ids are unchanged; every title already names the task or the thing.
+. *Every example general, with no device, regulator or inspection* (your rulings of 2026-12-13): every example that came from a regulated setting is replaced.
+Every sample now says that its numbers are invented, and nothing in it is advice.
+** *Decision trees.* The topic's own short example weighs treating a suspected infection at once against waiting and watching.
+The pictures' sample, `figures/samples/test-before-treating.adoc`, is a sore throat: test and treat the positives, treat everyone, or treat no one, with a chance for the cause, for the test result and for a side effect, and costs per patient for the test, an antibiotic course, a side effect and a complication left untreated.
+Komet chooses testing, at $42 a patient against $50 for treating no one and $60 for treating everyone, as worked by hand.
+The decision point is _Test before treating?_, given _Sore throat_.
+** *Benefit-risk.* `figures/samples/knee-exercise.adoc` compares strength classes and water exercise for knee pain: a gate (safe with the person's heart condition), favorable effects (reduction in pain, walking distance) and unfavorable ones (falls, sessions missed, muscle soreness), with measured samples, a count and an elicited range, so every feature the topic teaches is still shown.
+The topic's text, its short effects-table example and the counting sentence follow it.
+** *Page layout.* `figures/samples/going-home.adoc`, a three-page note on planning a patient's discharge home, gives the page-break picture, with its running header and page number.
+** *Tables.* `figures/samples/clinic-hours.adoc`, a table of clinic hours by weekday, keeps the three columns and two rows; the topic's example caption is now _Table 1. Clinic hours by weekday_.
+** *Pictures taken again,* on a fresh copy of the starter set in Komet 26.1213.949, and each looked at: `decision-blocks-tree`, `-tornado` and `-decision-point`; `benefit-risk-blocks-value-tree`, `-effects-table` and `-forest-plot`; `document-tables-reading`; `document-pages-page-layout`.
+Captions, alt text and evidence were rewritten with them; the evidence quotes none of the old samples or Komet's own test models.
+** No example is drawn from Komet's test models or the lab's design topics, and the benefit-risk topic leaves out Komet's mock blocks.
+A search of the topics, samples, scripts, evidence and this page finds none of the old examples' words.
+. *Insert no longer offers Komet's mock blocks* (your ruling of 2026-12-13; the change is in a sibling of the Komet working set, not yet landed).
+The editing topic's list of Insert entries goes from _Forest plot_ straight to _Koncept tree_, and its Insert-menu picture was taken again with the sibling's plugins.
+The released 26.1213.949 still shows the three; take the picture again from the first release that has the change.
+. *Each book's page opens with no network.*
+The page loaded Google Fonts and Font Awesome from the web.
+The books now turn the web fonts and font icons off (Asciidoctor's own icons are soft-set in the POM, so a book's header can turn them off), every figure is embedded, and a build step refuses a page that loads anything from the web.
+Each book is packed a second time, as the jar with the `html` classifier, containing `META-INF/help-html/<book id>.html`, which the IKE Dashboard's Help menu is to open in the browser.
+. *The IKE Dashboard's book*, below.
+
+== What there is
+
+* An AsciiDoc package, `network.ike.guides`, with the topic library under `topics/` (packages `komet` and `dashboard`) and one assembly per book, `using-komet/` and `ike-dashboard/`, on `ike-parent` 242.
+* `./mvnw clean verify` builds each book three ways: one HTML page with its pictures embedded and nothing loaded from the web (`<book>/target/generated-docs/html/<book>.html`); that page in the jar with the `html` classifier; and a Komet help book, `META-INF/komet-help/<book>/`, in the jar with the `komet-help` classifier.
+The build applies the semantic line breaks.
+* _Using Komet_: 28 topics in seven chapters, ten seeded from the plugins' own help, seventeen drafted from the lab's design topics, and a new _Getting started_; 42 pictures.
+* _Using the IKE Dashboard_: 9 topics, drafted from the Dashboard's code on main, its README and its design topic.
+* Each drafted topic has an evidence file in `review/evidence/komet/` or `review/evidence/dashboard/`: every claim checked against the code on main, with the file and line, what was left out, and what was not checked.
+All 977 citations of the Dashboard's evidence name a real file and a line inside it.
+* The Komet pictures come from a headless copy of Komet 26.1213.949 on the starter set's own knowledge base, with sample documents by a fictional author, _Robin Example_.
+`figures/capture.sh` sets up each picture's state and takes it again; `figures/README.adoc` says how.
+* `scripts/assemble-books.py` writes each book, its contents file, the all-topics preview and the registry from one ordered list per book.
+
+== The topics
+
+[cols="2,3,2,4",options="header"]
+|===
+|Topic |Written from |Pictures |Left out
+
+4+|*Getting started*
+|Getting started with Komet |The code and the released Komet; no design topic |Landing Page, New menu, a concept window |Inert controls, older trays, each menu's items, Download from Maven, the legacy items
+
+4+|*The building blocks*
+|Concepts and their descriptions |`tinkar-logical-model`, `description-semantics`, `language-dialect`, `concepts-codes`, `identifier-definition-semantics`, `identity-as-assertion` |English language's identifiers, Decision tree's window, a description's fields |Dialect acceptability in detail, identifiers from other code systems beyond one sentence, the third case significance value (see finding 16)
+|Patterns and semantics |`tinkar-logical-model` and the code |*Patterns* narrowed to Decision tree, the Description Pattern's window, a description semantic's window |The Pattern window's *DEFAULTS* and *COMMENTS*, creating a pattern
+|STAMPs: every version and who made it |`stamp-coordinates`, `tinkar-versioning` |A concept's STAMP, its history, the *Unpublished changes* tray |Status transition rules (not built), the _Withdrawn_ and _Primordial_ statuses, the timeline's filters
+|Views: which versions a window shows |`stamp-coordinates`, `coordinate-dimension-vocabulary` |The journal's *View Options*, a window whose own view differs, the older trays' *Coordinates* menu |Module order and the logic coordinate (no pane sets them), *Edit Options*
+|Stated and inferred definitions |`description-logic`, `identifier-definition-semantics`, `logical-expression-stack` |Author's definitions, Part of with Role type's definition, the Reasoner tray after a run |The reasoner choices on the tray's menu (their names carry licensed-terminology wording)
+|Navigating the hierarchy |`tinkar-starter-data`, `description-logic` |The navigator's *View Options*, the tree open to Directed tree, Directed tree's other parent |The *KIND OF* and *MEMBERSHIP* panes (see finding 18)
+
+4+|*IKE Documents*
+|The IKE Document card |Seed: `komet-stamped-document-plugin` |— |—
+|Opening a document |Seed: `komet-stamped-document-plugin` |— |—
+|The side panel |Seed: `komet-stamped-document-plugin` |— |—
+|Editing an IKE Document |`dev-stamped-document-surface`, `dev-document-surface-pages`, `dev-document-edit-menu` |Insert menu, a new paragraph |Planned inserts (headings, lists, tables, images) and marks not built; HTML export
+|An IKE Document on pages |`dev-document-surface-pages` |Page layout at a page break, a title page |The layout oracle and fidelity harness; chapter folios, verso/recto heads, the as-of line; marginalia in print
+|Tables |`table-interchange` and the surface topic |A table in the Reading view |Pasting and exporting tables (parsers exist, no caller); Zulip interchange; internals
+|Annotating an IKE Document |`dev-stamp-annotation`, `dev-stamp-affirmation`, `dev-annotation-signing`, `dev-stamped-document-surface` |A margin note, the marks, the Retract dialog |Evidence classes, release gate, annotating a concept or a change set, replies; the deprecated Affirms trailer
+
+4+|*Decision blocks*
+|Decision tree blocks |`dev-decision-tree-blocks`, `dev-decision-point-knowledge`, `dev-block-notation`; the example is the book's own |The tree, the tornado with Set a value, the decision point's peek, from a sample on testing before treating |Notation from patterns, the valuation coordinate beyond price, decision records, sampling, promotion
+|Calculator blocks |`dev-decision-blocks-walkthrough`, `dev-block-notation-today` |The cards, Set a value, a what-if |Recording a determination, binding by drop, recency windows, formulas other than Cox
+|Benefit-risk blocks |`dev-benefit-risk-blocks`, `dev-block-notation-gap` |Value tree, effects table, forest plot |Weighing, sampling, decision methods and records (patterns exist, no Komet surface)
+
+4+|*Concepts and sets*
+|The Concept Set Specification tool |The code (written here) |The specification, its members |—
+|Complex concept clauses |`dev-clause-editor`, `dev-clause-starter-set` |None: the card does not open in this Komet |Graphical clause editing, a clause renderer in concept details, FHIR round trip, ECL or FHIRPath output
+
+4+|*The Komet Assistant*
+|The Komet Assistant card |Seed: `komet-claude-plugin` |— |—
+|The instruction editor |Seed: `komet-claude-plugin` |— |—
+|Rules |Seed: `komet-claude-plugin` |— |—
+|Actions in menus and in the assistant |`dev-komet-actions`, `dev-rules-as-knowledge` |The identicon menu, an inactivation waiting in Unpublished changes |Run records and replay, tools as offers, generated tool schemas, check actions, the other 36 menu entries not yet actions
+
+4+|*Knowledge bases*
+|The Knowledge Base Composition card |Seed: `komet-claude-plugin` |— |—
+|Reach of data |Seed: `komet-stamped-document-plugin` |— |—
+|Stores |Seed: `komet-stamped-document-plugin` |— |—
+|Knowledge sets |`knowledge-set-creation`, `-identity`, `-build-verify`, `-sop` |None (see below) |The ledger form, identity derivation, the module family and projections, assembly roles: developer work
+|The Trash |Seed: `komet-claude-plugin` |— |—
+|===
+
+Wording made the same across the book: "contains" for "holds" (except where Komet's own text says "holds"), the journal's *New* button for "*+* menu", and _Robin Example_ for _Ada Lovelace_ in the seeds' examples.
+The seeds in the repository now differ from the plugins' copies by these words and by line breaks.
+
+== Pictures not taken
+
+[cols="2,4",options="header"]
+|===
+|Picture |Why
+|Page settings form |Komet 26.1213.949 shows its choices letter-spaced (finding 1)
+|Two table pictures (resize, copy) |They need a reply from the Komet Assistant, which calls a model
+|Two complex-clause pictures |The Complex Clause card does not open (finding 4)
+|Three knowledge-set pictures |The startup screen lists every knowledge base on the machine, and the change-set summary needs Komet quit and started again; better taken on a machine whose store folder has only the starter set
+|===
+
+Each is a comment in its topic where the picture belongs.
+
+== What Komet does not do as the topics expect
+
+These came up while checking the drafts and taking the pictures.
+None is fixed here.
+
+. *The page settings form spaces its choices letter by letter*: _l e t t e r_, _p o r t r a i t_, _f o o t e r _ c e n t e r_.
+Likely `ClassConceptBinding.regularNames()` reading the container annotation; `getAnnotationsByType` would read each one.
+. *Find and Replace sends table words to Edit block, which is greyed out on table rows.*
+The status line says _A table cell's words are changed in the table's source: Edit block opens it._ (`DocumentSurfaceView.java:2837`, `StampedDocumentCard.java:1948`), but *Edit block* and *Delete block…* are disabled on a table row.
+. *Two marks on one block are cut to "…"* on a card of the default width.
+The marks picture is taken on a widened card.
+. *The Complex Clause card fails to open* in 26.1213.949, and main has the same fault: `complex-clause-plugin`'s `module-info.java` does not export `network.ike.komet.complexclause.ui`, so the layout engine cannot reach `ComplexClauseArea$Factory` (`IllegalAccessException`).
+The card shows _This tool is no longer available_.
+The topic describes a card no released Komet opens yet.
+. Komet's own text says "read into the store" and "This knowledge base holds no registrations", against the book's "contains".
+. The expanded view's preview paginates differently from Typst's Page layout: it puts a running head on page 1.
+. The calculator skill says Komet sends a calculator's findings back to the assistant; it does not.
+. The starter set's `ike-kb/pom.xml` sets no `changeSetDirectory`, so a rebuild after an edit in Komet is refused.
+. The lab topic `dev-block-notation-gap` is out of date against main.
+
+. A decision tree's counts read _1 tests_, _1 antibiotic courses_ beneath a branch, and an effects table's sentence reads _1 favor Water exercise_: the plural is kept for a count of one.
+
+Found while drafting and picturing _The building blocks_:
+
+[start=10]
+. *A window's _Description Type_ change is not treated as a change.*
+In a Concept window's *View Options*, turning off _Regular name description type_ and choosing *APPLY* leaves the title _Decision tree_, marks no pane, and keeps the crosshair blue; *Remove all overrides* then puts every other part back but leaves _Description Type_ at _Fully qualified name_.
+A *PATH* change on the same window is marked, turns the crosshair orange, and is reverted.
+`WindowBanner.updateWindowTitle` says the title follows the description-type preference (ike-issues#660).
+Seen headless only; the reorder by dragging was not tried.
+. *The navigator's View Options mark neither hierarchy* until one is chosen, and after choosing *Stated Navigation Pattern*, *APPLY* and *REVERT* both stay unavailable.
+_Navigating the hierarchy_ tells the reader to choose *APPLY*.
+Whether the choice takes effect at once was not confirmed headless; please check on a screen.
+. *The standard Concept window's HISTORY tab shows nothing*; a concept's history, the _Date Added:_ STAMPs and the STAMP form are in Komet's earlier concept window only.
+The STAMP topic now says so.
+Once a description's form has been opened, *PROPERTIES* keeps showing the form, whichever tab is chosen, until *Cancel*.
+. *A new card starts from the Landing Page's view, and the navigator follows it*, not the journal's.
+. *Module order* is kept with a view but no version calculation reads it, and no pane sets it or the logic coordinate.
+The views topic says so.
+. *The starter set names the time part _Position on path (SOLOR)_*, which shows in the older trays' *Coordinates* menu.
+. *The third case significance value contradicts itself*: its regular name is _Initial character case insensitive_, its fully qualified name _Description initial character case sensitive (SOLOR)_.
+The concepts topic leaves it out.
+. *Stated navigation is not updated after an edit*; the inferred navigation changes when the reasoner next runs.
+. *The navigator's KIND OF pane lists names that look like a licensed terminology's hierarchy*; the pictures keep it closed.
+. *The Reasoner tray's menu and its run notification name the ELK reasoner after a licensed terminology*; no picture shows them, and the book does not quote them.
+. *Each inactivate-and-discard in the pictures run added a match under _Change tracking module_* in *Nextgen Search* (5, then 6, then 7 matching descriptions): discarded work may leave a record behind.
+Seen, not investigated.
+
+Also seen: the trial knowledge base gained 156 unpublished local changes from opening the decision samples (each model's values become local concepts), which crowded the *Unpublished changes* tray until discarded.
+
+== Pictures in Komet's help window
+
+Komet's help window shows no pictures today.
+Four changes would let it, none made here:
+
+. `AsciiDocMarkdown` drops image blocks; it would write them as Markdown images.
+. `MarkdownRichTextRenderer` has no image node; it would need one that loads the picture.
+. `KlResourceHelpProvider` serves a topic's text only; it would also serve the files beside it (`images/`).
+. A book packed in its own jar, as this one is, needs a provider that reads that jar's `META-INF/komet-help/`.
+
+Until then the book's pictures are for the web, and every step reads without them.
+
+== Topics that need a newer Komet
+
+* *Complex concept clauses*: the card fails on 26.1213.949 and on main (finding 4).
+Its topic should wait for a Komet with the export, or come out of the book until then.
+* *An IKE Document on pages*: the settings picture waits for finding 1.
+
+== Using the IKE Dashboard
+
+Nine topics, each drafted by Opus under the brief in `review/drafting-brief-dashboard.md` (the first book's brief, with the general-terms rule and the summary line added), from the Dashboard's code on `main`, its `README.md` and the `dev-ike-dashboard` design topic.
+Every on-screen word was checked against the code; a sample of the composed ones (notice titles, the view switch, dialog titles) was checked again here.
+
+[cols="3,5,1",options="header"]
+|===
+|Topic |What it lets you do |Words
+|Getting started with the IKE Dashboard |Install the Dashboard on a Mac or on Windows, find your way around its window and menus, and let it keep itself up to date. |917
+|Notices |See what needs your attention on this computer, from work not yet committed or pushed to newer versions on Nexus, and act on each finding or dismiss it. |913
+|Knowledge bases and the Nexus window |Find a knowledge base in `~/Solor`, read what its detail says about it, and download another from Nexus. |914
+|Opening a knowledge base in Komet |Open a knowledge base in the Komet version you choose, as yourself with or without your assistant, and with the memory it needs. |899
+|Upgrading, copying and removing a knowledge base |Bring a folder to the latest version and keep your change sets, or reinstall, copy, mark as a trial copy or move to the Trash. |920
+|Change sets and their repositories |See whom each kind of change set reaches, read the sync state of the folder's git repositories, and give them a remote. |938
+|Komet versions on this computer |See every Komet installed and running, install a newer one, move older ones to the Trash, and ask a running Komet to quit. |917
+|Projects that build knowledge bases |Make a knowledge base of your own from sources on Nexus, build and deploy it, give its project a remote, and gather projects into working sets. |903
+|The ike-dashboard command |Run the Dashboard's actions from a terminal or a script, and read how each command answers or refuses. |946
+|===
+
+Word counts include headings; every topic is under the 1,000-word limit.
+
+=== Pictures
+
+None yet.
+Each topic marks where two or three would help (21 in all), with the state to set up in its evidence file.
+They need the Dashboard driven with no screen, as its own tests do, on a computer whose `~/Solor` and projects folder contain only unlicensed knowledge bases, since the window lists everything there; and the projects view shows Nexus's address.
+
+=== What the code does that the README or design says otherwise
+
+* The README says the window has three views; it has five: *Knowledge Bases*, *Projects*, *Komet*, *Service* and *Notices*.
+* The README's *Other copies* table is labelled *Folders* in the window.
+* The README says a refused command gives its reason in one line; the memory question and `quit` write several.
+* The README's example path is under `$HOME/Applications`; the installer puts the application in `/Applications`.
+* The README says *Upgrade* and *Reinstall* both ask inside their notice; no notice offers *Reinstall*, so only *Upgrade* does.
+* *Repositories*, and the notices about them, cover only the newest folder of each knowledge base: an older folder chosen in *Folders* shows none.
+Intended or not, the topic says so plainly.
+* *Service* has no topic of its own: _Getting started_ says in one sentence that it runs a tinkar-service build for developers.
+
+=== Not checked
+
+Five claims rest on something outside the Dashboard's code: the Windows SmartScreen words, macOS opening the signed installer without a warning, the Windows file name and place of `ike-dashboard.exe`, the Mac installer's folder, and the Windows *Running* list leaving out a Komet the Dashboard installed (written that way, never tried on Windows).
+Each is listed in its evidence file.
+
+=== For the Dashboard
+
+The book is `network.ike.guides:ike-dashboard`, title _Using the IKE Dashboard_; its page is `META-INF/help-html/ike-dashboard.html` in the jar with the `html` classifier, 125 KB, loading nothing from the web.
+The Dashboard's uncommitted Help-menu change (ike-desktop 4) is another session's work; the book names only *About IKE Dashboard* in *Help*, which is right before and after it.
+
+== Later books
+
+* _Concepts_: a short book on concepts, descriptions, patterns, STAMPs and coordinates; _The building blocks_ chapter now covers much of it.
+* Possibly a developer book: knowledge sets as source, working sets, releases.
+Some of its sources are out of date; `workspace-init` still says `mvn ike:init`.
+
+== Decisions for you
+
+. *The Dashboard book's title*: _Using the IKE Dashboard_, after _Using Komet_; the Dashboard's Help command is named by it.
+. *Creating the GitHub repository `IKE-Network/ike-user-guide`*, public.
+Once there is a remote, `scripts/origins.conf` needs its line.
+. *One page or many.* _Using Komet_ is one HTML page of about 2.8 MB with its pictures embedded; Asciidoctor can also write one page per chapter.
+. *Whether the _Concepts_ book may reuse topic text from the IKM Book.*
+Recommended: reuse with its notice, if its licence allows, rewritten to this book's words.
+. *Whether to publish the sign-in rule.*
+_Getting started_ says that in this version of Komet the password is the author's name as the list shows it (checked: `LoginAuthorViewModel.java:57-80`, at least four characters).
+It is true, and a reader needs it to sign in, but it states a placeholder check in public.
+Recommended: keep it until real passwords come, since the book is useless to a new reader without it.
