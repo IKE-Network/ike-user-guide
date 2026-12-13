@@ -53,7 +53,7 @@
         <dependency>
             <groupId>network.ike.guides</groupId>
             <artifactId>topics</artifactId>
-            <version>${project.version}</version>
+            <version>1</version>
             <classifier>adoc</classifier>
             <type>zip</type>
         </dependency>
