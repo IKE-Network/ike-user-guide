@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="AsciidoctorJ 4.0.0-alpha-ike-1">
+<meta name="description" content="How to use the IKE Dashboard: Notices, knowledge bases and their folders, opening Komet, Komet versions, change sets, projects and the ike-dashboard command.">
+<meta name="author" content="IKE Network">
+<title>Using the IKE Dashboard</title>
+<style>
+/*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Uncomment the following line when using as a custom stylesheet */
+/* @import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700"; */
+*,::before,::after{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;font-size:inherit;line-height:1;position:relative;cursor:auto;-moz-tab-size:4;-o-tab-size:4;tab-size:4;word-wrap:anywhere;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,p,blockquote,th,td{margin:0;padding:0}
+a{background:none;color:#2156a5;text-decoration:underline;line-height:inherit}
+a:active,a:hover{cursor:pointer;outline:0}
+a:focus{outline:thin dotted}
+a:hover,a:focus{color:#1d4b8f}
+abbr{font-size:.9em}
+abbr[title]{cursor:help;border-bottom:1px dotted #dddddf;text-decoration:none}
+b,strong{font-weight:bold;line-height:inherit}
+strong strong{font-weight:400}
+code,kbd,pre{font-family:"Noto Sans Mono","Droid Sans Mono",monospace;font-size:1em}
+code{font-weight:400;color:rgba(0,0,0,.9)}
+pre{color:rgba(0,0,0,.9);line-height:1.45;text-rendering:optimizeSpeed;white-space:pre-wrap}
+dfn{font-style:italic}
+em,i{font-style:italic;line-height:inherit}
+em em{font-style:normal}
+hr{border:solid #dddddf;border-width:1px 0 0;clear:both;height:0;margin:1.25em 0 1.1875em}
+mark{background:#ff0;color:#000}
+p{line-height:1.6;margin-bottom:1.25rem;text-rendering:optimizeLegibility}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:60%;line-height:inherit}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img,object[type^="image/"],svg{display:inline-block;height:auto;max-width:100%;vertical-align:middle}
+img{border:0;-ms-interpolation-mode:bicubic}
+object{max-width:100%}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+audio,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+.left{float:left!important}
+.right{float:right!important}
+.text-left,div.text-left>*{text-align:left!important}
+.text-right,div.text-right>*{text-align:right!important}
+.text-center,div.text-center>*{text-align:center!important}
+.text-justify,div.text-justify>*{text-align:justify!important}
+.hide{display:none}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.2;word-spacing:-.05em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+ul,ol,dl{line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ul.square{list-style-type:square}
+ul.circle ul:not([class]),ul.disc ul:not([class]),ul.square ul:not([class]){list-style:inherit}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em;margin-left:1.125em}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media screen and (min-width:768px){h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;border:1px solid #dedede;border-collapse:collapse;border-spacing:0;margin-bottom:1.25em;word-wrap:normal}
+table thead,table tfoot{background:#f7f8f7}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt{background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{line-height:1.6}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
+.clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:"";display:table}
+.clearfix::after,.float-group::after{clear:both}
+:not(pre).nobreak{word-wrap:normal}
+:not(pre).nowrap{white-space:nowrap}
+:not(pre).pre-wrap{white-space:pre-wrap}
+:not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
+pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
+.listingblock pre>code{display:block}
+pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background:#f7f7f7;border:1px solid #ccc;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 0 .1em #fff;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
+b.button::before,b.button::after{position:relative;top:-1px;font-weight:400}
+b.button::before{content:"[";padding:0 3px 0 2px}
+b.button::after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+body>div[id]{margin:0 auto;max-width:62.5em;position:relative;padding-left:.9375em;padding-right:.9375em;width:100%}
+body>div[id]::before,body>div[id]::after,#content #footnotes::before{content:"";display:table;clear:both}
+#content{margin-top:1.25em;margin-bottom:.625em}
+#content::before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
+#header>h1:only-child{border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span::before{content:"\00a0\2013\00a0"}
+#header .details br+span.author::before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark::before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber::after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #dddddf;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #e7e7e9;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li:not([class])>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+@media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border:1px solid #e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;border-radius:4px}
+#footer{max-width:none;background:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:hsla(0,0%,100%,.8);line-height:1.44}
+.sect1{padding-bottom:.625em}
+@media screen and (min-width:768px){#content{margin-bottom:1.25em}
+.sect1{padding-bottom:1.25em}}
+.sect1:last-child{padding-bottom:0}
+.sect1+.sect1{border-top:1px solid #e7e7e9}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor::before,h2>a.anchor::before,h3>a.anchor::before,#toctitle>a.anchor::before,.sidebarblock>.content>.title>a.anchor::before,h4>a.anchor::before,h5>a.anchor::before,h6>a.anchor::before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+details,.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+details{margin-left:1.25rem}
+details>summary{cursor:pointer;display:block;position:relative;line-height:1.6;margin-bottom:.625rem;outline:none;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";border:solid transparent;border-left:solid;border-width:.3em 0 .3em .5em;position:absolute;top:.5em;left:-1.25rem;transform:translateX(15%)}
+details[open]>summary::before{border:solid transparent;border-top:solid;border-width:.5em .3em 0;transform:translateY(15%)}
+details>summary::after{content:"";width:1.25rem;height:1em;position:absolute;top:.3em;left:-1.25rem}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
+.paragraph.lead>p,#preamble>.sectionbody>[class=paragraph]:first-of-type p{font-size:1.21875em;line-height:1.6;color:rgba(0,0,0,.85)}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border:1px solid #e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#fffef7;border-radius:4px;box-shadow:0 1px 4px #e0e0dc}
+.sidebarblock{border:1px solid #dbdbd6;margin-bottom:1.25em;padding:1.25em;background:#f3f3f2;border-radius:4px}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+#content #toc>:first-child,.exampleblock>.content>:first-child,.sidebarblock>.content>:first-child{margin-top:0}
+#content #toc>:last-child,.exampleblock>.content>:last-child,.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock>.content>pre{border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
+@media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
+@media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
+.literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
+.literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
+.listingblock>.content{position:relative}
+.listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
+.listingblock:hover code[data-lang]::before{display:block}
+.listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
+.listingblock.terminal pre .command:not([data-prompt])::before{content:"$"}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.prettyprint{background:#f7f7f8}
+pre.prettyprint .linenums{line-height:1.45;margin-left:2em}
+pre.prettyprint li{background:none;list-style-type:inherit;padding-left:0}
+pre.prettyprint li code[data-lang]::before{opacity:1}
+pre.prettyprint li:not(:first-child) code[data-lang]::before{display:none}
+table.linenotable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.linenotable td[class]{color:inherit;vertical-align:top;padding:0;line-height:inherit;white-space:normal}
+table.linenotable td.code{padding-left:.75em}
+table.linenotable td.linenos{width:.01%}
+table.linenotable td.linenos,pre.pygments .linenos,pre.rouge .linenos{border-right:1px solid;opacity:.35;padding-right:.5em;-webkit-user-select:none;-moz-user-select:none;user-select:none}
+pre.pygments span.linenos,pre.rouge span.linenos{display:inline-block;margin-right:.75em}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock:not(.excerpt)>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote::before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.75em;margin-right:.5ex;text-align:right}
+.verseblock{margin:0 1em 1.25em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans-serif;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract blockquote::before,.quoteblock.excerpt blockquote::before,.quoteblock .quoteblock blockquote::before{display:none}
+.quoteblock.abstract blockquote,.quoteblock.abstract p,.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{line-height:1.6;word-spacing:0}
+.quoteblock.abstract{margin:0 1em 1.25em;display:block}
+.quoteblock.abstract>.title{margin:0 0 .375em;font-size:1.15em;text-align:center}
+.quoteblock.excerpt>blockquote,.quoteblock .quoteblock{padding:0 0 .25em 1em;border-left:.25em solid #dddddf}
+.quoteblock.excerpt,.quoteblock .quoteblock{margin-left:0}
+.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
+.quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;font-size:.85rem;text-align:left;margin-right:0}
+p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:1.25em;word-wrap:anywhere}
+td.tableblock>.content>:last-child{margin-bottom:-1.25em}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all>*>tr>*{border-width:1px}
+table.grid-cols>*>tr>*{border-width:0 1px}
+table.grid-rows>*>tr>*{border-width:1px 0}
+table.frame-all{border-width:1px}
+table.frame-ends{border-width:1px 0}
+table.frame-sides{border-width:0 1px}
+table.frame-none>colgroup+*>:first-child>*,table.frame-sides>colgroup+*>:first-child>*{border-top-width:0}
+table.frame-none>:last-child>:last-child>*,table.frame-sides>:last-child>:last-child>*{border-bottom-width:0}
+table.frame-none>*>tr>:first-child,table.frame-ends>*>tr>:first-child{border-left-width:0}
+table.frame-none>*>tr>:last-child,table.frame-ends>*>tr>:last-child{border-right-width:0}
+table.stripes-all>tbody>tr,table.stripes-odd>tbody>tr:nth-of-type(odd),table.stripes-even>tbody>tr:nth-of-type(even),table.stripes-hover>tbody>tr:hover{background:#f8f8f7}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+li>p:empty:only-child::before{content:"";display:inline-block}
+ul.checklist>li>p:first-child{margin-left:-1em}
+ul.checklist>li>p:first-child>.fa-square-o:first-child,ul.checklist>li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist>li>p:first-child>input[type=checkbox]:first-child{font:inherit;margin:0 .25em 0 0;padding:0}
+ul.inline{display:flex;flex-flow:row wrap;list-style:none;margin:0 0 .625em -1.25em}
+ul.inline>li{margin-left:1.25em}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+td.hdlist2{word-wrap:anywhere}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
+.colist td:not([class]):first-child img{max-width:none}
+.colist td:not([class]):last-child{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:4px solid #fff;box-shadow:0 0 0 1px #ddd}
+.imageblock.left{margin:.25em .625em 1.25em 0}
+.imageblock.right{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active,#footnotes .footnote a:first-of-type:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+div.page-break{display:none}
+div.unbreakable{-moz-column-break-inside:avoid;break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background:#00fafa}
+.black{color:#000}
+.black-background{background:#000}
+.blue{color:#0000bf}
+.blue-background{background:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background:#fa00fa}
+.gray{color:#606060}
+.gray-background{background:#7d7d7d}
+.green{color:#006000}
+.green-background{background:#007d00}
+.lime{color:#00bf00}
+.lime-background{background:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background:#7d0000}
+.navy{color:#000060}
+.navy-background{background:#00007d}
+.olive{color:#606000}
+.olive-background{background:#7d7d00}
+.purple{color:#600060}
+.purple-background{background:#7d007d}
+.red{color:#bf0000}
+.red-background{background:#fa0000}
+.silver{color:#909090}
+.silver-background{background:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background:#fafa00}
+span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note::before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip::before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background:rgba(0,0,0,.8);border-radius:50%;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]::after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt,summary{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,td.hdlist1,span.alt,summary{font-size:1.0625rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.print-only{display:none!important}
+@page{margin:1.25cm .75cm}
+@media print{*{box-shadow:none!important;text-shadow:none!important}
+html{font-size:80%}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]{border-bottom:1px dotted}
+abbr[title]::after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{-moz-column-break-inside:avoid;break-inside:avoid}
+thead{display:table-header-group}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{-moz-column-break-after:avoid;break-after:avoid}
+body>div[id]{max-width:none}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span::before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{-moz-column-break-before:page;break-before:page}
+.listingblock code[data-lang]::before{display:block}
+div.page-break{display:block;-moz-column-break-after:page;break-after:page}
+#footer{padding:0 .9375em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+@media amzn-kf8,print{#header>h1:first-child{margin-top:1.25rem}
+.sect1{padding:0!important}
+.sect1+.sect1{border:0}
+#footer{background:none}
+#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+@media amzn-kf8{body>div[id]{padding:0}}
+</style>
+<style>
+/* Source coloring of IKE documents: network.ike.docs.coloring */
+pre.ike{background:#f7f7f8}
+pre.ike .tk-comment{color:#999988;font-style:italic;}
+pre.ike .tk-keyword{color:#000000;font-weight:bold;}
+pre.ike .tk-type{color:#445588;}
+pre.ike .tk-string{color:#dd1144;}
+pre.ike .tk-number{color:#009999;}
+pre.ike .tk-constant{color:#008080;}
+pre.ike .tk-annotation{color:#555599;}
+pre.ike .tk-function{color:#990000;font-weight:bold;}
+pre.ike .tk-variable{color:#336699;}
+pre.ike .tk-builtin{color:#0086b3;}
+pre.ike .tk-tag{color:#008080;}
+pre.ike .tk-attribute-name{color:#000080;}
+pre.ike .tk-attribute-value{color:#dd1144;}
+pre.ike .tk-key{color:#880088;}
+pre.ike .tk-preprocessor{color:#557799;}
+pre.ike .tk-escape{color:#880000;}
+pre.ike .tk-prompt{color:#666666;font-weight:bold;}
+pre.ike .tk-inserted{background:#ddffdd;}
+pre.ike .tk-deleted{background:#ffdddd;}
+pre.ike .tk-meta{color:#6f42c1;font-weight:bold;}
+pre.ike .tk-heading{color:#000080;font-weight:bold;}
+pre.ike .tk-title{color:#000080;font-style:italic;}
+pre.ike .tk-markup{color:#795da3;}
+pre.ike .tk-link{color:#0969da;}
+pre.ike .tk-strong{font-weight:bold;}
+pre.ike .tk-emphasis{font-style:italic;}
+pre.ike .tk-mono{color:#b12146;}
+pre.ike .tk-mark{background:#fff3a3;}
+</style>
+<!--
+  IKE Shared Document Info
+  ────────────────────────────────────────────────────────────────
+  Injected into <head> by asciidoctor's docinfo=shared attribute.
+  Lives in: ike-parent/src/shared-asciidoc/
+  Resolved via: docinfodir=${ike.shared.asciidoc.directory}
+
+  All IKE projects inheriting ike-parent get these
+  styles automatically.  Project-specific additions go in a
+  docinfo.html in the project's own src/docs/asciidoc/ directory.
+
+  Copyright 2025 IKE Network — Apache License 2.0
+-->
+
+<!-- ── Site Navigation Bar ─────────────────────────────────── -->
+<!-- Breadcrumb bar matching the sentry-purple theme.           -->
+<!-- Inserted before #header by DOMContentLoaded script below.  -->
+<!-- Hidden for PDF renderers via @media print.                 -->
+<style>
+@media print {
+    #ike-site-nav { display: none !important; }
+}
+#ike-site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    /* Full viewport width — break out of any parent padding */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    background: #4a2a6a;
+    color: #fff;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+#ike-site-nav a {
+    color: #dcc8f0;
+    text-decoration: none;
+}
+#ike-site-nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+#ike-site-nav .nav-sep {
+    color: #a88cc0;
+    margin: 0 2px;
+}
+#ike-site-nav .nav-current {
+    color: #fff;
+    font-weight: 600;
+}
+</style>
+
+<!-- ── Figure callouts in the text ─────────────────────────── -->
+<!-- A figure's callout number taken up in a table, a list, or a -->
+<!-- sentence, drawn as the same badge the figure draws.         -->
+<!-- Markup: [.figure-callout]#13#                               -->
+<style>
+.figure-callout {
+    background-color: #eb6834;
+    color: #fff;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.78em;
+    font-style: normal;
+    font-weight: bold;
+    padding: 0.1em 0.5em;
+    border-radius: 0.6em;
+    white-space: nowrap;
+}
+</style>
+
+<!-- ── Colophon: hide on screen, relocate for print renderers ── -->
+<style>
+/* Hide the colophon in browser / screen HTML output.
+   The print stylesheet (ike-print.css) makes it visible and
+   styles it as the first page of the PDF.                     */
+#ike-colophon {
+    display: none;
+}
+</style>
+<script>
+/* Move the colophon div from end-of-body (where docinfo-footer
+   injects it) to before #header, making it the first page when
+   a CSS Paged Media renderer processes the document.
+
+   Prince XML and Antenna House execute this script before
+   rendering.  WeasyPrint ignores it (no JS support) — the
+   colophon stays at the end for WeasyPrint output.            */
+document.addEventListener('DOMContentLoaded', function() {
+    var header = document.getElementById('header');
+
+    /* ── Site navigation breadcrumb bar ──────────────────────── */
+    /* Build a breadcrumb bar from the document title.  When the
+       rendered doc lives in target/site/docs/, "../index.html"
+       navigates back to the module's Maven site page.            */
+    var nav = document.createElement('div');
+    nav.id = 'ike-site-nav';
+    var docTitle = document.querySelector('#header h1')
+                 || document.querySelector('#header h2');
+    var title = docTitle ? docTitle.textContent.trim() : 'Document';
+    nav.innerHTML =
+        '<a href="../index.html">Site</a>' +
+        '<span class="nav-sep">\u203a</span>' +
+        '<span class="nav-current">' + title + '</span>';
+    if (header && header.parentNode) {
+        header.parentNode.insertBefore(nav, header);
+    }
+
+    /* ── Colophon relocation ────────────────────────────────── */
+    var colophon = document.getElementById('ike-colophon');
+    if (colophon && header && header.parentNode) {
+        header.parentNode.insertBefore(colophon, header);
+    }
+
+    /* Detect the renderer and populate the credits table.      */
+    var rendererCell = document.querySelector('.colophon-renderer');
+    if (rendererCell) {
+        if (typeof prince !== 'undefined') {
+            rendererCell.textContent = 'Prince XML — princexml.com';
+        } else if (typeof AHFormatter !== 'undefined') {
+            rendererCell.textContent = 'Antenna House Formatter — antennahouse.com';
+        }
+        /* WeasyPrint: no JS, so the static fallback text remains. */
+    }
+});
+</script>
+
+<style>
+/* ── Koncept SVG Badge Styling ──────────────────────────────── */
+/* Styles for the k:Name[] inline macro SVG badges and           */
+/* auto-generated glossary from koncept-asciidoc-extension.      */
+
+/* Inline badge hover effect */
+a.koncept-ref {
+    text-decoration: none;
+}
+
+a.koncept-ref:hover svg rect {
+    fill: #1a3a5a;
+}
+
+a.koncept-ref:hover svg {
+    filter: brightness(0.85);
+}
+
+/* Pattern-shape tables (koncept-pattern-table:: block macro): Model Feature
+   label rows, e.g. example rows, and default rows are muted grey; example and
+   default rows indent under their feature's badge row. All are italic via
+   their cells' own e style. */
+table.koncept-pattern-table .koncept-model-feature {
+    color: #6a737d;
+}
+
+table.koncept-pattern-table .koncept-feature-example {
+    color: #6a737d;
+    display: inline-block;
+    padding-left: 1.25em;
+}
+
+table.koncept-pattern-table .koncept-feature-default {
+    color: #6a737d;
+    display: inline-block;
+    padding-left: 1.25em;
+}
+
+/* Glossary section */
+.koncept-glossary-section {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 2px solid #2a5a8a;
+}
+
+.koncept-glossary-section h2 {
+    color: #2a5a8a;
+}
+
+/* Definition list entries */
+dl.koncept-definitions dt {
+    margin-top: 1.2em;
+    padding: 0.3em 0.5em;
+    background-color: #f0f4f8;
+    border-left: 4px solid #2a5a8a;
+}
+
+dl.koncept-definitions dd {
+    margin-left: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+/* Definition text */
+p.koncept-def-text {
+    margin: 0.4em 0;
+    line-height: 1.5;
+}
+
+/* DL axiom display */
+p.koncept-axiom code {
+    display: block;
+    padding: 0.5em 0.8em;
+    margin: 0.3em 0;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.95em;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Terminology identifiers */
+p.koncept-ids {
+    font-size: 0.85em;
+    color: #6c757d;
+    margin-top: 0.2em;
+}
+
+.koncept-sctid,
+.koncept-iri {
+    font-family: monospace;
+}
+
+/* Reference count badge */
+.koncept-ref-count {
+    font-size: 0.8em;
+    font-weight: normal;
+    color: #6c757d;
+}
+
+/* Missing definition indicator */
+p.koncept-def-missing {
+    color: #dc3545;
+    font-style: italic;
+}
+
+
+/* ── Mermaid ER Diagram Edge Fix ──────────────────────────────── */
+/* Mermaid's ER renderer generates edge paths with a corrupted      */
+/* style attribute: style="undefined;undefined stroke:#333333;..."  */
+/* The "undefined;undefined" prefix causes CSS parsers to skip the  */
+/* stroke declaration, making relationship lines invisible.         */
+/* These !important rules override the broken inline styles.        */
+
+.erDiagram .edgePaths path[data-edge="true"] {
+    stroke: #333333 !important;
+    stroke-width: 1 !important;
+    fill: none !important;
+}
+
+/* Also catch edges without the data-edge attribute (older Mermaid) */
+.erDiagram .edgePaths path {
+    stroke: #333333 !important;
+    stroke-width: 1 !important;
+    fill: none !important;
+}
+
+/* Doc-diff review-packet roles (ike-issues #648/#651) */
+span.diff-ins { color: #1a7f37; background-color: #e6ffec; }
+span.diff-del { color: #cf222e; background-color: #ffebe9; text-decoration: line-through; }
+span.diff-meta { color: #6e40c9; }
+</style>
+</head>
+<body class="book toc2 toc-left">
+<div id="header">
+<h1>Using the IKE Dashboard</h1>
+<div class="details">
+<span id="author" class="author">IKE Network</span><br>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#about-this-book">About this book</a></li>
+<li><a href="#dashboard-getting-started">Getting started with the IKE Dashboard</a>
+<ul class="sectlevel2">
+<li><a href="#installing-the-dashboard">Installing the Dashboard</a></li>
+<li><a href="#the-first-screen">The first screen</a></li>
+<li><a href="#the-views">The views</a></li>
+<li><a href="#the-menus">The menus</a></li>
+<li><a href="#developer-options-and-other-settings">Developer options and other settings</a></li>
+<li><a href="#keeping-the-dashboard-up-to-date">Keeping the Dashboard up to date</a></li>
+<li><a href="#where-to-go-next">Where to go next</a></li>
+</ul>
+</li>
+<li><a href="#dashboard-notices">Notices</a>
+<ul class="sectlevel2">
+<li><a href="#the-order-of-the-cards">The order of the cards</a></li>
+<li><a href="#the-cards">The cards</a>
+<ul class="sectlevel3">
+<li><a href="#work-at-risk">Work at risk</a></li>
+<li><a href="#something-to-do">Something to do</a></li>
+<li><a href="#news">News</a></li>
+</ul>
+</li>
+<li><a href="#actions-that-open-inside-their-card">Actions that open inside their card</a></li>
+<li><a href="#show-and-dismiss">Show and Dismiss</a></li>
+<li><a href="#when-the-checks-run-again">When the checks run again</a></li>
+</ul>
+</li>
+<li><a href="#knowledge-bases">Knowledge bases</a>
+<ul class="sectlevel2">
+<li><a href="#dashboard-knowledge-bases">Knowledge bases and the Nexus window</a>
+<ul class="sectlevel3">
+<li><a href="#finding-a-knowledge-base">Finding a knowledge base</a></li>
+<li><a href="#what-the-detail-shows">What the detail shows</a></li>
+<li><a href="#getting-a-knowledge-base-from-nexus">Getting a knowledge base from Nexus</a></li>
+</ul>
+</li>
+<li><a href="#dashboard-opening-komet">Opening a knowledge base in Komet</a>
+<ul class="sectlevel3">
+<li><a href="#opening-a-knowledge-base">Opening a knowledge base</a></li>
+<li><a href="#choosing-the-komet">Choosing the Komet</a></li>
+<li><a href="#choosing-who-komet-opens-as">Choosing who Komet opens as</a></li>
+<li><a href="#memory">Memory</a></li>
+<li><a href="#opening-with-the-ui-driver">Opening with the UI driver</a></li>
+<li><a href="#when-the-knowledge-base-is-already-open">When the knowledge base is already open</a></li>
+<li><a href="#trial-copies">Trial copies</a></li>
+</ul>
+</li>
+<li><a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a>
+<ul class="sectlevel3">
+<li><a href="#choosing-one-of-several-copies">Choosing one of several copies</a></li>
+<li><a href="#upgrading-a-folder">Upgrading a folder</a></li>
+<li><a href="#reinstalling-or-installing-a-new-copy">Reinstalling, or installing a new copy</a></li>
+<li><a href="#copying-a-folder">Copying a folder</a></li>
+<li><a href="#moving-a-folder-to-the-trash">Moving a folder to the Trash</a></li>
+<li><a href="#when-an-action-does-not-start">When an action does not start</a></li>
+</ul>
+</li>
+<li><a href="#dashboard-change-sets">Change sets and their repositories</a>
+<ul class="sectlevel3">
+<li><a href="#what-each-kind-of-change-set-reaches">What each kind of change set reaches</a></li>
+<li><a href="#seeing-the-repositories-of-a-knowledge-base">Seeing the repositories of a knowledge base</a></li>
+<li><a href="#giving-the-change-sets-or-your-preferences-a-remote">Giving the change sets or your preferences a remote</a></li>
+<li><a href="#sending-your-preferences">Sending your preferences</a></li>
+<li><a href="#what-notices-says-about-a-repository">What Notices says about a repository</a></li>
+<li><a href="#upgrades-removal-and-the-command-line">Upgrades, removal and the command line</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#dashboard-komet-versions">Komet versions on this computer</a>
+<ul class="sectlevel2">
+<li><a href="#the-komets-installed">The Komets installed</a></li>
+<li><a href="#getting-a-newer-komet">Getting a newer Komet</a></li>
+<li><a href="#installing-a-komet-built-on-this-computer">Installing a Komet built on this computer</a></li>
+<li><a href="#moving-komets-to-the-trash">Moving Komets to the Trash</a></li>
+<li><a href="#the-running-list">The Running list</a></li>
+<li><a href="#quitting-a-komet">Quitting a Komet</a>
+<ul class="sectlevel3">
+<li><a href="#a-komet-that-does-not-answer">A Komet that does not answer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#dashboard-projects">Projects that build knowledge bases</a>
+<ul class="sectlevel2">
+<li><a href="#the-list-and-a-projects-page">The list and a project&#8217;s page</a></li>
+<li><a href="#making-a-new-knowledge-base">Making a new knowledge base</a></li>
+<li><a href="#building-and-deploying">Building and deploying</a></li>
+<li><a href="#giving-a-project-a-remote">Giving a project a remote</a></li>
+<li><a href="#working-sets">Working sets</a></li>
+</ul>
+</li>
+<li><a href="#dashboard-command-line">The ike-dashboard command</a>
+<ul class="sectlevel2">
+<li><a href="#where-it-is">Where it is</a></li>
+<li><a href="#how-a-command-answers">How a command answers</a></li>
+<li><a href="#the-windows-actions">The window&#8217;s actions</a></li>
+<li><a href="#looking">Looking</a></li>
+<li><a href="#knowledge-bases-and-projects">Knowledge bases and projects</a></li>
+<li><a href="#remotes-for-change-sets-and-preferences">Remotes for change sets and preferences</a></li>
+<li><a href="#keeping-the-dashboard-current">Keeping the dashboard current</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1 front-matter">
+<h2 id="about-this-book"><a class="anchor" href="#about-this-book"></a>About this book</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This book is the help for the IKE Dashboard,
+the IKE Network&#8217;s application that keeps Komet
+and your knowledge bases current on your computer.
+It starts
+with the Dashboard&#8217;s window,
+then takes each of its views in turn:
+Notices, knowledge bases
+and their folders,
+Komet versions,
+and projects,
+and ends
+with the command that does the window&#8217;s work from a terminal.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dashboard-getting-started"><a class="anchor" href="#dashboard-getting-started"></a>Getting started with the IKE Dashboard</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The IKE Dashboard is one window for keeping Komet
+and your knowledge bases current.
+It installs Komet versions side by side,
+keeps the knowledge bases in <code>~/Solor</code> current
+with the versions on Nexus,
+and opens any knowledge base in any Komet you have installed.
+Each Komet it opens runs on its own,
+and keeps running
+when the Dashboard quits
+or updates itself.</p>
+</div>
+<div class="sect2">
+<h3 id="installing-the-dashboard"><a class="anchor" href="#installing-the-dashboard"></a>Installing the Dashboard</h3>
+<div class="paragraph">
+<p>The download page,
+<a href="https://ike.network/dashboard" class="bare">https://ike.network/dashboard</a>, has an installer for a Mac
+with Apple silicon
+and one for 64-bit Windows.
+Each link fetches the newest version.</p>
+</div>
+<div class="paragraph">
+<p>On a Mac:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the downloaded <code>IKE-Dashboard-osx-aarch64.pkg</code>
+and follow the installer.
+It puts <strong>IKE Dashboard</strong> in your Applications folder
+and makes you its owner,
+so it can update itself.</p>
+</li>
+<li>
+<p>Open <strong>IKE Dashboard</strong> from your Applications folder.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The installer is signed
+and notarized,
+so macOS opens it
+without a warning.</p>
+</div>
+<div class="paragraph">
+<p>On Windows:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the downloaded <code>IKE-Dashboard-windows-x86_64.msi</code>
+and follow the installer.
+It installs the Dashboard for you alone,
+with no administrator password,
+adds it to the Start menu under <strong>IKE Network</strong>,
+and puts a shortcut on the desktop.</p>
+</li>
+<li>
+<p>Open <strong>IKE Dashboard</strong> from the Start menu.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The Windows installer is not signed yet,
+so Windows SmartScreen may say <em>Windows protected your PC</em>.
+Choose <strong>More info</strong>,
+then <strong>Run anyway</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="the-first-screen"><a class="anchor" href="#the-first-screen"></a>The first screen</h3>
+<div class="paragraph">
+<p>The Dashboard opens on <strong>Notices</strong>:
+one card for each thing its checks found that needs your attention,
+the most urgent first.
+Each card offers the action that deals
+with it,
+and <strong>Dismiss</strong>.
+With no cards it says <em>Nothing needs your attention.</em>,
+or, before you have a knowledge base,
+<em>No knowledge bases downloaded.
+Get one from Nexus to begin.</em>
+See <a href="#dashboard-notices">Notices</a>.</p>
+</div>
+<div class="paragraph">
+<p>The Dashboard makes its checks
+when it starts
+and every hour.
+<strong>↻</strong>, at the top right of every view,
+makes them at once.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="the-views"><a class="anchor" href="#the-views"></a>The views</h3>
+<div class="paragraph">
+<p>One switch across the top of the window chooses the view:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Knowledge Bases</dt>
+<dd>
+<p>The knowledge bases in <code>~/Solor</code>,
+in a list you can search
+and sort by <strong>Name</strong>
+or <strong>Recent</strong>,
+with the chosen one&#8217;s detail beside it.
+<strong>Get from Nexus…</strong>,
+under the list,
+opens the <strong>Knowledge bases on Nexus</strong> window,
+where you download another.
+See <a href="#dashboard-knowledge-bases">Knowledge bases and the Nexus window</a>
+and <a href="#dashboard-opening-komet">Opening a knowledge base in Komet</a>.</p>
+</dd>
+<dt class="hdlist1">Projects</dt>
+<dd>
+<p>The projects that build knowledge bases,
+kept apart from the knowledge bases Komet opens.
+See <a href="#dashboard-projects">Projects that build knowledge bases</a>.</p>
+</dd>
+<dt class="hdlist1">Komet</dt>
+<dd>
+<p>The Komets running on this computer,
+under <strong>Running</strong>,
+and the Komet versions installed.
+The switch reads <em>Komet · new</em>
+when a newer Komet is available.
+See <a href="#dashboard-komet-versions">Komet versions on this computer</a>.</p>
+</dd>
+<dt class="hdlist1">Service</dt>
+<dd>
+<p>For developers:
+it runs a tinkar-service build on a knowledge base on this computer.</p>
+</dd>
+<dt class="hdlist1">Notices</dt>
+<dd>
+<p>The first screen.
+The switch counts the notices,
+and those at risk,
+as in <em>Notices · 3 (1 at risk)</em>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>At the foot of the window,
+a status line says what the Dashboard last did,
+such as <em>all up to date</em>.
+<strong>Show last log</strong>,
+beside it,
+opens the log of the Komet last started.
+Above it,
+each download,
+upgrade or install under way has a row
+with a bar
+and <strong>Cancel</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="the-menus"><a class="anchor" href="#the-menus"></a>The menus</h3>
+<div class="paragraph">
+<p>The Dashboard has the menus every IKE desktop application has:
+<strong>File</strong>, <strong>Edit</strong>,
+<strong>Window</strong> and <strong>Help</strong>.
+On a Mac they are in the menu bar at the top of the screen,
+and the <strong>IKE Dashboard</strong> menu beside them has <strong>About IKE Dashboard</strong>
+and <strong>Quit IKE Dashboard</strong>.
+On Windows they are at the top of the window,
+with <strong>Quit</strong> in <strong>File</strong>
+and <strong>About IKE Dashboard</strong> in <strong>Help</strong>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">File</dt>
+<dd>
+<p><strong>Close Window</strong>.</p>
+</dd>
+<dt class="hdlist1">Edit</dt>
+<dd>
+<p><strong>Undo</strong>, <strong>Redo</strong>,
+<strong>Cut</strong>, <strong>Copy</strong>,
+<strong>Paste</strong> and <strong>Select All</strong>,
+for the text field that has the focus.</p>
+</dd>
+<dt class="hdlist1">Window</dt>
+<dd>
+<p><strong>Minimize</strong>, <strong>Zoom</strong>,
+<strong>Move &amp; Resize</strong>
+and the other commands that size
+and place the window.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><strong>About IKE Dashboard</strong> shows the version you are running
+and when it was built.
+There is no <strong>Settings…</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="developer-options-and-other-settings"><a class="anchor" href="#developer-options-and-other-settings"></a>Developer options and other settings</h3>
+<div class="paragraph">
+<p><strong>Developer options</strong>,
+a check box under the list of installed Komets in the <strong>Komet</strong> view,
+is for people
+who develop Komet.
+With it on,
+the Open row of each knowledge base offers <strong>with the UI driver</strong>,
+which starts Komet
+with its UI driver,
+on a port that only programs on this computer can reach.
+The Dashboard keeps this setting,
+as it keeps your choice of <strong>Name</strong>
+or <strong>Recent</strong>.
+It also keeps the choices you make in its views,
+such as the Komet a knowledge base opens in.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="keeping-the-dashboard-up-to-date"><a class="anchor" href="#keeping-the-dashboard-up-to-date"></a>Keeping the Dashboard up to date</h3>
+<div class="paragraph">
+<p>The installed Dashboard asks Nexus for a newer version of itself
+when it starts
+and every hour.
+When there is one,
+<strong>Notices</strong> shows <em>IKE Dashboard &lt;version&gt; is available</em>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <strong>Update
+and restart</strong> on that card.
+The new version downloads in a row at the foot of the window,
+which you can <strong>Cancel</strong>;
+a later try continues
+where it stopped.</p>
+</li>
+<li>
+<p>The Dashboard checks the download,
+waits until nothing else is being downloaded
+or upgraded,
+quits, and starts again as the new version.
+The previous version is kept
+until the new one has started.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Where you cannot make changes in the Dashboard&#8217;s folder,
+the new version goes in another folder,
+which the card names.</p>
+</div>
+<div class="paragraph">
+<p>On a Mac,
+a Dashboard opened straight from
+where it was downloaded runs from a temporary read-only copy,
+and cannot update itself.
+<strong>Notices</strong> then shows <em>Move the IKE Dashboard
+into your Applications folder</em>,
+and <strong>Move
+and restart</strong> moves it into the Applications folder of your home folder
+and starts it there.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="where-to-go-next"><a class="anchor" href="#where-to-go-next"></a>Where to go next</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a></p>
+</li>
+<li>
+<p><a href="#dashboard-change-sets">Change sets and their repositories</a></p>
+</li>
+<li>
+<p><a href="#dashboard-command-line">The ike-dashboard command</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dashboard-notices"><a class="anchor" href="#dashboard-notices"></a>Notices</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Notices</strong> is the first screen of the IKE Dashboard.
+It shows one card for each finding of the Dashboard&#8217;s checks,
+each with the action that deals
+with it.
+To come back to it from another view,
+choose <strong>Notices</strong>,
+at the right of the switch at the top of the window.
+The switch counts the cards
+and those at risk,
+as in <em>Notices · 3 (1 at risk)</em>,
+in red
+while a card is at risk.
+With no cards,
+the screen says <em>Nothing needs your attention.</em></p>
+</div>
+<div class="sect2">
+<h3 id="the-order-of-the-cards"><a class="anchor" href="#the-order-of-the-cards"></a>The order of the cards</h3>
+<div class="paragraph">
+<p>Work at risk comes first,
+on pale red,
+then what you can do,
+on pale orange,
+then news,
+on pale blue.
+Within each group the cards are in the order of their titles.</p>
+</div>
+<div class="paragraph">
+<p>A card about what Nexus
+or a remote said ends
+with when that was checked,
+as in <em>checked 2026-12-13 09:30</em>.
+When the latest check failed,
+the card shows what the last check found
+and says <em>The latest check failed.</em></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="the-cards"><a class="anchor" href="#the-cards"></a>The cards</h3>
+<div class="paragraph">
+<p>The titles below are examples.</p>
+</div>
+<div class="sect3">
+<h4 id="work-at-risk"><a class="anchor" href="#work-at-risk"></a>Work at risk</h4>
+<div class="paragraph">
+<p>These cards are about the git repositories in the newest folder of each
+knowledge base,
+each named by what it contains,
+such as <em>change sets</em>,
+<em>shared data</em>
+or <em>preferences</em>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><em>2 files not committed in pizza-kb, change sets</em></dt>
+<dd>
+<p>Files the repository has not committed.</p>
+</dd>
+<dt class="hdlist1"><em>1 commit not pushed from pizza-kb, preferences</em></dt>
+<dd>
+<p>Commits that are only on this computer
+until they are pushed.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The line under each card says what syncs that repository;
+see <a href="#dashboard-change-sets">Change sets and their repositories</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="something-to-do"><a class="anchor" href="#something-to-do"></a>Something to do</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><em>3 commits to pull into pizza-kb, change sets</em></dt>
+<dd>
+<p>The remote has commits this folder lacks.
+Pull them before you change the same things.</p>
+</dd>
+<dt class="hdlist1"><em>No installed Komet opens pizza-kb</em></dt>
+<dd>
+<p>When Nexus has a Komet that opens it,
+the action is <strong>Install Komet</strong>
+and that version.</p>
+</dd>
+<dt class="hdlist1"><em>A newer version of pizza-kb is on Nexus</em></dt>
+<dd>
+<p><strong>Upgrade</strong> updates your folder
+and keeps your work in it.
+When no Komet here can check an upgrade,
+<strong>Install a new copy</strong> puts the new version beside your folder instead.
+See <a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a>.</p>
+</dd>
+<dt class="hdlist1"><em>Komet 26.1213.0900 is available</em>, or <em>No Komet is installed</em></dt>
+<dd>
+<p><strong>Install Komet 26.1213.0900</strong> installs it beside the Komets you have.
+See <a href="#dashboard-komet-versions">Komet versions on this computer</a>.</p>
+</dd>
+<dt class="hdlist1"><em>New on Nexus: pizza-kb</em></dt>
+<dd>
+<p>A knowledge base that appeared on Nexus
+after the Dashboard first looked there.
+The card stays
+until you download it
+or dismiss it.</p>
+</dd>
+<dt class="hdlist1"><em>A version of pizza-kb that the dashboard can manage is on Nexus</em></dt>
+<dd>
+<p>You have a copy that the Dashboard cannot manage.
+This card
+and the one above offer <strong>Download</strong>;
+see <a href="#dashboard-knowledge-bases">Knowledge bases and the Nexus window</a>.</p>
+</dd>
+<dt class="hdlist1"><em>IKE Dashboard &lt;version&gt; is available</em></dt>
+<dd>
+<p><strong>Update and restart</strong> installs the new version
+and starts it;
+running Komets keep running.</p>
+</dd>
+<dt class="hdlist1"><em>Move the IKE Dashboard into your Applications folder</em></dt>
+<dd>
+<p>On a Mac,
+a Dashboard opened straight from its download cannot update itself;
+<strong>Move and restart</strong> moves it
+and starts it again.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect3">
+<h4 id="news"><a class="anchor" href="#news"></a>News</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><em>Could not check pizza-kb, change sets against its remote</em></dt>
+<dd>
+<p>The line under it says why.</p>
+</dd>
+<dt class="hdlist1"><em>2 SOLOR knowledge bases not downloaded</em></dt>
+<dd>
+<p>The knowledge bases of a collection checked
+under <strong>Collections</strong> in the Nexus window
+that are not in your <code>~/Solor</code> folder.
+<em>SOLOR</em> is checked
+until you change it.</p>
+</dd>
+<dt class="hdlist1"><em>5 more knowledge bases on Nexus</em></dt>
+<dd>
+<p>The other knowledge bases on Nexus that are not in your <code>~/Solor</code> folder.</p>
+</dd>
+<dt class="hdlist1"><em>2 trial copies are older than two weeks</em></dt>
+<dd>
+<p>Old trial copies,
+with the space they take;
+see <a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a>.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="actions-that-open-inside-their-card"><a class="anchor" href="#actions-that-open-inside-their-card"></a>Actions that open inside their card</h3>
+<div class="paragraph">
+<p>Three actions open under the card&#8217;s words,
+not in a window of their own,
+and one card is open at a time.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Upgrade</strong></dt>
+<dd>
+<p>Asks, for example,
+<em>Upgrade pizza-kb to the latest version?</em>,
+says what the upgrade does,
+and offers <strong>Cancel</strong>
+and <strong>Upgrade</strong>.</p>
+</dd>
+<dt class="hdlist1"><strong>Browse Nexus</strong></dt>
+<dd>
+<p>Shows the Nexus window&#8217;s list of knowledge bases in the card,
+to download
+or dismiss one.</p>
+</dd>
+<dt class="hdlist1"><strong>Show the list</strong></dt>
+<dd>
+<p>Lists the old trial copies,
+each with what it is for
+and its size.
+Choose the ones to remove,
+then <strong>Move to Trash…</strong>,
+which says <strong>Move to Recycle Bin…</strong> on Windows.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>After the last two,
+the card&#8217;s button reads <strong>Close</strong>.
+The other actions start at once.
+While a download,
+an upgrade
+or an update runs,
+its button reads <em>Downloading …</em>,
+<em>Upgrading …</em>
+or <em>Updating …</em>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="show-and-dismiss"><a class="anchor" href="#show-and-dismiss"></a>Show and Dismiss</h3>
+<div class="paragraph">
+<p><strong>Show</strong>, on a card about one knowledge base,
+opens that knowledge base in the <strong>Knowledge Bases</strong> view.
+On a card
+where showing it is the only action,
+<strong>Show</strong> is the card&#8217;s button.</p>
+</div>
+<div class="paragraph">
+<p><strong>Dismiss</strong>, on every card,
+removes the card.
+The Dashboard remembers this on this computer,
+and shows the card again
+when what it says changes,
+such as a newer version
+or another count of files.
+A <em>New on Nexus</em> card stays dismissed however often
+that knowledge base is published again,
+and the counts leave it out.
+<strong>Undo Dismiss</strong>,
+in the Nexus window,
+brings it back.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="when-the-checks-run-again"><a class="anchor" href="#when-the-checks-run-again"></a>When the checks run again</h3>
+<div class="paragraph">
+<p>The Dashboard checks
+when it starts,
+then every hour
+while it runs:
+it reads your <code>~/Solor</code> folder
+and the Komets installed,
+then asks Nexus
+and the remotes of the repositories.
+The <strong>↻</strong> button at the top right of every view,
+<em>Refresh</em>, does the same at once.
+The Dashboard also reads <code>~/Solor</code> again after a change it makes there.
+When the network cannot be reached,
+the cards keep what the last check found.
+Repositories are checked only
+when the Dashboard finds git on this computer.</p>
+</div>
+<div class="paragraph">
+<p>To print the same cards in a terminal,
+see <a href="#dashboard-command-line">The ike-dashboard command</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="knowledge-bases"><a class="anchor" href="#knowledge-bases"></a>Knowledge bases</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="dashboard-knowledge-bases"><a class="anchor" href="#dashboard-knowledge-bases"></a>Knowledge bases and the Nexus window</h3>
+<div class="paragraph">
+<p>The <strong>Knowledge Bases</strong> view,
+chosen in the switch across the top of the window,
+lists the knowledge bases in <code>~/Solor</code>
+and shows the chosen one&#8217;s detail.
+The <strong>Knowledge bases on Nexus</strong> window,
+the Nexus window,
+lists the ones you can download.</p>
+</div>
+<div class="sect3">
+<h4 id="finding-a-knowledge-base"><a class="anchor" href="#finding-a-knowledge-base"></a>Finding a knowledge base</h4>
+<div class="paragraph">
+<p>The list has one line for each knowledge base,
+with its icon
+and its name,
+however many copies of it you have.
+A line is marked only
+when something needs you:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><em>▲ newer version</em></dt>
+<dd>
+<p>Nexus has a newer version than your newest copy.</p>
+</dd>
+<dt class="hdlist1"><em>protobuf</em></dt>
+<dd>
+<p>You have only its protobuf files,
+which Komet loads into a knowledge base
+but cannot open.</p>
+</dd>
+<dt class="hdlist1"><em>needs newer Komet</em></dt>
+<dd>
+<p>No Komet installed here can open its newest copy.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Above the list:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Search</dt>
+<dd>
+<p>Shows only the knowledge bases
+whose name contains what you type.</p>
+</dd>
+<dt class="hdlist1">Name, Recent</dt>
+<dd>
+<p>Orders the list by name,
+or with the ones you opened from the Dashboard most recently first.
+The Dashboard remembers your choice.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>When Nexus has newer versions,
+a line above the list counts them,
+as in <em>2 newer versions on Nexus</em>;
+its <strong>Show</strong> opens <a href="#dashboard-notices">Notices</a>.
+<strong>↻</strong>, at the top right,
+reads <code>~/Solor</code>
+and asks Nexus again at once.</p>
+</div>
+<div class="paragraph">
+<p>A folder
+without the description the Dashboard needs,
+the knowledge base&#8217;s name,
+version and icon,
+is listed under <strong>Not managed</strong> at the foot of the list.
+Its detail says what is missing,
+and offers only <strong>Show in Finder</strong>
+and <strong>Move to Trash…</strong>;
+on Windows,
+<strong>Show in File Explorer</strong>
+and <strong>Move to Recycle Bin…</strong>.
+Download a newer version from Nexus to manage it.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="what-the-detail-shows"><a class="anchor" href="#what-the-detail-shows"></a>What the detail shows</h4>
+<div class="paragraph">
+<p>Under the knowledge base&#8217;s icon
+and name,
+from the top:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">The first line</dt>
+<dd>
+<p>Its group
+and artifact name,
+how many folders you have of it
+and their size,
+and what Nexus says:
+<em>latest version</em>,
+<em>newer version on Nexus</em>,
+<em>not on Nexus</em>,
+<em>cannot tell</em>
+or <em>check failed</em>.
+Point at it to see the full version.</p>
+</dd>
+<dt class="hdlist1">A newer version</dt>
+<dd>
+<p>A box that says
+when Nexus published it
+and which of your folders are older.</p>
+</dd>
+<dt class="hdlist1"><strong>Folders</strong></dt>
+<dd>
+<p>Shown when you have more than one copy,
+to choose the folder the panel beneath acts on.</p>
+</dd>
+<dt class="hdlist1">The folder panel</dt>
+<dd>
+<p>The chosen folder,
+as <em>Folder pizza-kb in ~/Solor</em>,
+then its kind (<em>Rocks</em>,
+<em>64-bit spined array</em>
+or <em>32-bit spined array</em>),
+size, date
+and version.
+It says <em>Open in a Komet now.</em>
+while a Komet has it open.</p>
+</dd>
+<dt class="hdlist1"><strong>Repositories</strong></dt>
+<dd>
+<p>The git repositories inside the folder;
+see <a href="#dashboard-change-sets">Change sets and their repositories</a>.</p>
+</dd>
+<dt class="hdlist1"><strong>Protobufs</strong></dt>
+<dd>
+<p>Its protobuf files in <code>~/Solor</code>, folded.</p>
+</dd>
+<dt class="hdlist1"><strong>Knowledge bases</strong></dt>
+<dd>
+<p>What it was <strong>Built from</strong>,
+each with its version
+and how it was taken,
+such as <em>protobuf,
+unreasoned</em>, and the knowledge bases it is <strong>Included in</strong>.
+Each name is a link:
+to its line in the list
+when it is in <code>~/Solor</code>,
+otherwise to it in the Nexus window.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The panel&#8217;s <strong>Open</strong> row
+and its <strong>Memory</strong> line are described in
+<a href="#dashboard-opening-komet">Opening a knowledge base in Komet</a>.
+<strong>Install a new copy</strong>,
+<strong>Folders</strong>, <strong>Upgrade…</strong>,
+<strong>Reinstall…</strong> and <strong>Move to Trash…</strong> are described in
+<a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="getting-a-knowledge-base-from-nexus"><a class="anchor" href="#getting-a-knowledge-base-from-nexus"></a>Getting a knowledge base from Nexus</h4>
+<div class="paragraph">
+<p>With nothing downloaded,
+the detail says <em>No knowledge bases downloaded.
+Get one from Nexus to begin.</em></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <strong>Get from Nexus…</strong> under the list.
+The Nexus window opens
+and asks Nexus again what it offers;
+until Nexus first answers,
+it says <em>Asking Nexus …</em>.</p>
+</li>
+<li>
+<p>Type in <strong>Search Nexus</strong> to narrow the list.</p>
+</li>
+<li>
+<p>Open a knowledge base.
+<strong>Databases</strong> lists the forms Komet opens,
+<em>Rocks</em> and <em>spined array</em>.
+<strong>Protobufs</strong> lists those Komet loads into a knowledge base,
+<em>protobuf, reasoned</em>
+and <em>protobuf, unreasoned</em>.</p>
+</li>
+<li>
+<p>Choose a database
+or a protobuf
+and choose <strong>Download</strong>,
+or double-click it.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The columns give each one&#8217;s <strong>Version</strong>,
+<strong>Size</strong> and
+when it was <strong>Deployed</strong>,
+and in <strong>Heap</strong> the memory a database needs,
+when its assembly measured it.
+<strong>Built from</strong> lists what a knowledge base was made from,
+and <strong>Included in</strong> the knowledge bases made from it;
+double-click a knowledge base there to go to it.
+When Nexus cannot be reached,
+the window says <em>Could not ask Nexus:</em>
+and why.</p>
+</div>
+<div class="sect4">
+<h5 id="while-a-download-runs"><a class="anchor" href="#while-a-download-runs"></a>While a download runs</h5>
+<div class="paragraph">
+<p>Each download has a row above the foot of the window:
+its name,
+how long it has run,
+a bar,
+its step,
+how far it has come
+and about how long is left.
+Three run at a time,
+and the others say <em>Waiting</em>.
+<strong>Cancel</strong> stops one,
+and keeps the part already downloaded,
+so the next try continues from there.
+A download that fails says why,
+and its row stays
+until you choose <strong>Close</strong>.</p>
+</div>
+<div class="paragraph">
+<p>A database is unpacked into <code>~/Solor</code> under its artifact name,
+or, beside a copy you already have,
+under that name
+with its version added.
+The Dashboard never writes over a folder.
+A protobuf goes into <code>~/Solor</code> as a zip,
+and joins its knowledge base&#8217;s line.
+When the download ends,
+the new knowledge base is chosen in the list.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="status-dismiss-and-collections"><a class="anchor" href="#status-dismiss-and-collections"></a>Status, Dismiss and Collections</h5>
+<div class="paragraph">
+<p><strong>Status</strong> says <em>In ~/Solor</em> of a knowledge base you have a copy of,
+and <em>Dismissed</em> of one dismissed from Notices.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Dismiss</strong></dt>
+<dd>
+<p>Stops Notices from mentioning the chosen knowledge base,
+one you have no copy of that has a database.
+It stays in the list,
+and you can still download it.</p>
+</dd>
+<dt class="hdlist1"><strong>Undo Dismiss</strong></dt>
+<dd>
+<p>The same button,
+for a dismissed knowledge base:
+Notices mentions it again.</p>
+</dd>
+<dt class="hdlist1"><strong>Collections</strong></dt>
+<dd>
+<p>A menu of the collections the knowledge bases on Nexus name.
+Those in a checked collection are listed first,
+and Notices names the ones you have not downloaded.
+<em>SOLOR</em> is checked
+until you change it,
+and the Dashboard remembers your choice.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dashboard-opening-komet"><a class="anchor" href="#dashboard-opening-komet"></a>Opening a knowledge base in Komet</h3>
+<div class="paragraph">
+<p>The Dashboard opens a knowledge base by starting a Komet on it.
+That Komet runs as a program of its own,
+so closing the Dashboard leaves it running.</p>
+</div>
+<div class="sect3">
+<h4 id="opening-a-knowledge-base"><a class="anchor" href="#opening-a-knowledge-base"></a>Opening a knowledge base</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Knowledge Bases</strong> view,
+choose the knowledge base in the list.</p>
+</li>
+<li>
+<p>In its detail,
+find the row that starts
+with <strong>Open</strong>.
+It reads as one sentence:
+<strong>Open</strong>, in a Komet,
+as an author.</p>
+</li>
+<li>
+<p>Choose <strong>Open</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The footer says what was started,
+such as <em>Opening pizza-kb in Komet 26.1203.1802
+with 4 GB heap</em>,
+and <strong>Show last log</strong>,
+beside it,
+opens what that Komet writes.
+Komet then opens its author screen,
+where you sign in.</p>
+</div>
+<div class="paragraph">
+<p>When a knowledge base has more than one folder,
+the <strong>Folders</strong> table lists them,
+and the <strong>Open</strong> row opens the one chosen there.
+Double-click a folder to open it,
+or right-click it:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Open</dt>
+<dd>
+<p>Opens it as the row would.</p>
+</dd>
+<dt class="hdlist1">Open with</dt>
+<dd>
+<p>Opens it this time only in the installed Komet you choose,
+leaving the Komet set beside <strong>Open</strong> as it was.</p>
+</dd>
+<dt class="hdlist1">Memory…</dt>
+<dd>
+<p>Opens the <strong>Memory</strong> window;
+see below.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect3">
+<h4 id="choosing-the-komet"><a class="anchor" href="#choosing-the-komet"></a>Choosing the Komet</h4>
+<div class="paragraph">
+<p>The choice after <em>in</em> sets the Komet the knowledge base opens in,
+whichever of its folders you open:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Latest Komet</dt>
+<dd>
+<p>Shown with its version,
+such as <em>Latest Komet (26.1203.1802)</em>;
+the knowledge base follows each new Komet you install.</p>
+</dd>
+<dt class="hdlist1">Komet and a version</dt>
+<dd>
+<p>The knowledge base stays on that version
+until you change the choice.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The choice lists every installed Komet that can open the knowledge base.
+One listed as <em>built on this computer</em> is never the latest:
+a knowledge base opens in it only
+when you choose it.
+When no installed Komet can open it,
+<strong>Open</strong> is dimmed
+and the panel says what it needs,
+such as <em>Needs Komet 26.1021
+or later.</em></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="choosing-who-komet-opens-as"><a class="anchor" href="#choosing-who-komet-opens-as"></a>Choosing who Komet opens as</h4>
+<div class="paragraph">
+<p>The choice after <em>as</em> comes from your file of authors,
+<code>.ike/authors.properties</code> in your home folder,
+which names you
+and may name the assistant you direct:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><em>Robin Example, assisted by Robin&#8217;s Claude</em></dt>
+<dd>
+<p>Your own work is committed as you,
+and the assistant&#8217;s work as the assistant,
+with you as committer.</p>
+</dd>
+<dt class="hdlist1"><em>Robin Example, with no assistant</em></dt>
+<dd>
+<p>Every commit names you,
+the assistant&#8217;s work included.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The choice is kept for each folder,
+and a new folder starts
+with the assistant.
+A file that names no assistant gives your name alone.
+With no file,
+or one that cannot be used,
+the row ends at the Komet,
+and Komet&#8217;s commits name whoever git&#8217;s own settings name.
+From Komet 26.1122.2027 on,
+the author screen opens
+with you already chosen
+when the knowledge base has you as a user.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="memory"><a class="anchor" href="#memory"></a>Memory</h4>
+<div class="paragraph">
+<p>The <strong>Memory</strong> line under the row says what the knowledge base opens
+with and
+whether that fits beside every Komet running on the computer,
+such as <em>Memory 20 GB heap · fits beside what is running</em>.</p>
+</div>
+<div class="paragraph">
+<p>When it does not fit,
+<strong>Open</strong> first asks in a window titled <strong>Memory</strong>,
+which says what is needed
+and what is free,
+such as <em>pizza-kb needs 24 GB;
+10 GB is free beside what is running.</em>
+When closing other Komets would make room,
+it names them.
+It offers:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Cancel</dt>
+<dd>
+<p>Opens nothing.</p>
+</dd>
+<dt class="hdlist1">Open with 24 GB</dt>
+<dd>
+<p>Opens it
+with all it needs,
+though the Komets together may then claim more memory than the computer has.</p>
+</dd>
+<dt class="hdlist1">Open with 10 GB</dt>
+<dd>
+<p>Opens it
+with less,
+offered only
+when the folder&#8217;s kind is <em>Rocks</em>,
+which keeps its data off the heap;
+it may run out under a heavier load.
+A spined-array knowledge base keeps all of its data on the heap,
+so it is never offered less.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><strong>Change…</strong>, beside the line,
+and <strong>Memory…</strong>,
+on a folder&#8217;s menu,
+open the <strong>Memory</strong> window.
+Under <strong>This store</strong>,
+clear <strong>Use what it needs</strong> to give this folder a heap of your own,
+kept on this computer.
+<strong>Every store</strong> sets the rule for all of them.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="opening-with-the-ui-driver"><a class="anchor" href="#opening-with-the-ui-driver"></a>Opening with the UI driver</h4>
+<div class="paragraph">
+<p>The UI driver lets a program on this computer press buttons in a running Komet
+and take pictures of its windows.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Komet</strong> view,
+tick <strong>Developer options</strong>,
+at the foot of the list.
+The Dashboard keeps this setting.</p>
+</li>
+<li>
+<p>Every <strong>Open</strong> row now ends
+with <strong>with the UI driver</strong>.
+Tick it,
+then choose <strong>Open</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The footer gives Komet&#8217;s port,
+which only programs on this computer can reach.
+A Komet
+with no UI driver ignores the port,
+so within 30 seconds the footer says
+whether a UI driver answers.
+A Komet that takes no option from the Dashboard cannot be given a port,
+and is not opened.
+The tick is cleared each time the Dashboard starts.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="when-the-knowledge-base-is-already-open"><a class="anchor" href="#when-the-knowledge-base-is-already-open"></a>When the knowledge base is already open</h4>
+<div class="paragraph">
+<p>A folder is open in one Komet at a time,
+and its panel then says <em>Open in a Komet now.</em>
+If you open it again,
+the new Komet says <em>This datastore is open in another process</em>
+and offers its own list of knowledge bases instead.
+Quit the other Komet first,
+in Komet
+or from the <strong>Running</strong> list described in
+<a href="#dashboard-komet-versions">Komet versions on this computer</a>,
+or open another folder,
+such as a copy;
+see <a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="trial-copies"><a class="anchor" href="#trial-copies"></a>Trial copies</h4>
+<div class="paragraph">
+<p>A trial copy opens like any folder,
+and its panel says what it is for,
+such as <em>Trial copy for:
+the new reading view.</em>
+The window does not ask what a Komet is started for;
+the <code>open</code> command takes those words
+with <code>for=</code>,
+as <a href="#dashboard-command-line">The ike-dashboard command</a> describes.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dashboard-knowledge-base-copies"><a class="anchor" href="#dashboard-knowledge-base-copies"></a>Upgrading, copying and removing a knowledge base</h3>
+<div class="paragraph">
+<p>You can have several folders of one knowledge base in <code>~/Solor</code>,
+each a copy
+with its own change sets.
+Each action below acts on one folder,
+which its dialog names,
+as in <em>pizza-kb in ~/Solor</em>.
+Nothing is ever written over,
+and what the Dashboard removes goes to the Trash.
+On Windows the Dashboard says <em>Recycle Bin</em> for the Trash
+and <em>File Explorer</em> for the Finder.</p>
+</div>
+<div class="sect3">
+<h4 id="choosing-one-of-several-copies"><a class="anchor" href="#choosing-one-of-several-copies"></a>Choosing one of several copies</h4>
+<div class="paragraph">
+<p>With more than one folder,
+the knowledge base&#8217;s detail lists them in <strong>Folders</strong>.
+<strong>Version</strong> says <em>latest version</em>
+or <em>older version</em>,
+and <strong>Trial copy for</strong> what a trial copy is for.
+Choose a row for the panel beneath to act on,
+or right-click it for the same actions.
+To open one,
+see <a href="#dashboard-opening-komet">Opening a knowledge base in Komet</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="upgrading-a-folder"><a class="anchor" href="#upgrading-a-folder"></a>Upgrading a folder</h4>
+<div class="paragraph">
+<p>When Nexus has a newer version,
+the detail says <em>A newer version is on Nexus</em>,
+and each older folder offers <strong>Upgrade…</strong>.
+An upgrade needs Komet 26.1107.1831
+or later;
+see <a href="#dashboard-komet-versions">Komet versions on this computer</a>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose the folder,
+then <strong>Upgrade…</strong>.
+A notice&#8217;s <strong>Upgrade</strong> asks the same inside its card;
+see <a href="#dashboard-notices">Notices</a>.</p>
+</li>
+<li>
+<p>Read the steps the dialog lists,
+and choose <strong>OK</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The latest version downloads into <code>pizza-kb.upgrade</code> beside your folder,
+and your change sets,
+preferences and repositories move into it.
+Komet opens it in the background to check that every change set loads.
+If they all load,
+the new folder takes your folder&#8217;s name,
+and the old version goes to the Trash as <code>pizza-kb.previous</code>,
+where you can restore it.
+Your other folders are not changed.
+The upgrade&#8217;s <strong>Cancel</strong>,
+at the foot of the window,
+leaves your folder as it was.</p>
+</div>
+<div class="paragraph">
+<p>The upgrade carries the change sets of knowledge,
+shared and local data,
+those set aside,
+the preferences,
+the folder&#8217;s other git repositories,
+and a trial copy&#8217;s note.
+The change sets of documents saved in files stay behind,
+because Komet reads those documents from their files again;
+see <a href="#dashboard-change-sets">Change sets and their repositories</a>.</p>
+</div>
+<div class="sect4">
+<h5 id="when-some-change-sets-do-not-load"><a class="anchor" href="#when-some-change-sets-do-not-load"></a>When some change sets do not load</h5>
+<div class="paragraph">
+<p>A dialog says <em>A change set could not be loaded into the new version</em>,
+or how many,
+and for each,
+what it contains,
+who packaged it,
+and why.
+<strong>Show Details</strong> shows Komet&#8217;s own report.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Cancel upgrade</dt>
+<dd>
+<p>Leaves your folder as it was.</p>
+</dd>
+<dt class="hdlist1">Set aside and upgrade</dt>
+<dd>
+<p>Moves those change sets into the folder <code>unprocessedChangeSets</code>,
+where Komet does not load them,
+checks the rest again,
+and finishes the upgrade.
+They stay there through later upgrades.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A change set in a repository shared through a remote cannot be set aside,
+since moving it out would delete it for everyone
+who shares it.
+When the check fails in another way,
+<code>pizza-kb.upgrade</code> is kept beside your folder for you to look at.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="reinstalling-or-installing-a-new-copy"><a class="anchor" href="#reinstalling-or-installing-a-new-copy"></a>Reinstalling, or installing a new copy</h4>
+<div class="paragraph">
+<p><strong>Reinstall…</strong> moves the folder to the Trash,
+change sets,
+preferences and repositories included,
+and downloads the latest version under the same name.
+<strong>Install a new copy</strong>,
+beside <em>A newer version is on Nexus</em>,
+downloads the newer version into a folder of its own
+and leaves yours as they are;
+see <a href="#dashboard-knowledge-bases">Knowledge bases and the Nexus window</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="copying-a-folder"><a class="anchor" href="#copying-a-folder"></a>Copying a folder</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <strong>Copy to a new folder…</strong>.</p>
+</li>
+<li>
+<p>In <strong>New folder name</strong>,
+keep the name offered,
+such as <em>pizza-kb Copy</em>,
+or type another.</p>
+</li>
+<li>
+<p>In <strong>What is it for?</strong>,
+type a few words,
+or leave it empty for an ordinary copy.</p>
+</li>
+<li>
+<p>Choose <strong>Copy</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The new folder contains everything in the old one,
+and from then on each is upgraded on its own.
+On a Mac the copy is quick,
+and takes no more disk space
+until one of the two changes.</p>
+</div>
+<div class="sect4">
+<h5 id="trial-copies-2"><a class="anchor" href="#trial-copies-2"></a>Trial copies</h5>
+<div class="paragraph">
+<p>A copy
+with an answer is a trial copy,
+made to try one thing.
+A small file in it records what it is for,
+the date,
+your name
+and the folder it came from,
+and its panel shows them:
+<em>Trial copy for:
+the new reading view.
+Made 2026-12-04 by Robin Example,
+from pizza-kb.</em>
+An upgrade keeps a trial copy one,
+but a copy of it is an ordinary copy
+unless given an answer of its own.
+For a folder you copied before,
+right-click its row in <strong>Folders</strong>
+and choose <strong>Mark as a trial copy…</strong>.
+A notice counts the trial copies older than two weeks;
+see <a href="#dashboard-notices">Notices</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="moving-a-folder-to-the-trash"><a class="anchor" href="#moving-a-folder-to-the-trash"></a>Moving a folder to the Trash</h4>
+<div class="paragraph">
+<p><strong>Move to Trash…</strong> first names what in the folder is saved nowhere else:
+change sets in no git repository
+or of local data,
+files not committed,
+commits not pushed,
+and repositories
+with no remote.
+When it names any,
+Return cancels,
+and <strong>Move to Trash</strong> moves that work
+with the folder.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="when-an-action-does-not-start"><a class="anchor" href="#when-an-action-does-not-start"></a>When an action does not start</h4>
+<div class="paragraph">
+<p>The Dashboard says the action <em>did not start</em>,
+and what to do.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Open in Komet</dt>
+<dd>
+<p>Upgrade, Reinstall,
+Copy and Move to Trash refuse a folder that a Komet has open:
+<em>pizza-kb is open in Komet.
+Quit Komet,
+then try again.</em></p>
+</dd>
+<dt class="hdlist1">Still being written</dt>
+<dd>
+<p>Upgrade, Reinstall
+and Copy refuse
+while Komet is still writing a change set.</p>
+</dd>
+<dt class="hdlist1">Not committed or not pushed</dt>
+<dd>
+<p>Upgrade and Reinstall refuse
+until each repository they name is committed
+and pushed.</p>
+</dd>
+<dt class="hdlist1">A git repository</dt>
+<dd>
+<p>A folder that is itself a git repository cannot be upgraded,
+because the upgrade cannot keep that repository;
+use <strong>Install a new copy</strong>.</p>
+</dd>
+<dt class="hdlist1">A stopped upgrade</dt>
+<dd>
+<p>A <code>pizza-kb.upgrade</code> folder left beside yours stops Upgrade
+and Reinstall
+until you move it to the Trash.
+When the refusal says it contains work that is not in your folder,
+first move that work to the same place in your folder,
+without replacing anything there.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dashboard-change-sets"><a class="anchor" href="#dashboard-change-sets"></a>Change sets and their repositories</h3>
+<div class="paragraph">
+<p>Komet writes what changes in a knowledge base as change sets,
+in folders inside the knowledge base&#8217;s folder in <code>~/Solor</code>.
+Each folder of a knowledge base is a separate copy
+with its own change sets,
+some of them in git repositories that sync
+with a remote.
+The Dashboard lists those repositories,
+gives the change sets
+and your preferences a remote,
+and says on <strong>Notices</strong>
+when a repository has work at risk
+or is behind.</p>
+</div>
+<div class="sect3">
+<h4 id="what-each-kind-of-change-set-reaches"><a class="anchor" href="#what-each-kind-of-change-set-reaches"></a>What each kind of change set reaches</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Knowledge</dt>
+<dd>
+<p>In <code>changeSets</code>,
+which the window calls <em>change sets</em>.
+Komet&#8217;s sync shares them
+with the others
+who author the knowledge base.</p>
+</dd>
+<dt class="hdlist1">Shared</dt>
+<dd>
+<p>In <code>sharedChangeSets</code>,
+which the window calls <em>shared data</em>.
+Komet&#8217;s sync keeps them in a repository of their own,
+with the same remote as the knowledge,
+on the branch <code>shared</code>.</p>
+</dd>
+<dt class="hdlist1">Local</dt>
+<dd>
+<p>Local data,
+such as a conversation
+with the assistant,
+does not sync
+with the knowledge base.
+Its change sets are in no repository,
+so they are only in this folder.</p>
+</dd>
+<dt class="hdlist1">Set aside</dt>
+<dd>
+<p>In <code>unprocessedChangeSets</code>:
+change sets an upgrade could not load,
+which you chose to set aside.
+Komet does not load them.</p>
+</dd>
+<dt class="hdlist1">Documents in files</dt>
+<dd>
+<p>Komet reads a document saved in a file from that file again,
+so the Dashboard does not count its change sets as unsaved work,
+and an upgrade leaves them behind.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Your preferences,
+in <code>preferences</code>,
+are yours alone:
+your window layout,
+your journals,
+and your conversations
+with the assistant.
+They reach no one
+until you give them a remote
+and send them.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="seeing-the-repositories-of-a-knowledge-base"><a class="anchor" href="#seeing-the-repositories-of-a-knowledge-base"></a>Seeing the repositories of a knowledge base</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Knowledge Bases</strong> view,
+choose a knowledge base.</p>
+</li>
+<li>
+<p>Under <strong>Repositories</strong>,
+the detail lists each git repository inside its newest folder,
+as in <em>Change sets · branch main · everything committed · has a remote</em>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A line may instead say <em>2 files not committed</em>,
+<em>no remote yet</em>
+or <em>2 commits not pushed</em>.
+The change sets
+or the preferences,
+while no repository yet,
+say <em>not a git repository yet</em>.
+Any other repository is shown by its path.</p>
+</div>
+<div class="paragraph">
+<p>The Dashboard reads the repositories
+when it starts,
+when you choose <strong>↻</strong> (Refresh),
+and every hour.
+It asks each remote
+whether it has commits the folder lacks,
+and pulls nothing itself.
+It needs git installed;
+without it,
+no repositories are listed.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="giving-the-change-sets-or-your-preferences-a-remote"><a class="anchor" href="#giving-the-change-sets-or-your-preferences-a-remote"></a>Giving the change sets or your preferences a remote</h4>
+<div class="paragraph">
+<p>The change sets
+and your preferences each offer <strong>Add remote…</strong>
+until they have a remote.
+For the change sets,
+use the repository the other authors share,
+or an empty one.
+For your preferences,
+use a private repository;
+one can keep the preferences of all your knowledge bases,
+each on a branch named for its knowledge base.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Make the repository on your git host first.</p>
+</li>
+<li>
+<p>Choose <strong>Add remote…</strong> under the change sets
+or the preferences.</p>
+</li>
+<li>
+<p>Type the git address:
+<code>https://…</code>, <code>ssh://…</code>
+or <code>user@host:path</code>.</p>
+</li>
+<li>
+<p>For your preferences,
+leave <strong>Commit
+and push what is there now</strong> ticked to send them at once,
+or clear it to set the remote alone.</p>
+</li>
+<li>
+<p>Choose <strong>Check</strong>.
+The Dashboard asks the remote what it has
+and changes nothing.
+It lists,
+numbered, what adding the remote will do,
+or says in red why it cannot.</p>
+</li>
+<li>
+<p>Choose <strong>Add remote
+and push</strong>,
+or <strong>Add remote</strong>
+when nothing is to be pushed.
+It is offered only
+while the address is the one checked.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Adding the remote makes the folder a git repository
+when it is none,
+sets its remote,
+<code>origin</code>, and pushes only what adds to what the remote has.
+When the remote already has change sets
+or preferences that the folder lacks,
+nothing is pushed
+or merged.
+For the change sets,
+the Dashboard then says <em>Connect Komet&#8217;s sync in Komet,
+with the same address.</em></p>
+</div>
+<div class="paragraph">
+<p><strong>Check</strong> refuses a remote that <em>could not be read</em>,
+and, for your preferences,
+a knowledge base open in Komet,
+which writes its preferences
+while it runs.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="sending-your-preferences"><a class="anchor" href="#sending-your-preferences"></a>Sending your preferences</h4>
+<div class="paragraph">
+<p>Nothing sends your preferences by itself.
+When they have a remote
+and files not committed
+or commits not pushed,
+<strong>Commit and push</strong> shows under them.
+It commits what is in the folder
+and pushes it,
+as in <em>Committed 3 files
+and pushed.</em>
+It does nothing
+while the knowledge base is open in Komet.
+It never merges:
+when the remote has preferences from another computer
+that this folder lacks,
+nothing is pushed,
+and the Dashboard says so.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="what-notices-says-about-a-repository"><a class="anchor" href="#what-notices-says-about-a-repository"></a>What Notices says about a repository</h4>
+<div class="paragraph">
+<p><strong>Notices</strong> has a card for each finding about the repositories of a
+knowledge base&#8217;s newest folder:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><em>2 files not committed in pizza-kb, preferences</em></dt>
+<dd>
+<p>Work at risk:
+commit them,
+so they can be pushed.</p>
+</dd>
+<dt class="hdlist1"><em>3 commits not pushed from pizza-kb, change sets</em></dt>
+<dd>
+<p>Work at risk:
+<em>Until they are pushed they are only on this machine.</em></p>
+</dd>
+<dt class="hdlist1"><em>4 commits to pull into pizza-kb, change sets</em></dt>
+<dd>
+<p>The remote has changes this folder does not have:
+pull them before you change the same things.</p>
+</dd>
+<dt class="hdlist1"><em>Could not check pizza-kb, change sets against its remote</em></dt>
+<dd>
+<p>The remote could not be asked,
+as when you are offline.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Each card says what does the work:
+<em>Komet&#8217;s sync does this.</em> for the change sets
+and the shared data,
+<strong>Commit and push</strong> for your preferences,
+and git for any other repository.
+For how cards are ordered
+and dismissed,
+see <a href="#dashboard-notices">Notices</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="upgrades-removal-and-the-command-line"><a class="anchor" href="#upgrades-removal-and-the-command-line"></a>Upgrades, removal and the command line</h4>
+<div class="paragraph">
+<p>An upgrade keeps a folder&#8217;s change sets,
+preferences and repositories,
+and does not start
+while a repository has files not committed
+or commits not pushed.
+Removing a folder first names the work in it that is saved nowhere else.
+See <a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a>.
+To give a remote
+or send your preferences from a command line,
+see <a href="#dashboard-command-line">The ike-dashboard command</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dashboard-komet-versions"><a class="anchor" href="#dashboard-komet-versions"></a>Komet versions on this computer</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong>Komet</strong> view lists the Komets running on this computer
+and every Komet installed on it.
+Choose <strong>Komet</strong> in the switch at the top of the window.
+To open a knowledge base in one of them,
+see <a href="#dashboard-opening-komet">Opening a knowledge base in Komet</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="the-komets-installed"><a class="anchor" href="#the-komets-installed"></a>The Komets installed</h3>
+<div class="paragraph">
+<p>The list at the left names each Komet by its version,
+newest first.
+A version may be marked <em>newest</em>,
+<em>built on this computer</em>,
+<em>set for some</em>
+when a knowledge base is set to open in it,
+or <em>running</em>.
+Knowledge bases open in the newest Komet from a release
+unless they are set to another.</p>
+</div>
+<div class="paragraph">
+<p>Choose a Komet to see
+where it is
+and what it is used for.
+Its detail also has:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Open</strong></dt>
+<dd>
+<p>Opens a knowledge base once in this Komet,
+without changing
+which Komet it is set to.</p>
+</dd>
+<dt class="hdlist1"><strong>Show in Finder</strong></dt>
+<dd>
+<p>Shows the Komet in the Finder.</p>
+</dd>
+<dt class="hdlist1"><strong>Knowledge bases</strong></dt>
+<dd>
+<p>Those set to open in it,
+under <em>Set to open in it</em>,
+and those no other installed Komet can open,
+under <em>Only it can open</em>.</p>
+</dd>
+<dt class="hdlist1"><strong>What changed</strong></dt>
+<dd>
+<p>The release notes of this version,
+with each change linked.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>On Windows the window says File Explorer for the Finder
+and Recycle Bin for the Trash.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="getting-a-newer-komet"><a class="anchor" href="#getting-a-newer-komet"></a>Getting a newer Komet</h3>
+<div class="paragraph">
+<p>The dashboard looks for a newer Komet
+when it starts,
+every hour,
+and when you click <strong>↻</strong>.
+When there is one,
+the switch reads <em>Komet · new</em>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>Install</strong> beside <em>Komet &lt;version&gt; is available</em>,
+above the list,
+or <strong>Install Komet &lt;version&gt;</strong> in <a href="#dashboard-notices">Notices</a>.</p>
+</li>
+<li>
+<p>A row above the footer shows the download,
+with <strong>Cancel</strong>.</p>
+</li>
+<li>
+<p>The footer says <em>Installed Komet &lt;version&gt; in &lt;folder&gt;</em>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A new Komet comes from Nexus,
+or from GitHub
+when Nexus has none,
+and is checked against the checksum its source publishes.
+The Komets you have stay installed beside it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="installing-a-komet-built-on-this-computer"><a class="anchor" href="#installing-a-komet-built-on-this-computer"></a>Installing a Komet built on this computer</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>Install from a folder…</strong>,
+below the list.</p>
+</li>
+<li>
+<p>Choose the folder of the Komet itself,
+with <code>bin/launchKomet</code>
+and <code>bin/java</code> in it,
+or the working set that built it.</p>
+</li>
+<li>
+<p>The dashboard copies it beside the other Komets,
+as <code>komet-&lt;version&gt;</code>.
+Its version is the one the folder records,
+or else the time it was built.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A later build in that folder does not change the copy.
+The footer says why a folder is refused,
+and nothing is copied then.</p>
+</div>
+<div class="paragraph">
+<p>The Komet is marked <em>built on this computer</em>
+and is never the newest,
+however new its version.
+A knowledge base opens in it only
+when it is set to it,
+or when you open it from this Komet&#8217;s detail.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="moving-komets-to-the-trash"><a class="anchor" href="#moving-komets-to-the-trash"></a>Moving Komets to the Trash</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose a Komet
+and click <strong>Move to Trash…</strong>.
+To move several,
+such as all the older ones,
+choose them together in the list
+and click <strong>Move 3 Komets to the Trash…</strong>,
+or press Command-Delete.</p>
+</li>
+<li>
+<p>The dialog names them,
+and any knowledge bases set to open in them,
+which then open in the latest Komet.</p>
+</li>
+<li>
+<p>Click <strong>OK</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Your knowledge bases are not changed,
+and a Komet can be put back from the Trash.</p>
+</div>
+<div class="paragraph">
+<p>A Komet that is running is never moved:
+its button is dimmed,
+with <em>Quit this Komet first.</em></p>
+</div>
+<div class="paragraph">
+<p>When the Komets you move are the only ones
+that can open some knowledge base,
+the dialog warns <em>After this,
+no installed Komet can open</em>
+and names them.
+<strong>Cancel</strong> keeps the Komet they need;
+<strong>OK</strong> moves it all the same.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="the-running-list"><a class="anchor" href="#the-running-list"></a>The Running list</h3>
+<div class="paragraph">
+<p><strong>Running</strong>, above the list,
+shows every Komet that is running on this computer,
+whoever started it.
+The dashboard reads it again every five seconds.
+Each row has the folder the Komet has open,
+its version,
+when it started,
+the memory it claims,
+its process,
+the port of its UI driver
+when it was given one,
+and what it was started for.
+A driver port that nothing answers on has <em>no answer</em> beside it.
+The words under <strong>Started for</strong> come from the <code>ike-dashboard</code> command;
+see <a href="#dashboard-command-line">The ike-dashboard command</a>.</p>
+</div>
+<div class="paragraph">
+<p>Right-click a row for <strong>Show the folder in Finder</strong>,
+<strong>Copy</strong> and <strong>Quit…</strong>.
+On Windows,
+a Komet that the dashboard installed is not listed.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="quitting-a-komet"><a class="anchor" href="#quitting-a-komet"></a>Quitting a Komet</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Right-click the Komet&#8217;s row
+and choose <strong>Quit…</strong>.</p>
+</li>
+<li>
+<p>The dialog names the Komet by its version,
+folder and process,
+and says what it was started for,
+or that it may be a person&#8217;s own.</p>
+</li>
+<li>
+<p>Click <strong>Quit</strong>.
+Return chooses <strong>Cancel</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The dashboard asks Komet to quit,
+as the Dock&#8217;s Quit asks,
+and Komet runs its own Quit.
+It saves its journals
+and their windows
+and closes the knowledge base.
+Text typed into a form
+and not submitted is lost.
+The dashboard asks through macOS;
+on Windows,
+quit Komet in its own window.</p>
+</div>
+<div class="sect3">
+<h4 id="a-komet-that-does-not-answer"><a class="anchor" href="#a-komet-that-does-not-answer"></a>A Komet that does not answer</h4>
+<div class="paragraph">
+<p>A Komet that is showing a question in a window of its own quits
+when the question is answered.
+If it is still running after 30 seconds,
+the dashboard asks <em>Send the terminate signal to …?</em></p>
+</div>
+<div class="paragraph">
+<p>The signal lets Komet close the knowledge base,
+so what is saved in it is kept.
+Komet does not run its own Quit then,
+so a journal made in that session is lost,
+with its windows.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>A stack trace of Komet&#8217;s threads, taken first</strong></dt>
+<dd>
+<p>Writes what each of Komet&#8217;s threads was doing,
+before the signal:
+<em>None</em>, <em>Beside Komet&#8217;s logs</em>,
+<em>Beside the dashboard&#8217;s logs</em>
+or <em>Beside both</em>.</p>
+</dd>
+<dt class="hdlist1"><strong>Leave it running</strong></dt>
+<dd>
+<p>Sends nothing;
+Return chooses it.</p>
+</dd>
+<dt class="hdlist1"><strong>Send the terminate signal</strong></dt>
+<dd>
+<p>Sends the signal.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A last dialog says
+whether Komet ended,
+and where any stack trace is.
+The dashboard sends nothing stronger.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dashboard-projects"><a class="anchor" href="#dashboard-projects"></a>Projects that build knowledge bases</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A knowledge base of your own is built by a project:
+a folder
+with a Maven POM.
+Projects are kept in <code>~/knowledge-bases</code>,
+the projects folder,
+apart from the knowledge bases Komet opens,
+in <code>~/Solor</code>;
+for those,
+see <a href="#dashboard-knowledge-bases">Knowledge bases and the Nexus window</a>.
+Choose <strong>Projects</strong> at the top of the window.
+To do the same from a shell,
+see <a href="#dashboard-command-line">The ike-dashboard command</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="the-list-and-a-projects-page"><a class="anchor" href="#the-list-and-a-projects-page"></a>The list and a project&#8217;s page</h3>
+<div class="paragraph">
+<p>The list at the left names each project by its knowledge base&#8217;s name.
+A working set is marked <em>W</em>,
+with its members beneath it.
+At the right of a line,
+<em>building</em>, <em>failed</em>,
+<em>not committed</em>
+or <em>no remote</em> says what needs attention.</p>
+</div>
+<div class="paragraph">
+<p>The chosen project&#8217;s page shows its name,
+coordinates and folder,
+then <strong>Build</strong>,
+<strong>Deploy…</strong> and <strong>Show in Finder</strong> (<strong>Show in File Explorer</strong> on Windows).
+Beneath them:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Built from</dt>
+<dd>
+<p>The knowledge sources,
+in load order,
+each at the version it is fixed to.</p>
+</dd>
+<dt class="hdlist1">Deploys to</dt>
+<dd>
+<p>The server
+and repository a deploy goes to.</p>
+</dd>
+<dt class="hdlist1">Working set</dt>
+<dd>
+<p>The working set the project is a member of,
+or <em>On its own.</em></p>
+</dd>
+<dt class="hdlist1">Repository</dt>
+<dd>
+<p>The branch,
+whether everything is committed,
+and whether there is a remote
+or commits not pushed.</p>
+</dd>
+<dt class="hdlist1">Last build</dt>
+<dd>
+<p>When a build last made the knowledge base,
+or <em>Not built yet.</em></p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="making-a-new-knowledge-base"><a class="anchor" href="#making-a-new-knowledge-base"></a>Making a new knowledge base</h3>
+<div class="paragraph">
+<p>You need JDK 27
+or later
+and git;
+Maven need not be installed.
+If either is missing,
+the form says
+which and offers no draft.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <strong>New knowledge base…</strong> below the list.
+The <strong>New knowledge base</strong> window opens.</p>
+</li>
+<li>
+<p>Type a <strong>Name</strong>:
+lower-case letters,
+digits and hyphens.
+It also names the project&#8217;s folder.
+A name already used by a project,
+by a knowledge base in <code>~/Solor</code>
+or by one on Nexus is refused,
+and a free one is offered:
+for <em>pizza-kb</em>,
+<strong>Use pizza-2-kb</strong>.</p>
+</li>
+<li>
+<p>Choose the <strong>Kind</strong>.
+<strong>Assembly</strong> combines the knowledge sources,
+runs the reasoner,
+and publishes a reasoned protobuf.
+<strong>Source</strong> reads a release into an unreasoned protobuf,
+which an assembly then loads;
+it asks for the <strong>Importer</strong>
+and the <strong>Release</strong>.</p>
+</li>
+<li>
+<p>Under <strong>Built from</strong>,
+choose <strong>Choose knowledge sources…</strong>.
+Each protobuf on Nexus is listed
+with a checkbox,
+its version,
+size and deploy date.
+<strong>Single sources</strong>
+and <strong>Whole knowledge bases</strong> are listed apart,
+because they cannot be combined yet.
+Check the ones you want,
+then <strong>Use these knowledge sources</strong>.
+Or choose <strong>Copy inputs from KB…</strong> to take the sources another knowledge
+base on Nexus was built from.</p>
+</li>
+<li>
+<p>Put the sources in load order
+with <strong>↑</strong>
+and <strong>↓</strong>.
+The IKE Starter Set is always loaded first.</p>
+</li>
+<li>
+<p>Choose <strong>Draft</strong>.
+It shows what will be created,
+with each knowledge source at its exact version on Nexus,
+and writes nothing.</p>
+</li>
+<li>
+<p>Choose <strong>Create knowledge base</strong>.
+It is offered only for the draft you have read;
+any change to the form sets it aside.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The project is made in a git repository
+with one commit
+and no remote,
+and the <strong>Projects</strong> view shows it.</p>
+</div>
+<div class="paragraph">
+<p>The form&#8217;s other fields:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Display name, Group, Version</dt>
+<dd>
+<p>The name a person reads,
+the Maven group,
+and the version,
+<em>1-SNAPSHOT</em> at first.</p>
+</dd>
+<dt class="hdlist1">Collection</dt>
+<dd>
+<p>The collection dashboards list the knowledge base under.</p>
+</dd>
+<dt class="hdlist1">Size</dt>
+<dd>
+<p>The sources' total size
+and the memory the build is given.
+For an assembly,
+<strong>Rocks database</strong> is <strong>By size</strong> at first:
+one is built
+when the sources total 2 GiB
+or more.
+Choose <strong>Always</strong>
+or <strong>Never</strong> to decide yourself.</p>
+</dd>
+<dt class="hdlist1">Deploys to</dt>
+<dd>
+<p>Where a deploy goes;
+<strong>Change…</strong> sets the <strong>Server id</strong>
+and the <strong>Releases</strong>
+and <strong>Snapshots</strong> repositories.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="building-and-deploying"><a class="anchor" href="#building-and-deploying"></a>Building and deploying</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose the project,
+then <strong>Build</strong>.
+The page says <em>Building</em>
+and the name,
+offers <strong>Cancel</strong>,
+and shows <strong>Maven&#8217;s output</strong>.
+One project builds at a time.</p>
+</li>
+<li>
+<p>The build ends
+with <em>Built.</em>,
+or <em>The build failed:</em>
+and the reason.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>To publish the knowledge base,
+choose <strong>Deploy…</strong>.
+The page asks first,
+because everyone
+who can read that repository can then download it.
+Choose <strong>Deploy</strong>,
+which builds
+and then deploys,
+or <strong>Do not deploy</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="giving-a-project-a-remote"><a class="anchor" href="#giving-a-project-a-remote"></a>Giving a project a remote</h3>
+<div class="paragraph">
+<p>Until a project has a remote,
+its page says <em>Its history is on this machine only.</em>
+To keep it on a git host:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Make an empty repository there.</p>
+</li>
+<li>
+<p>On the project&#8217;s page,
+under <strong>Repository</strong>,
+choose <strong>Add remote…</strong>.</p>
+</li>
+<li>
+<p>Type the repository&#8217;s URL
+and choose <strong>Check</strong>.
+It shows what adding the remote will do,
+or why it cannot be added.</p>
+</li>
+<li>
+<p>Choose <strong>Add remote
+and push</strong>.
+The remote is set,
+the project&#8217;s POM names it,
+that change is committed,
+and the project is pushed.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This is the remote of the project,
+not of the knowledge base.
+For a knowledge base&#8217;s change sets,
+see <a href="#dashboard-change-sets">Change sets and their repositories</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="working-sets"><a class="anchor" href="#working-sets"></a>Working sets</h3>
+<div class="paragraph">
+<p>A working set builds several projects together,
+in order:
+a knowledge base
+and the sources it is built from,
+for example.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <strong>New working set…</strong> below the list.</p>
+</li>
+<li>
+<p>Type a <strong>Name</strong>,
+by custom ending in <code>-ws</code>.</p>
+</li>
+<li>
+<p>Choose <strong>Create working set</strong>.
+It is made empty,
+in a folder of its own in the projects folder.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Add a project once it builds on its own.
+On its page,
+under <strong>Working set</strong>,
+choose the working set
+and <strong>Add to working set</strong>.
+Its folder moves into the working set&#8217;s folder,
+and it still builds on its own there.
+A member&#8217;s page offers <strong>Remove from working set</strong>,
+which moves its folder back to the projects folder.</p>
+</div>
+<div class="paragraph">
+<p>A working set&#8217;s page lists its <strong>Members</strong> in build order
+and offers <strong>Build</strong>
+but not <strong>Deploy…</strong>:
+deploy each member from its own page.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dashboard-command-line"><a class="anchor" href="#dashboard-command-line"></a>The ike-dashboard command</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>ike-dashboard</code>, a second program installed beside the one
+that opens the IKE Dashboard&#8217;s window,
+runs the window&#8217;s actions,
+and a few more,
+from a terminal
+or a script.</p>
+</div>
+<div class="sect2">
+<h3 id="where-it-is"><a class="anchor" href="#where-it-is"></a>Where it is</h3>
+<div class="paragraph">
+<p>On a Mac it is <code>/Applications/IKE Dashboard.app/Contents/MacOS/ike-dashboard</code>,
+or the same under <code>~/Applications</code>.
+On Windows it is <code>ike-dashboard.exe</code> in <code>%LOCALAPPDATA%\IKE Dashboard</code>;
+run it from a command prompt.
+Below, <code>ike-dashboard</code> stands for the whole path.
+With no command,
+it runs <code>list</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="how-a-command-answers"><a class="anchor" href="#how-a-command-answers"></a>How a command answers</h3>
+<div class="paragraph">
+<p>A command that did what it was asked ends
+with status 0.
+One that is refused,
+or not written as it must be,
+ends with status 1
+and writes its reason alone.
+A failure nobody foresaw ends
+with status 2
+and a stack trace.</p>
+</div>
+<div class="paragraph">
+<p>A command asks nothing.
+Where the window would ask a question,
+the command refuses,
+and its refusal names the word that answers it
+when added to the command:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>memory=full</code>, <code>memory=less</code></dt>
+<dd>
+<p>For <code>open</code>,
+when the knowledge base does not fit in the memory that is free:
+open it
+with all it needs,
+or with the most that fits.</p>
+</dd>
+<dt class="hdlist1"><code>unsaved=trash</code></dt>
+<dd>
+<p>For <code>trash</code>,
+when a folder contains work that is saved nowhere else.</p>
+</dd>
+<dt class="hdlist1"><code>unopenable=accept</code></dt>
+<dd>
+<p>For <code>komet-trash</code>,
+when no Komet left could open some knowledge base.</p>
+</dd>
+<dt class="hdlist1"><code>for=none</code></dt>
+<dd>
+<p>For <code>quit</code>,
+for a Komet started
+with no words for what it is for,
+which may be someone&#8217;s own.</p>
+</dd>
+<dt class="hdlist1"><code>signal=terminate</code></dt>
+<dd>
+<p>For <code>quit</code>,
+when the Komet is still running after the wait.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="the-windows-actions"><a class="anchor" href="#the-windows-actions"></a>The window&#8217;s actions</h3>
+<div class="paragraph">
+<p>A folder is named by its name in <code>~/Solor</code>,
+or its path there;
+a command acts on no other folder.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>copy &lt;folder&gt; &lt;new-name&gt; [for=&lt;a few words&gt;] [by=person|assistant]</code></dt>
+<dd>
+<p>Copies the folder beside itself,
+with its change sets,
+preferences and repositories,
+as <strong>Copy to a new folder…</strong> does.
+<code>for=</code>, at most 80 characters,
+says what the copy is for
+and makes it a trial copy;
+<code>by=assistant</code> records your assistant as its maker.</p>
+</dd>
+<dt class="hdlist1"><code>open &lt;folder&gt; [komet=&lt;version&gt;] [assistant=yes|no] [memory=full|less] [for=&lt;a few words&gt;] [driver]</code></dt>
+<dd>
+<p>Opens the folder in the Komet it is set to,
+else the latest,
+with or
+without your assistant as the folder is set.
+<code>komet=</code> and <code>assistant=</code> are used once,
+not kept.
+<code>for=</code> says what the Komet is started for.
+<code>driver</code>, a developer option,
+starts Komet
+with its UI driver
+and gives the port.
+The reply gives Komet&#8217;s log and,
+on a Mac,
+its process.</p>
+</dd>
+<dt class="hdlist1"><code>trash &lt;folder&gt; … [unsaved=trash]</code></dt>
+<dd>
+<p>Moves folders to the Trash,
+as <strong>Move to Trash…</strong> does.
+<code>open</code> and <code>trash</code> refuse a folder that a Komet has open.</p>
+</dd>
+<dt class="hdlist1"><code>komet-trash &lt;version&gt; … [unopenable=accept]</code></dt>
+<dd>
+<p>Moves installed Komets to the Trash,
+refusing one that is running.
+Knowledge bases set to open in one then open in the latest Komet.</p>
+</dd>
+<dt class="hdlist1"><code>komet-install-folder &lt;folder&gt; [version=&lt;version&gt;]</code></dt>
+<dd>
+<p>Installs a Komet built on this computer,
+from its folder
+or the working set that built it,
+as <strong>Install from a folder…</strong> does.
+It is listed as <em>built on this computer</em>
+and opens a knowledge base only
+when chosen,
+in the <strong>Open</strong> row
+or with <code>komet=</code>.</p>
+</dd>
+<dt class="hdlist1"><code>running</code></dt>
+<dd>
+<p>The Komets running on this computer,
+whoever started them,
+with what the <strong>Running</strong> list shows of each.</p>
+</dd>
+<dt class="hdlist1"><code>quit &lt;process&gt; [for=none] [signal=terminate] [threads=komet|dashboard|both|none]</code></dt>
+<dd>
+<p>Asks the Komet
+with that process number to quit,
+as its own <strong>Quit</strong> does,
+and waits 30 seconds.
+With <code>signal=terminate</code>,
+<code>threads=</code> first writes what Komet&#8217;s threads are doing to a file.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>On Windows the Trash is the Recycle Bin,
+<code>running</code> may leave out a Komet the dashboard installed,
+and <code>quit</code> refuses:
+quit the Komet in its own window.
+The window&#8217;s side is in
+<a href="#dashboard-knowledge-base-copies">Upgrading, copying and removing a knowledge base</a>,
+<a href="#dashboard-opening-komet">Opening a knowledge base in Komet</a>
+and <a href="#dashboard-komet-versions">Komet versions on this computer</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="ike highlight"><code data-lang="bash">ike-dashboard copy pizza-kb pizza-trial for=<span class="tk-string">"the new reading view"</span>
+ike-dashboard open pizza-trial assistant=no
+ike-dashboard running
+ike-dashboard quit 4711</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="looking"><a class="anchor" href="#looking"></a>Looking</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>list</code></dt>
+<dd>
+<p>The knowledge bases in <code>~/Solor</code>,
+with kind,
+size, the Komet that opens each,
+and other copies;
+<code>*</code> marks the copy the window shows in bold.</p>
+</dd>
+<dt class="hdlist1"><code>check</code></dt>
+<dd>
+<p>The same,
+with whether Nexus has a newer version.</p>
+</dd>
+<dt class="hdlist1"><code>notices</code></dt>
+<dd>
+<p>What <a href="#dashboard-notices">Notices</a> would show,
+changing nothing there.</p>
+</dd>
+<dt class="hdlist1"><code>komets</code></dt>
+<dd>
+<p>The Komet versions installed,
+with their folders.</p>
+</dd>
+<dt class="hdlist1"><code>authors</code></dt>
+<dd>
+<p>The person Komet is started as,
+then their assistant,
+from <code>~/.ike/authors.properties</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="knowledge-bases-and-projects"><a class="anchor" href="#knowledge-bases-and-projects"></a>Knowledge bases and projects</h3>
+<div class="paragraph">
+<p>These do what the <strong>Projects</strong> tab does,
+in <code>~/knowledge-bases</code>;
+see <a href="#dashboard-projects">Projects that build knowledge bases</a>.
+All but <code>projects</code> need JDK 27
+or later,
+and git.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>projects</code></dt>
+<dd>
+<p>The projects,
+with their knowledge sources,
+members, and git state.</p>
+</dd>
+<dt class="hdlist1"><code>kb-draft &lt;name&gt; knowledgeSources=&lt;…&gt; [folder=&lt;path&gt;] [property=value …]</code></dt>
+<dd>
+<p>What <code>kb-new</code>,
+with the same words,
+would create in a local git repository,
+writing nothing.
+<code>knowledgeSources=</code> lists the knowledge sources in load order,
+separated by commas.
+The folder is <code>~/knowledge-bases/&lt;name&gt;</code>
+unless <code>folder=</code> names another.
+A name already used is refused,
+and a free one offered.</p>
+</dd>
+<dt class="hdlist1"><code>kb-remote-draft &lt;project&gt; &lt;git-url&gt;</code></dt>
+<dd>
+<p>What <code>kb-remote</code>,
+with the same words,
+would do:
+give the project its remote,
+commit that change
+and push.</p>
+</dd>
+<dt class="hdlist1"><code>ws-new &lt;name&gt; [groupId]</code></dt>
+<dd>
+<p>Makes an empty working set.</p>
+</dd>
+<dt class="hdlist1"><code>ws-add &lt;working-set&gt; &lt;project&gt;</code>, <code>ws-remove &lt;working-set&gt; &lt;member&gt;</code></dt>
+<dd>
+<p>Moves a project into a working set,
+or back out.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="remotes-for-change-sets-and-preferences"><a class="anchor" href="#remotes-for-change-sets-and-preferences"></a>Remotes for change sets and preferences</h3>
+<div class="paragraph">
+<p>The window&#8217;s side is in
+<a href="#dashboard-change-sets">Change sets and their repositories</a>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>changes-remote &lt;folder&gt; &lt;git-url&gt;</code></dt>
+<dd>
+<p>Gives a knowledge base&#8217;s change sets their remote:
+makes their repository
+when there is none,
+sets the remote,
+and pushes only what adds to it.</p>
+</dd>
+<dt class="hdlist1"><code>preferences-remote &lt;folder&gt; &lt;git-url&gt;</code></dt>
+<dd>
+<p>The same for your preferences,
+committed on a branch named for the knowledge base;
+use a private repository.</p>
+</dd>
+<dt class="hdlist1"><code>changes-remote-check</code>, <code>preferences-remote-check</code></dt>
+<dd>
+<p>Say, step by step,
+what the command
+without <code>-check</code> would do.</p>
+</dd>
+<dt class="hdlist1"><code>preferences-send &lt;folder&gt;</code></dt>
+<dd>
+<p>Commits your preferences
+and pushes them,
+never while the knowledge base is open in Komet,
+and merging nothing.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="keeping-the-dashboard-current"><a class="anchor" href="#keeping-the-dashboard-current"></a>Keeping the dashboard current</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>dashboard-latest</code></dt>
+<dd>
+<p>The newest version of the IKE Dashboard on Nexus.</p>
+</dd>
+<dt class="hdlist1"><code>self-update [application]</code></dt>
+<dd>
+<p>Replaces this dashboard,
+or the application named,
+with the newest version once the command has ended,
+and opens it.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-12-13 19:32:23 -0800
+</div>
+</div>
+<!--
+  IKE Colophon — Production Credits
+  ────────────────────────────────────────────────────────────────
+  Injected at end of <body> by AsciiDoc's docinfo=shared mechanism.
+
+  At PDF render time, JavaScript in docinfo.html (head) moves this
+  div before #header, making it the first page of the document —
+  before the title page.  Prince XML and Antenna House execute the
+  script; WeasyPrint (no JS) renders the colophon at the end.
+
+  The Prince free/non-commercial watermark lands on page 1, which
+  is now this colophon — contextually appropriate alongside the
+  acknowledgment of Prince's rendering support.
+
+  Page flow (duplex):
+    Sheet 1 recto:  Colophon  (this div)     ← Prince watermark
+    Sheet 1 verso:  Blank     (CSS break-after: right)
+    Sheet 2 recto:  Title page (#header)
+    Sheet 2 verso:  Blank or abstract
+    Sheet 3 recto:  Table of Contents
+    ...
+    Next recto:     Chapter 1 — page counter resets to Arabic 1
+
+  Copyright 2025 IKE Network — Apache License 2.0
+-->
+<div id="ike-colophon">
+    <div class="colophon-inner">
+
+        <p class="colophon-heading">Colophon</p>
+
+        <p class="colophon-intro">
+            This document was typeset from AsciiDoc source
+            using the IKE Documentation Pipeline.
+        </p>
+
+        <table class="colophon-credits">
+            <tr>
+                <td class="colophon-label">Source format</td>
+                <td>AsciiDoc — asciidoctor.org</td>
+            </tr>
+            <tr>
+                <td class="colophon-label">Build system</td>
+                <td>Apache Maven</td>
+            </tr>
+            <tr>
+                <td class="colophon-label">PDF rendering</td>
+                <td class="colophon-renderer">
+                    <!-- JS populates this; fallback shown if no JS -->
+                    IKE Documentation Pipeline
+                </td>
+            </tr>
+            <tr>
+                <td class="colophon-label">Typography</td>
+                <td>Noto Serif, Noto Sans, Noto Sans Mono, Noto Sans Math
+                    — Google Noto Project</td>
+            </tr>
+            <tr>
+                <td class="colophon-label">Diagrams</td>
+                <td>Kroki (kroki.io) — PlantUML, Mermaid, GraphViz</td>
+            </tr>
+            <tr>
+                <td class="colophon-label">Terminology</td>
+                <td>Koncept notation — IKE Network</td>
+            </tr>
+        </table>
+
+        <p class="colophon-acknowledgment">
+            The IKE Network thanks YesLogic Pty. Ltd. for their
+            rendering support of this open-source project through
+            Prince XML.
+        </p>
+
+        <p class="colophon-license">
+            Licensed under Apache License 2.0 — ike.network
+        </p>
+
+    </div>
+</div>
+<div class="colophon" style="margin-top:3em; padding-top:1em; border-top:1px solid #ddd; font-size:0.85em; color:#666;">
+<h2 id="_colophon" style="font-size:1.1em; color:#333;">Colophon</h2>
+<p>This document was produced using the IKE Documentation Pipeline.</p>
+<table style="border-collapse:collapse; font-size:0.95em;">
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Rendering pipeline</td><td style="padding:2px 0;">AsciiDoc → html5</td></tr>
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">AsciiDoc backend</td><td style="padding:2px 0;">html5</td></tr>
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Document date</td><td style="padding:2px 0;">2026-12-13</td></tr>
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Build timestamp</td><td style="padding:2px 0;">2026-12-13T19:33:22.596621-08:00</td></tr>
+</table>
+</div>
+</body>
+</html>
