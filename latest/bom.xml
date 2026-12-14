@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bom serialNumber="urn:uuid:4cd5336b-1165-3efe-a0a9-77edf19c91ff" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
+<bom serialNumber="urn:uuid:9ede05d5-876a-34ea-880b-ad4798768b0c" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
   <metadata>
     <lifecycles>
       <lifecycle>
@@ -27,11 +27,11 @@
         </component>
       </components>
     </tools>
-    <component type="library" bom-ref="pkg:maven/network.ike.guides/ike-user-guide@2?type=pom">
+    <component type="library" bom-ref="pkg:maven/network.ike.guides/ike-user-guide@3?type=pom">
       <publisher>IKE Network</publisher>
       <group>network.ike.guides</group>
       <name>ike-user-guide</name>
-      <version>2</version>
+      <version>3</version>
       <description>User help for the IKE applications: one topic library and one
         assembly per book, built as HTML and packed as Komet help books.</description>
       <licenses>
@@ -39,7 +39,7 @@
           <id>Apache-2.0</id>
         </license>
       </licenses>
-      <purl>pkg:maven/network.ike.guides/ike-user-guide@2?type=pom</purl>
+      <purl>pkg:maven/network.ike.guides/ike-user-guide@3?type=pom</purl>
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-user-guide/</url>
@@ -320,7 +320,7 @@
     </component>
   </components>
   <dependencies>
-    <dependency ref="pkg:maven/network.ike.guides/ike-user-guide@2?type=pom">
+    <dependency ref="pkg:maven/network.ike.guides/ike-user-guide@3?type=pom">
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&amp;type=zip"/>
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&amp;type=zip"/>
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&amp;type=zip"/>

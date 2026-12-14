@@ -1,0 +1,21 @@
+# Using the IKE Dashboard
+
+> Using the IKE Dashboard: the guide for the IKE Dashboard's users,
+> assembled from the IKE User Guide topic library.
+
+## Other
+
+- [Dependencies (SBOM)](https://ike.network/ike-user-guide/ike-dashboard/dependencies.html.md)
+- [Licenses (SPDX)](https://ike.network/ike-user-guide/ike-dashboard/licenses.html.md)
+- [Built With](https://ike.network/ike-user-guide/ike-dashboard/built-with.html.md)
+
+## Reports
+
+- [About](https://ike.network/ike-user-guide/ike-dashboard/index.html.md)
+- [Project Summary](https://ike.network/ike-user-guide/ike-dashboard/summary.html.md)
+- [Maven Coordinates](https://ike.network/ike-user-guide/ike-dashboard/dependency-info.html.md)
+- [Project Dependency Management](https://ike.network/ike-user-guide/ike-dashboard/dependency-management.html.md)
+- [Project Plugins](https://ike.network/ike-user-guide/ike-dashboard/plugins.html.md)
+- [Project Plugin Management](https://ike.network/ike-user-guide/ike-dashboard/plugin-management.html.md)
+- [Project Distribution Management](https://ike.network/ike-user-guide/ike-dashboard/distribution-management.html.md)
+- [Project Information](https://ike.network/ike-user-guide/ike-dashboard/project-info.html.md)

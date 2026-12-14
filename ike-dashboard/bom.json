@@ -1,7 +1,7 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:59694a78-3292-32d1-9a31-93c31513d541",
+  "serialNumber" : "urn:uuid:71375313-d5c1-37cd-b91f-393bc8b93b34",
   "version" : 1,
   "metadata" : {
     "lifecycles" : [
@@ -57,11 +57,11 @@
     },
     "component" : {
       "type" : "library",
-      "bom-ref" : "pkg:maven/network.ike.guides/ike-dashboard@2?type=pom",
+      "bom-ref" : "pkg:maven/network.ike.guides/ike-dashboard@3?type=pom",
       "publisher" : "IKE Network",
       "group" : "network.ike.guides",
       "name" : "ike-dashboard",
-      "version" : "2",
+      "version" : "3",
       "description" : "Using the IKE Dashboard: the guide for the IKE Dashboard's users, assembled from the IKE User Guide topic library.",
       "licenses" : [
         {
@@ -70,7 +70,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/network.ike.guides/ike-dashboard@2?type=pom",
+      "purl" : "pkg:maven/network.ike.guides/ike-dashboard@3?type=pom",
       "externalReferences" : [
         {
           "type" : "website",
@@ -104,45 +104,45 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/network.ike.guides/topics@2?classifier=adoc&type=zip",
+      "bom-ref" : "pkg:maven/network.ike.guides/topics@3?classifier=adoc&type=zip",
       "publisher" : "IKE Network",
       "group" : "network.ike.guides",
       "name" : "topics",
-      "version" : "2",
+      "version" : "3",
       "description" : "The topics of every IKE User Guide book. Publishes an AsciiDoc source ZIP consumed by the book modules.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "7d1feabe1a83b18a55df6e37ea01fc17"
+          "content" : "a18bd9d78af377d73242a1f3ff1e240c"
         },
         {
           "alg" : "SHA-1",
-          "content" : "f456b9408227375bfe71d6568181ed32502e53f5"
+          "content" : "302485460b8f1c52e1e2c59d8f8f87e68033b2bf"
         },
         {
           "alg" : "SHA-256",
-          "content" : "a63b44b451b54719c77605d40297c89d15f791611144efc805296fec3f71abda"
+          "content" : "2ef60bbe9d290b602276a60cb6a609f9d62f234ecc4db2da635fce33109d492b"
         },
         {
           "alg" : "SHA-512",
-          "content" : "b9c09f48d399e515bbcfbea7e889c858b5e09e9b5372e2eed01e7d09796b50dc0cbc02205331a177f3fbea3a63114d423b1e591372bb3ec1e6be85a8802897f6"
+          "content" : "024be6442293cd3e9f3d589e5ad8105651f1dfad8502613ee4809953ebbdad38fc70681a993ebe2e1c62799c42b7c13d241448caaf2f72e89c782a2e962578f4"
         },
         {
           "alg" : "SHA-384",
-          "content" : "37d58c86681c450c56548d25e42ea3917e38fc00d03f13b6ae76097745d9561c9502af922f2cf8e11a35057794514c76"
+          "content" : "c90abd596875d11f26a83a99d2b271afc0f1ed8c783d438eeeee97055158287521e77f7bb004c717804f65f986f53436"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "a6c56ca04cda121b1d9a998e48d47527873a0d48ecb009360e64ffeca19b66178ca116c7176794b6844fc09cbe617926"
+          "content" : "4930ee6a17a15d2efc8afa4f7f802e4a425a48910e75bca5fd62eecf950ebe009121ac1ea9df10726c7cbf863cb5708b"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "c3331f7c7378fc1859d62df908fd1756e0f61ff6864d38621f02e719b8aafb52"
+          "content" : "c5e999b54f62271f9a1c5534d61057c7b8556d39b7848e58df02382241f3fa84"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "90481c999803029728feb7c501c159dcd605a25664cd49208032e71ba38d3c05fc4086c3dcae209032b36f796d931b54e629f587d88b446ebd2bf1b67f2b3ac5"
+          "content" : "5e209f1af929fab70f898cd1e8e04a80c8c9b8f9b26e148a157163a45fa48732c0f6e11418690fda55c0b13f303160cab8d94889aba8308e3ea97cc01ed34075"
         }
       ],
       "licenses" : [
@@ -152,7 +152,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/network.ike.guides/topics@2?classifier=adoc&type=zip",
+      "purl" : "pkg:maven/network.ike.guides/topics@3?classifier=adoc&type=zip",
       "externalReferences" : [
         {
           "type" : "website",
@@ -906,9 +906,9 @@
   ],
   "dependencies" : [
     {
-      "ref" : "pkg:maven/network.ike.guides/ike-dashboard@2?type=pom",
+      "ref" : "pkg:maven/network.ike.guides/ike-dashboard@3?type=pom",
       "dependsOn" : [
-        "pkg:maven/network.ike.guides/topics@2?classifier=adoc&type=zip",
+        "pkg:maven/network.ike.guides/topics@3?classifier=adoc&type=zip",
         "pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&type=zip",
         "pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&type=zip",
         "pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&type=zip",
@@ -923,7 +923,7 @@
       ]
     },
     {
-      "ref" : "pkg:maven/network.ike.guides/topics@2?classifier=adoc&type=zip",
+      "ref" : "pkg:maven/network.ike.guides/topics@3?classifier=adoc&type=zip",
       "dependsOn" : [
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
         "pkg:maven/network.ike.docs/minimal-fonts@154?type=zip"

@@ -1,7 +1,7 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:4cd5336b-1165-3efe-a0a9-77edf19c91ff",
+  "serialNumber" : "urn:uuid:9ede05d5-876a-34ea-880b-ad4798768b0c",
   "version" : 1,
   "metadata" : {
     "lifecycles" : [
@@ -57,11 +57,11 @@
     },
     "component" : {
       "type" : "library",
-      "bom-ref" : "pkg:maven/network.ike.guides/ike-user-guide@2?type=pom",
+      "bom-ref" : "pkg:maven/network.ike.guides/ike-user-guide@3?type=pom",
       "publisher" : "IKE Network",
       "group" : "network.ike.guides",
       "name" : "ike-user-guide",
-      "version" : "2",
+      "version" : "3",
       "description" : "User help for the IKE applications: one topic library and one assembly per book, built as HTML and packed as Komet help books.",
       "licenses" : [
         {
@@ -70,7 +70,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/network.ike.guides/ike-user-guide@2?type=pom",
+      "purl" : "pkg:maven/network.ike.guides/ike-user-guide@3?type=pom",
       "externalReferences" : [
         {
           "type" : "website",
@@ -568,7 +568,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "pkg:maven/network.ike.guides/ike-user-guide@2?type=pom",
+      "ref" : "pkg:maven/network.ike.guides/ike-user-guide@3?type=pom",
       "dependsOn" : [
         "pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&type=zip",
         "pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&type=zip",

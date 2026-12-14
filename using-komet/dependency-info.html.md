@@ -12,7 +12,7 @@ canonical_url: https://ike.network/ike-user-guide/using-komet/dependency-info.ht
 <dependency>
   <groupId>network.ike.guides</groupId>
   <artifactId>using-komet</artifactId>
-  <version>2</version>
+  <version>3</version>
   <type>pom</type>
 </dependency>
 ```
@@ -20,7 +20,7 @@ canonical_url: https://ike.network/ike-user-guide/using-komet/dependency-info.ht
 ## Apache Ivy
 
 ```
-<dependency org="network.ike.guides" name="using-komet" rev="2">
+<dependency org="network.ike.guides" name="using-komet" rev="3">
   <artifact name="using-komet" type="pom" />
 </dependency>
 ```
@@ -29,24 +29,24 @@ canonical_url: https://ike.network/ike-user-guide/using-komet/dependency-info.ht
 
 ```
 @Grapes(
-@Grab(group='network.ike.guides', module='using-komet', version='2')
+@Grab(group='network.ike.guides', module='using-komet', version='3')
 )
 ```
 
 ## Gradle/Grails
 
 ```
-implementation 'network.ike.guides:using-komet:2'
+implementation 'network.ike.guides:using-komet:3'
 ```
 
 ## Scala SBT
 
 ```
-libraryDependencies += "network.ike.guides" % "using-komet" % "2"
+libraryDependencies += "network.ike.guides" % "using-komet" % "3"
 ```
 
 ## Leiningen
 
 ```
-[network.ike.guides/using-komet "2"]
+[network.ike.guides/using-komet "3"]
 ```

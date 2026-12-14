@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bom serialNumber="urn:uuid:583effc3-be08-31d5-b2da-7c3e6826504d" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
+<bom serialNumber="urn:uuid:14d18865-630d-3a51-9d7c-a327aa755592" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
   <metadata>
     <lifecycles>
       <lifecycle>
@@ -27,11 +27,11 @@
         </component>
       </components>
     </tools>
-    <component type="library" bom-ref="pkg:maven/network.ike.guides/using-komet@2?type=pom">
+    <component type="library" bom-ref="pkg:maven/network.ike.guides/using-komet@3?type=pom">
       <publisher>IKE Network</publisher>
       <group>network.ike.guides</group>
       <name>using-komet</name>
-      <version>2</version>
+      <version>3</version>
       <description>Using Komet: the guide for Komet's users, assembled from the
         IKE User Guide topic library.</description>
       <licenses>
@@ -39,7 +39,7 @@
           <id>Apache-2.0</id>
         </license>
       </licenses>
-      <purl>pkg:maven/network.ike.guides/using-komet@2?type=pom</purl>
+      <purl>pkg:maven/network.ike.guides/using-komet@3?type=pom</purl>
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-user-guide/using-komet/</url>
@@ -59,30 +59,30 @@
     </properties>
   </metadata>
   <components>
-    <component type="library" bom-ref="pkg:maven/network.ike.guides/topics@2?classifier=adoc&amp;type=zip">
+    <component type="library" bom-ref="pkg:maven/network.ike.guides/topics@3?classifier=adoc&amp;type=zip">
       <publisher>IKE Network</publisher>
       <group>network.ike.guides</group>
       <name>topics</name>
-      <version>2</version>
+      <version>3</version>
       <description>The topics of every IKE User Guide book. Publishes an AsciiDoc
         source ZIP consumed by the book modules.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">7d1feabe1a83b18a55df6e37ea01fc17</hash>
-        <hash alg="SHA-1">f456b9408227375bfe71d6568181ed32502e53f5</hash>
-        <hash alg="SHA-256">a63b44b451b54719c77605d40297c89d15f791611144efc805296fec3f71abda</hash>
-        <hash alg="SHA-512">b9c09f48d399e515bbcfbea7e889c858b5e09e9b5372e2eed01e7d09796b50dc0cbc02205331a177f3fbea3a63114d423b1e591372bb3ec1e6be85a8802897f6</hash>
-        <hash alg="SHA-384">37d58c86681c450c56548d25e42ea3917e38fc00d03f13b6ae76097745d9561c9502af922f2cf8e11a35057794514c76</hash>
-        <hash alg="SHA3-384">a6c56ca04cda121b1d9a998e48d47527873a0d48ecb009360e64ffeca19b66178ca116c7176794b6844fc09cbe617926</hash>
-        <hash alg="SHA3-256">c3331f7c7378fc1859d62df908fd1756e0f61ff6864d38621f02e719b8aafb52</hash>
-        <hash alg="SHA3-512">90481c999803029728feb7c501c159dcd605a25664cd49208032e71ba38d3c05fc4086c3dcae209032b36f796d931b54e629f587d88b446ebd2bf1b67f2b3ac5</hash>
+        <hash alg="MD5">a18bd9d78af377d73242a1f3ff1e240c</hash>
+        <hash alg="SHA-1">302485460b8f1c52e1e2c59d8f8f87e68033b2bf</hash>
+        <hash alg="SHA-256">2ef60bbe9d290b602276a60cb6a609f9d62f234ecc4db2da635fce33109d492b</hash>
+        <hash alg="SHA-512">024be6442293cd3e9f3d589e5ad8105651f1dfad8502613ee4809953ebbdad38fc70681a993ebe2e1c62799c42b7c13d241448caaf2f72e89c782a2e962578f4</hash>
+        <hash alg="SHA-384">c90abd596875d11f26a83a99d2b271afc0f1ed8c783d438eeeee97055158287521e77f7bb004c717804f65f986f53436</hash>
+        <hash alg="SHA3-384">4930ee6a17a15d2efc8afa4f7f802e4a425a48910e75bca5fd62eecf950ebe009121ac1ea9df10726c7cbf863cb5708b</hash>
+        <hash alg="SHA3-256">c5e999b54f62271f9a1c5534d61057c7b8556d39b7848e58df02382241f3fa84</hash>
+        <hash alg="SHA3-512">5e209f1af929fab70f898cd1e8e04a80c8c9b8f9b26e148a157163a45fa48732c0f6e11418690fda55c0b13f303160cab8d94889aba8308e3ea97cc01ed34075</hash>
       </hashes>
       <licenses>
         <license>
           <id>Apache-2.0</id>
         </license>
       </licenses>
-      <purl>pkg:maven/network.ike.guides/topics@2?classifier=adoc&amp;type=zip</purl>
+      <purl>pkg:maven/network.ike.guides/topics@3?classifier=adoc&amp;type=zip</purl>
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-user-guide/topics/</url>
@@ -507,8 +507,8 @@
     </component>
   </components>
   <dependencies>
-    <dependency ref="pkg:maven/network.ike.guides/using-komet@2?type=pom">
-      <dependency ref="pkg:maven/network.ike.guides/topics@2?classifier=adoc&amp;type=zip"/>
+    <dependency ref="pkg:maven/network.ike.guides/using-komet@3?type=pom">
+      <dependency ref="pkg:maven/network.ike.guides/topics@3?classifier=adoc&amp;type=zip"/>
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&amp;type=zip"/>
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&amp;type=zip"/>
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&amp;type=zip"/>
@@ -521,7 +521,7 @@
       <dependency ref="pkg:maven/network.ike.docs/minimal-fonts@154?type=zip"/>
       <dependency ref="pkg:maven/network.ike.docs/docbook-xsl@154?type=jar"/>
     </dependency>
-    <dependency ref="pkg:maven/network.ike.guides/topics@2?classifier=adoc&amp;type=zip">
+    <dependency ref="pkg:maven/network.ike.guides/topics@3?classifier=adoc&amp;type=zip">
       <dependency ref="pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"/>
       <dependency ref="pkg:maven/network.ike.docs/minimal-fonts@154?type=zip"/>
     </dependency>
