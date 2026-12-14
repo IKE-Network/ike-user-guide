@@ -47,9 +47,7 @@
         User help for the IKE applications: one topic library and one
         assembly per book, built as HTML and packed as Komet help books.
     </description>
-    <!-- The GitHub repository IKE-Network/ike-user-guide is not created
-         yet; it waits for KEC's word. -->
-    <url>https://github.com/IKE-Network/ike-user-guide</url>
+    <url>https://ike.network/ike-user-guide/</url>
     <inceptionYear>2026</inceptionYear>
 
     <licenses>
@@ -65,7 +63,12 @@
         <url>https://ike.network</url>
     </organization>
 
-    <scm>
+    <!-- The modules are folders of one repository: their scm addresses are
+         the repository's own, not the repository's with the module's name
+         added. -->
+    <scm child.scm.connection.inherit.append.path="false"
+         child.scm.developerConnection.inherit.append.path="false"
+         child.scm.url.inherit.append.path="false">
         <connection>scm:git:https://github.com/IKE-Network/ike-user-guide.git</connection>
         <developerConnection>scm:git:git@github.com:IKE-Network/ike-user-guide.git</developerConnection>
         <url>https://github.com/IKE-Network/ike-user-guide</url>
@@ -81,16 +84,19 @@
             <id>ike-snapshots</id>
             <url>${deploy.snapshot.url}</url>
         </snapshotRepository>
-        <site>
+        <!-- child.site.url.inherit.append.path="true" is load-bearing: ike-parent
+             declares its own <site> with the attribute false, and an override that
+             omits it inherits it, so every module would take this URL verbatim and
+             stage into the aggregator's own directory, the last one's pages
+             replacing the guide's own (as the starter set found, ike-issues#1284).
+             With it, each module publishes at ike-user-guide/<artifactId>/. -->
+        <site child.site.url.inherit.append.path="true">
             <id>ike-site</id>
-            <url>${site.deploy.url}</url>
+            <url>https://ike.network/ike-user-guide/</url>
         </site>
     </distributionManagement>
 
     <properties>
-        <!-- Where the books are published is not settled; nothing is
-             deployed from here until it is. -->
-        <site.deploy.url>https://ike.network/ike-user-guide/</site.deploy.url>
         <ike.publishToCentral>false</ike.publishToCentral>
         <!-- The published ike-parent skips every renderer unless asked;
              the books render HTML by default so `./mvnw clean verify`

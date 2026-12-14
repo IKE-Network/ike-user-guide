@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site xmlns="http://maven.apache.org/SITE/2.0.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0
+      https://maven.apache.org/xsd/site-2.0.0.xsd"
+      name="IKE User Guide">
+
+    <skin>
+        <groupId>org.sentrysoftware.maven</groupId>
+        <artifactId>sentry-maven-skin</artifactId>
+        <version>7.0.00</version>
+    </skin>
+
+    <custom>
+        <bodyClass>sentry-green</bodyClass>
+    </custom>
+
+    <bannerRight name="GitHub &lt;i class='fa-brands fa-github'&gt;&lt;/i&gt;"
+        href="https://github.com/IKE-Network/ike-user-guide"/>
+
+    <body>
+        <menu name="Books">
+            <item name="Using Komet" href="using-komet/docs/using-komet.html"/>
+            <item name="Using the IKE Dashboard" href="ike-dashboard/docs/ike-dashboard.html"/>
+        </menu>
+        <menu ref="modules"/>
+        <menu name="Reports" ref="reports"/>
+    </body>
+</site>
