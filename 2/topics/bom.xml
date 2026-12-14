@@ -44,6 +44,9 @@
         <reference type="website">
           <url>https://ike.network/ike-user-guide/topics/</url>
         </reference>
+        <reference type="distribution-intake">
+          <url>https://nexus.tinkar.org/repository/ike-releases/</url>
+        </reference>
         <reference type="vcs">
           <url>https://github.com/IKE-Network/ike-user-guide</url>
         </reference>

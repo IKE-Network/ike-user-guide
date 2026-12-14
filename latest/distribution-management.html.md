@@ -10,11 +10,11 @@ The following is the distribution management information used by this project.
 
 ## Repository - ike-releases
 
-${deploy.release.url}
+[https://nexus.tinkar.org/repository/ike-releases/](https://nexus.tinkar.org/repository/ike-releases/) 
 
 ## Snapshot Repository - ike-snapshots
 
-${deploy.snapshot.url}
+[https://nexus.tinkar.org/repository/ike-snapshots/](https://nexus.tinkar.org/repository/ike-snapshots/) 
 
 ## Site - ike-site
 

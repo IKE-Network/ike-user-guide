@@ -77,6 +77,10 @@
           "url" : "https://ike.network/ike-user-guide/topics/"
         },
         {
+          "type" : "distribution-intake",
+          "url" : "https://nexus.tinkar.org/repository/ike-releases/"
+        },
+        {
           "type" : "vcs",
           "url" : "https://github.com/IKE-Network/ike-user-guide"
         }

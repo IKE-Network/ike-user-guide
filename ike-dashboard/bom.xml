@@ -44,6 +44,9 @@
         <reference type="website">
           <url>https://ike.network/ike-user-guide/ike-dashboard/</url>
         </reference>
+        <reference type="distribution-intake">
+          <url>https://nexus.tinkar.org/repository/ike-releases/</url>
+        </reference>
         <reference type="vcs">
           <url>https://github.com/IKE-Network/ike-user-guide</url>
         </reference>
@@ -65,14 +68,14 @@
         source ZIP consumed by the book modules.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">3a3c379e9d677db1623a308f8b151c4d</hash>
-        <hash alg="SHA-1">eccdfc5a3c14f14c1d5311d9463bdad3a5f04e99</hash>
-        <hash alg="SHA-256">6ca2fab86cde77c77f8c50205389ad26f594fb6bf0d111874895207c72dd0e19</hash>
-        <hash alg="SHA-512">70ec1ad75b6dad61a689f1e12bc2d119ede909e44c3cf2fb5d3d5d9cabd417242f1f03af7f3a80f56ec2eec71a767044779049644f88bae03117854e7aafdf68</hash>
-        <hash alg="SHA-384">7e9271c33a1c541260a2000b677278949dd3dabeecade5ff5ccf25c4a5a699204e419d115938676405ddab71df004547</hash>
-        <hash alg="SHA3-384">489d53ccd07521cd91e25f5b96a51b3c04dc01a52138aea4ec212093fc25bfc471d0925a74d1d7eb277893e473b786c3</hash>
-        <hash alg="SHA3-256">cdaa0668ad31408f2218754fcc62330fb8909ec4bf382ecbd38f1cec4eafe926</hash>
-        <hash alg="SHA3-512">8bc716b2f5ebb98ca150dcfa9d3a0ff485c7de34aff64118682e2029f31a9233986f74a542598e789a3185325e7eb14d5bd545da32d6d2995e62bf3ac9d615c0</hash>
+        <hash alg="MD5">7d1feabe1a83b18a55df6e37ea01fc17</hash>
+        <hash alg="SHA-1">f456b9408227375bfe71d6568181ed32502e53f5</hash>
+        <hash alg="SHA-256">a63b44b451b54719c77605d40297c89d15f791611144efc805296fec3f71abda</hash>
+        <hash alg="SHA-512">b9c09f48d399e515bbcfbea7e889c858b5e09e9b5372e2eed01e7d09796b50dc0cbc02205331a177f3fbea3a63114d423b1e591372bb3ec1e6be85a8802897f6</hash>
+        <hash alg="SHA-384">37d58c86681c450c56548d25e42ea3917e38fc00d03f13b6ae76097745d9561c9502af922f2cf8e11a35057794514c76</hash>
+        <hash alg="SHA3-384">a6c56ca04cda121b1d9a998e48d47527873a0d48ecb009360e64ffeca19b66178ca116c7176794b6844fc09cbe617926</hash>
+        <hash alg="SHA3-256">c3331f7c7378fc1859d62df908fd1756e0f61ff6864d38621f02e719b8aafb52</hash>
+        <hash alg="SHA3-512">90481c999803029728feb7c501c159dcd605a25664cd49208032e71ba38d3c05fc4086c3dcae209032b36f796d931b54e629f587d88b446ebd2bf1b67f2b3ac5</hash>
       </hashes>
       <licenses>
         <license>
@@ -83,6 +86,9 @@
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-user-guide/topics/</url>
+        </reference>
+        <reference type="distribution-intake">
+          <url>https://nexus.tinkar.org/repository/ike-releases/</url>
         </reference>
         <reference type="vcs">
           <url>https://github.com/IKE-Network/ike-user-guide</url>
