@@ -25,8 +25,15 @@ mkdir -p "$pack"
 
 for topic in "$topics"/*.adoc; do
     name=$(basename "$topic")
-    sed "s|{adoc}/network\.ike\.help/$package/images/|images/|g" "$topic" > "$pack/$package-$name"
+    sed "s|{adoc}/network\.ike\.guides/$package/images/|images/|g" "$topic" > "$pack/$package-$name"
 done
+
+# A figure still written against the union would name a file outside the book, and Komet would show
+# the topic without it: stop rather than pack a book that has lost its figures.
+if grep -n 'image::\{0,1\}{adoc}' "$pack"/*.adoc; then
+    echo "pack-help-book: the figures above are not under $topics/images" >&2
+    exit 1
+fi
 
 if [ -d "$topics/images" ]; then
     mkdir -p "$pack/images"
