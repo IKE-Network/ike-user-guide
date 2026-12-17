@@ -69,6 +69,11 @@ see xref:dashboard-change-sets[Change sets and their repositories].
 
 === Something to do
 
+_Sign in to Nexus_:: The Dashboard has no Nexus login.
+*Sign in…* asks for one;
+see xref:dashboard-getting-started[Getting started with the IKE Dashboard].
+The card reads _Nexus did not accept your login_ when Nexus refuses the login the Dashboard has,
+and _Nexus has paused your login_ after too many wrong passwords.
 _3 commits to pull into pizza-kb, change sets_:: The remote has commits this folder lacks.
 Pull them before you change the same things.
 _No installed Komet opens pizza-kb_:: When Nexus has a Komet that opens it,

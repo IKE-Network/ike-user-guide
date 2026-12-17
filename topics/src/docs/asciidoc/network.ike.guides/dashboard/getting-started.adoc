@@ -76,6 +76,39 @@ See xref:dashboard-notices[Notices].
 
 // FIGURE: dashboard-getting-started-first-screen
 
+== Signing in to Nexus
+
+Knowledge bases come from IKE's Nexus,
+which answers only people who are signed in.
+Until you are,
+the first card is _Sign in to Nexus_.
+Its *Sign in…* opens a window
+that asks for the Nexus user name and password
+you were given.
+*Sign in* asks Nexus first,
+and keeps the login only when Nexus accepts it.
+When Nexus does not,
+the window says so and stays open:
+either the user name or password is wrong,
+or Nexus has paused the login
+after too many wrong passwords,
+in which case wait a few minutes
+before you try again.
+
+The Dashboard keeps the login
+in your preferences on this computer,
+and uses it for everything it reads from Nexus.
+*File › Sign in to Nexus…* opens the same window at any time,
+to change the login,
+or to remove it with *Forget login*.
+When Nexus later refuses the login it has,
+the card returns as _Nexus did not accept your login_.
+
+If you build IKE software with Maven,
+the Dashboard can use the `ike-restricted` login
+in your `~/.m2/settings.xml` instead,
+and does when you have not signed in through its window.
+
 The Dashboard makes its checks
 when it starts
 and every hour.
