@@ -139,7 +139,7 @@ and the Komet versions installed.
 The switch reads _Komet · new_
 when a newer Komet is available.
 See xref:dashboard-komet-versions[Komet versions on this computer].
-Service:: For developers:
+IKE Service:: For developers:
 it runs a tinkar-service build on a knowledge base on this computer.
 Notices:: The first screen.
 The switch counts the notices,
