@@ -6,7 +6,7 @@
 :topic-id: komet-assistant
 :topic-type: reference
 :topic-status: draft
-:topic-keywords: Claude, conversation, concept chips, proposal, API key, publish
+:topic-keywords: Claude, conversation, concept chips, proposal, API key, publish, rounds, Continue
 :topic-summary: Ask the Komet Assistant about the knowledge base you have open, and review and publish what it proposes.
 :description: Ask the Komet Assistant about the knowledge base you have open, and review and publish what it proposes.
 
@@ -23,8 +23,8 @@ a new concept,
 a change to an existing concept
 or an edit to an IKE document,
 but nothing it proposes takes effect
-until you publish
-or commit it.
+until you publish,
+save or commit it.
 
 Add the card from the journal's *New* menu.
 
@@ -63,9 +63,46 @@ Other conversations can be asked at the same time.
 The status line ends
 with _Replied in_
 and the time taken,
-or with the reason the request failed.
+with the reason the request failed,
+or with _Paused after 40 rounds_
+when the request reached its limit of rounds;
+see _Long requests_, below.
 When Anthropic's service is busy the card retries by itself
 and says so.
+
+== Long requests
+
+The assistant works on a request in rounds.
+In each round it runs the queries
+and actions it has chosen,
+and reads what they return.
+Komet stops a request after 40 rounds.
+
+When two rounds are left,
+Komet tells the assistant,
+so that it uses them for what matters most to your request.
+At the limit the assistant runs nothing more
+and writes a report:
+what is done,
+what it proposed
+and where you find it,
+and what is left to do.
+The status line then reads _Paused after 40 rounds_
+and the time taken,
+and has a *Continue* button.
+
+*Continue* sends _Continue
+with what is left._ as your next message,
+and the assistant goes on from its report.
+The new request has 40 rounds of its own.
+You can type a message of your own instead,
+to ask what is left
+or to change what the assistant does next.
+What the assistant proposed before it stopped still waits for you;
+see _Changes the assistant proposes_, below.
+If the assistant writes no report,
+Komet says so in its place
+and lists what the assistant ran.
 
 == Reading the answer
 
@@ -270,12 +307,32 @@ until you choose *Save* there,
 or *Save as…* for a system default;
 *Revert draft* puts back the text from before.
 See xref:komet-instruction-editor[The Instruction Editor card].
-An edit to an IKE document:: The assistant writes the edit uncommitted,
-under its own name,
+An edit to an IKE document:: The assistant edits only a document you have open:
+on an IKE Document card in the assistant's journal,
+or in a journal of its own.
+It reads any document the knowledge base contains.
+Asked to change a document that is not open,
+it changes nothing:
+it says
+which documents are open
+and asks
+whether to open the one you named.
+Say yes,
+and it opens the document on a card in the journal,
+where it then proposes the edit.
+The assistant writes the edit under its own name,
 and the IKE Document card shows it as a pending edit.
+For a document in a git repository,
 *Commit*, in the bar at the bottom of that card,
 records it in git as your commit.
+For a document saved only in this knowledge base,
+or in a folder
+without git,
+the bar has no Commit:
+*Save* keeps the edit.
 *Discard…* drops it.
+The assistant says _Save_
+or _commit_ as the document's card does.
 An annotation:: The assistant prepares an affirmation,
 refutation or comment on document lines,
 and the IKE Document card asks you to confirm it as a git commit.
