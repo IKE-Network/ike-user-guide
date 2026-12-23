@@ -27,5 +27,5 @@ canonical_url: https://ike.network/ike-user-guide/using-komet/summary.html
 | --- | --- |
 | GroupId | network.ike.guides |
 | ArtifactId | using-komet |
-| Version | 3 |
+| Version | 4 |
 | Type | pom |

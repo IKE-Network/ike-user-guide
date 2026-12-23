@@ -6,7 +6,7 @@ canonical_url: https://ike.network/ike-user-guide/built-with.html
 
 # Built With
 
-Open-source software that `ike-user-guide` 3 depends on, links against, ships within, or invokes at runtime.
+Open-source software that `ike-user-guide` 4 depends on, links against, ships within, or invokes at runtime.
 
 Three layers of attribution ship with each release:
 

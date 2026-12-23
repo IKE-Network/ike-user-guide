@@ -12,7 +12,7 @@ canonical_url: https://ike.network/ike-user-guide/topics/dependency-info.html
 <dependency>
   <groupId>network.ike.guides</groupId>
   <artifactId>topics</artifactId>
-  <version>3</version>
+  <version>4</version>
   <type>pom</type>
 </dependency>
 ```
@@ -20,7 +20,7 @@ canonical_url: https://ike.network/ike-user-guide/topics/dependency-info.html
 ## Apache Ivy
 
 ```
-<dependency org="network.ike.guides" name="topics" rev="3">
+<dependency org="network.ike.guides" name="topics" rev="4">
   <artifact name="topics" type="pom" />
 </dependency>
 ```
@@ -29,24 +29,24 @@ canonical_url: https://ike.network/ike-user-guide/topics/dependency-info.html
 
 ```
 @Grapes(
-@Grab(group='network.ike.guides', module='topics', version='3')
+@Grab(group='network.ike.guides', module='topics', version='4')
 )
 ```
 
 ## Gradle/Grails
 
 ```
-implementation 'network.ike.guides:topics:3'
+implementation 'network.ike.guides:topics:4'
 ```
 
 ## Scala SBT
 
 ```
-libraryDependencies += "network.ike.guides" % "topics" % "3"
+libraryDependencies += "network.ike.guides" % "topics" % "4"
 ```
 
 ## Leiningen
 
 ```
-[network.ike.guides/topics "3"]
+[network.ike.guides/topics "4"]
 ```

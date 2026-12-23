@@ -27,5 +27,5 @@ canonical_url: https://ike.network/ike-user-guide/topics/summary.html
 | --- | --- |
 | GroupId | network.ike.guides |
 | ArtifactId | topics |
-| Version | 3 |
+| Version | 4 |
 | Type | pom |

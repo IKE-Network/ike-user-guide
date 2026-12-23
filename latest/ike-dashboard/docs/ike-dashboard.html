@@ -715,6 +715,7 @@ span.diff-meta { color: #6e40c9; }
 <ul class="sectlevel2">
 <li><a href="#installing-the-dashboard">Installing the Dashboard</a></li>
 <li><a href="#the-first-screen">The first screen</a></li>
+<li><a href="#signing-in-to-nexus">Signing in to Nexus</a></li>
 <li><a href="#the-views">The views</a></li>
 <li><a href="#the-menus">The menus</a></li>
 <li><a href="#developer-options-and-other-settings">Developer options and other settings</a></li>
@@ -923,6 +924,46 @@ or, before you have a knowledge base,
 Get one from Nexus to begin.</em>
 See <a href="#dashboard-notices">Notices</a>.</p>
 </div>
+</div>
+<div class="sect2">
+<h3 id="signing-in-to-nexus"><a class="anchor" href="#signing-in-to-nexus"></a>Signing in to Nexus</h3>
+<div class="paragraph">
+<p>Knowledge bases come from IKE&#8217;s Nexus,
+which answers only people
+who are signed in.
+Until you are,
+the first card is <em>Sign in to Nexus</em>.
+Its <strong>Sign in…</strong> opens a window that asks for the Nexus user name
+and password you were given.
+<strong>Sign in</strong> asks Nexus first,
+and keeps the login only
+when Nexus accepts it.
+When Nexus does not,
+the window says so
+and stays open:
+either the user name
+or password is wrong,
+or Nexus has paused the login after too many wrong passwords,
+in which case wait a few minutes before you try again.</p>
+</div>
+<div class="paragraph">
+<p>The Dashboard keeps the login in your preferences on this computer,
+and uses it for everything it reads from Nexus.
+<strong>File › Sign in to Nexus…</strong> opens the same window at any time,
+to change the login,
+or to remove it
+with <strong>Forget login</strong>.
+When Nexus later refuses the login it has,
+the card returns as <em>Nexus did not accept your login</em>.</p>
+</div>
+<div class="paragraph">
+<p>If you build IKE software
+with Maven,
+the Dashboard can use the <code>ike-restricted</code> login in your
+<code>~/.m2/settings.xml</code> instead,
+and does
+when you have not signed in through its window.</p>
+</div>
 <div class="paragraph">
 <p>The Dashboard makes its checks
 when it starts
@@ -967,7 +1008,7 @@ The switch reads <em>Komet · new</em>
 when a newer Komet is available.
 See <a href="#dashboard-komet-versions">Komet versions on this computer</a>.</p>
 </dd>
-<dt class="hdlist1">Service</dt>
+<dt class="hdlist1">IKE Service</dt>
 <dd>
 <p>For developers:
 it runs a tinkar-service build on a knowledge base on this computer.</p>
@@ -1196,6 +1237,15 @@ see <a href="#dashboard-change-sets">Change sets and their repositories</a>.</p>
 <h4 id="something-to-do"><a class="anchor" href="#something-to-do"></a>Something to do</h4>
 <div class="dlist">
 <dl>
+<dt class="hdlist1"><em>Sign in to Nexus</em></dt>
+<dd>
+<p>The Dashboard has no Nexus login.
+<strong>Sign in…</strong> asks for one;
+see <a href="#dashboard-getting-started">Getting started with the IKE Dashboard</a>.
+The card reads <em>Nexus did not accept your login</em>
+when Nexus refuses the login the Dashboard has,
+and <em>Nexus has paused your login</em> after too many wrong passwords.</p>
+</dd>
 <dt class="hdlist1"><em>3 commits to pull into pizza-kb, change sets</em></dt>
 <dd>
 <p>The remote has commits this folder lacks.
@@ -3326,7 +3376,7 @@ and opens it.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-13 15:57:59 -0800
+Last updated 2026-12-23 09:36:26 -0800
 </div>
 </div>
 <!--
@@ -3413,8 +3463,8 @@ Last updated 2026-12-13 15:57:59 -0800
 <table style="border-collapse:collapse; font-size:0.95em;">
 <tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Rendering pipeline</td><td style="padding:2px 0;">AsciiDoc → html5</td></tr>
 <tr><td style="padding:2px 12px 2px 0; font-weight:bold;">AsciiDoc backend</td><td style="padding:2px 0;">html5</td></tr>
-<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Document date</td><td style="padding:2px 0;">2026-12-13</td></tr>
-<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Build timestamp</td><td style="padding:2px 0;">2026-12-13T23:00:12.619777-08:00</td></tr>
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Document date</td><td style="padding:2px 0;">2026-12-23</td></tr>
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Build timestamp</td><td style="padding:2px 0;">2026-12-23T09:37:02.293187-08:00</td></tr>
 </table>
 </div>
 </body>

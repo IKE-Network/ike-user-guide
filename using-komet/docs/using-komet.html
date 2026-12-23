@@ -924,6 +924,7 @@ span.diff-meta { color: #6e40c9; }
 <ul class="sectlevel3">
 <li><a href="#before-you-start-2">Before you start</a></li>
 <li><a href="#asking-a-question">Asking a question</a></li>
+<li><a href="#long-requests">Long requests</a></li>
 <li><a href="#reading-the-answer">Reading the answer</a></li>
 <li><a href="#the-view-the-assistant-reads">The view the assistant reads</a></li>
 <li><a href="#conversations">Conversations</a></li>
@@ -6946,8 +6947,8 @@ a new concept,
 a change to an existing concept
 or an edit to an IKE document,
 but nothing it proposes takes effect
-until you publish
-or commit it.</p>
+until you publish,
+save or commit it.</p>
 </div>
 <div class="paragraph">
 <p>Add the card from the journal&#8217;s <strong>New</strong> menu.</p>
@@ -7000,9 +7001,50 @@ Other conversations can be asked at the same time.</p>
 <p>The status line ends
 with <em>Replied in</em>
 and the time taken,
-or with the reason the request failed.
+with the reason the request failed,
+or with <em>Paused after 40 rounds</em>
+when the request reached its limit of rounds;
+see <em>Long requests</em>, below.
 When Anthropic&#8217;s service is busy the card retries by itself
 and says so.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="long-requests"><a class="anchor" href="#long-requests"></a>Long requests</h4>
+<div class="paragraph">
+<p>The assistant works on a request in rounds.
+In each round it runs the queries
+and actions it has chosen,
+and reads what they return.
+Komet stops a request after 40 rounds.</p>
+</div>
+<div class="paragraph">
+<p>When two rounds are left,
+Komet tells the assistant,
+so that it uses them for what matters most to your request.
+At the limit the assistant runs nothing more
+and writes a report:
+what is done,
+what it proposed
+and where you find it,
+and what is left to do.
+The status line then reads <em>Paused after 40 rounds</em>
+and the time taken,
+and has a <strong>Continue</strong> button.</p>
+</div>
+<div class="paragraph">
+<p><strong>Continue</strong> sends <em>Continue
+with what is left.</em> as your next message,
+and the assistant goes on from its report.
+The new request has 40 rounds of its own.
+You can type a message of your own instead,
+to ask what is left
+or to change what the assistant does next.
+What the assistant proposed before it stopped still waits for you;
+see <em>Changes the assistant proposes</em>, below.
+If the assistant writes no report,
+Komet says so in its place
+and lists what the assistant ran.</p>
 </div>
 </div>
 <div class="sect3">
@@ -7249,12 +7291,32 @@ See <a href="#komet-instruction-editor">The Instruction Editor card</a>.</p>
 </dd>
 <dt class="hdlist1">An edit to an IKE document</dt>
 <dd>
-<p>The assistant writes the edit uncommitted,
-under its own name,
+<p>The assistant edits only a document you have open:
+on an IKE Document card in the assistant&#8217;s journal,
+or in a journal of its own.
+It reads any document the knowledge base contains.
+Asked to change a document that is not open,
+it changes nothing:
+it says
+which documents are open
+and asks
+whether to open the one you named.
+Say yes,
+and it opens the document on a card in the journal,
+where it then proposes the edit.
+The assistant writes the edit under its own name,
 and the IKE Document card shows it as a pending edit.
+For a document in a git repository,
 <strong>Commit</strong>, in the bar at the bottom of that card,
 records it in git as your commit.
-<strong>Discard…</strong> drops it.</p>
+For a document saved only in this knowledge base,
+or in a folder
+without git,
+the bar has no Commit:
+<strong>Save</strong> keeps the edit.
+<strong>Discard…</strong> drops it.
+The assistant says <em>Save</em>
+or <em>commit</em> as the document&#8217;s card does.</p>
 </dd>
 <dt class="hdlist1">An annotation</dt>
 <dd>
@@ -9078,7 +9140,7 @@ when it is next emptied.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-13 15:57:59 -0800
+Last updated 2026-12-23 09:36:26 -0800
 </div>
 </div>
 <!--
@@ -9182,8 +9244,8 @@ Last updated 2026-12-13 15:57:59 -0800
 <table style="border-collapse:collapse; font-size:0.95em;">
 <tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Rendering pipeline</td><td style="padding:2px 0;">AsciiDoc → html5</td></tr>
 <tr><td style="padding:2px 12px 2px 0; font-weight:bold;">AsciiDoc backend</td><td style="padding:2px 0;">html5</td></tr>
-<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Document date</td><td style="padding:2px 0;">2026-12-13</td></tr>
-<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Build timestamp</td><td style="padding:2px 0;">2026-12-13T22:59:57.114138-08:00</td></tr>
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Document date</td><td style="padding:2px 0;">2026-12-23</td></tr>
+<tr><td style="padding:2px 12px 2px 0; font-weight:bold;">Build timestamp</td><td style="padding:2px 0;">2026-12-23T09:37:00.967785-08:00</td></tr>
 </table>
 </div>
 </body>

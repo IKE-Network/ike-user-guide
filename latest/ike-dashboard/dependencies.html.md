@@ -6,7 +6,7 @@ canonical_url: https://ike.network/ike-user-guide/ike-dashboard/dependencies.htm
 
 # Dependencies (SBOM)
 
-Full transitive dependency graph for `ike-dashboard` 3, generated from [bom.json](bom.json) (CycloneDX 1.6) at build time. Same SBOM source as the SPDX-grouped [licenses.html](licenses.html) and the curated [built-with.html](built-with.html) — three views of the same data.
+Full transitive dependency graph for `ike-dashboard` 4, generated from [bom.json](bom.json) (CycloneDX 1.6) at build time. Same SBOM source as the SPDX-grouped [licenses.html](licenses.html) and the curated [built-with.html](built-with.html) — three views of the same data.
 
 ## [#summary](#summary)Summary
 
@@ -24,7 +24,7 @@ Sorted by group, artifact, version. Click [bom.json](bom.json) for the raw machi
 | `network.ike.docs` | `docbook-xsl` | `154` | `Apache-2.0 OR MIT License (DocBook XSL Stylesheets)` | library |
 | `network.ike.docs` | `ike-doc-resources` | `154` | `Apache-2.0` | library |
 | `network.ike.docs` | `minimal-fonts` | `154` | `OFL-1.1` | library |
-| `network.ike.guides` | `topics` | `3` | `Apache-2.0` | library |
+| `network.ike.guides` | `topics` | `4` | `Apache-2.0` | library |
 | `network.ike.tooling` | `ike-build-standards` | `287` | `Apache-2.0` | library |
 | `network.ike.tooling` | `ike-build-standards` | `287` | `Apache-2.0` | library |
 | `network.ike.tooling` | `ike-build-standards` | `287` | `Apache-2.0` | library |
@@ -37,7 +37,7 @@ Sorted by group, artifact, version. Click [bom.json](bom.json) for the raw machi
 
 - [Software Bill of Materials (CycloneDX, JSON)](bom.json) — raw machine-readable form. Includes purls, hashes, and dependency-graph edges that this page summarizes.
 - [bom.xml](bom.xml) — same content in XML.
-- As a Maven artifact: pull `ike-dashboard:​3` with `<classifier>cyclonedx</classifier><type>json</type>` from Nexus / Maven Central.
+- As a Maven artifact: pull `ike-dashboard:​4` with `<classifier>cyclonedx</classifier><type>json</type>` from Nexus / Maven Central.
 
 ## [#see-also](#see-also)See also
 

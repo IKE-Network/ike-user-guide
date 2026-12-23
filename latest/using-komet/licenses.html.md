@@ -6,7 +6,7 @@ canonical_url: https://ike.network/ike-user-guide/using-komet/licenses.html
 
 # Licenses (SPDX)
 
-Licenses for declared dependencies of `using-komet` 3, grouped by SPDX expression. Rendered from `[bom.json](bom.json)` (CycloneDX) at `pre-site` phase by `ike:render-spdx-licenses` (ike-issues#335).
+Licenses for declared dependencies of `using-komet` 4, grouped by SPDX expression. Rendered from `[bom.json](bom.json)` (CycloneDX) at `pre-site` phase by `ike:render-spdx-licenses` (ike-issues#335).
 
 ## [#summary](#summary)Summary
 
@@ -26,7 +26,7 @@ Reference: [Apache-2.0 on spdx.org](https://spdx.org/licenses/Apache-2.0.html)
 | --- | --- | --- |
 | `network.ike` | `ike-base-parent` | `16` |
 | `network.ike.docs` | `ike-doc-resources` | `154` |
-| `network.ike.guides` | `topics` | `3` |
+| `network.ike.guides` | `topics` | `4` |
 | `network.ike.tooling` | `ike-build-standards` | `287` |
 | `network.ike.tooling` | `ike-build-standards` | `287` |
 | `network.ike.tooling` | `ike-build-standards` | `287` |
