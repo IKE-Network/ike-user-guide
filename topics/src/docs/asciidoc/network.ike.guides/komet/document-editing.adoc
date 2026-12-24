@@ -265,7 +265,7 @@ the block goes after the title.
 then the kind of block.
 
 .The Insert menu, on a block's right-click menu.
-image::{adoc}/network.ike.guides/komet/images/document-editing-insert-menu.png["A document's right-click menu in the Reading view with Insert open, listing Paragraph, Listing, Literal, Admonition and Include Document…, then, below a line, Komet's own blocks from Decision tree to Koncept definition."]
+image::{adoc}/network.ike.guides/komet/images/document-editing-insert-menu.png["A document's right-click menu in the Reading view with Insert open, listing Section, Paragraph, Listing, Literal, Admonition and Include Document…, then, below a line, Komet's own blocks from Decision tree to Koncept definition."]
 
 Komet adds the block to your pending edit,
 and the status line says so,

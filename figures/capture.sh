@@ -265,7 +265,11 @@ fig_concept_sets_outline() {
     $D snap-node $j '.concept-set-specification-area^2' $OUT/concept-sets-members.png
 }
 
-# The Insert submenu of the title line's right-click menu.
+# The Insert submenu of the title line's right-click menu. The submenu is longer than a screen
+# 900 high leaves room for under Insert, where Komet moves it up to end at the screen's foot:
+# take this figure on a taller screen (KOMET_FIGURES_GEOMETRY=1440x1080-32), where the submenu
+# opens beside Insert. The picture reaches the submenu's right edge and its foot, shadow
+# included, and never past the journal window.
 fig_document_editing_insert_menu() {
     local j=$(doc_journal default) || return 1
     doc_open $j clinic-notes.adoc
@@ -274,7 +278,14 @@ fig_document_editing_insert_menu() {
     $D hover $m 'text=Insert' >/dev/null
     sleep 1
     local s=$($D windows | grep -E "^[0-9]+: ContextMenu" | tail -1 | cut -d: -f1)
-    snap_with $j $OUT/document-editing-insert-menu.png 80 60 640 840 $m $s
+    local o=(${(s: :)$(offset $j $s)})
+    local size=(${(s: :)$($D windows | grep -E "^$s: " | sed -E 's/.* ([0-9]+)x([0-9]+) at .*/\1 \2/')})
+    local win=(${(s: :)$($D windows | grep -E "^$j: " | sed -E 's/.* ([0-9]+)x([0-9]+) at .*/\1 \2/')})
+    local -i right=$(( o[1] + size[1] )) foot=$(( o[2] + size[2] ))
+    (( right < 756 )) && right=756    # the card, 672 wide from 80, and its edge
+    (( right > win[1] )) && right=$win[1]
+    (( foot > win[2] )) && foot=$win[2]
+    snap_with $j $OUT/document-editing-insert-menu.png 80 60 $(( right - 80 )) $(( foot - 60 )) $m $s
     $D key $s ESCAPE >/dev/null; $D key $m ESCAPE >/dev/null
 }
 

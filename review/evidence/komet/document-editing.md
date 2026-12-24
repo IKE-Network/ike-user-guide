@@ -402,18 +402,18 @@ When a change is refused:
      view, click in that paragraph, right-click it, and point at *Insert* so its submenu opens.
    - Take: the context menu with its Insert submenu open (`#stampedDocumentContextMenu`,
      `#stampedDocumentInsertMenu`), with the paragraph beside it.
-   - Taken 2026-12-13 on Komet 26.1213.949 with two plugin jars of a change not then released,
-     which took the mock blocks off the Insert menu (`figures/launch.sh`'s
-     `KOMET_FIGURES_JAVA_OPTS`); `main` has that change now (`DBK:723-739`).
-   - To be taken again. Since 2026-12-23 the Insert menu's first entry is *Section*
-     (`DSV:9078`), which the picture taken 2026-12-13 does not show; nor does it show the menu's
-     Undo, Redo group (`DSV:9041`) or the Insert entries *Questionnaire* and *Questionnaire
-     answers* (`DBK:511`, `:580`). Take it again from the first release that has the change, with
-     alt text that names Section first.
+   - Taken again 2026-12-24 by `figures/capture.sh` from a Komet built from `main` of the Komet
+     working set at document plugin commit `5de69b2` of 2026-12-23 (three commits past checkpoint
+     `main-20261224-032405`), on the starter set's knowledge base, in a window 1440 by 1080. The
+     picture of 2026-12-13 showed neither the Insert menu's first entry, *Section* (`DSV:9078`),
+     nor the menu's Undo, Redo group (`DSV:9041`), nor the Insert entries *Questionnaire* and
+     *Questionnaire answers* (`DBK:511`, `:580`); this one shows all of them.
+   - Seen in the picture: the menu's groups and the Insert menu's entries in the order the page
+     gives them, *Format* dimmed, and *Admonition* with a submenu of its own.
    - Caption: The Insert menu, on a block's right-click menu.
-   - Alt text, for the picture taken again: A document's right-click menu in the Reading view with
-     Insert open, listing Section, Paragraph, Listing, Literal, Admonition and Include Document…,
-     then, below a line, Komet's own blocks from Decision tree to Koncept definition.
+   - Alt text: A document's right-click menu in the Reading view with Insert open, listing
+     Section, Paragraph, Listing, Literal, Admonition and Include Document…, then, below a line,
+     Komet's own blocks from Decision tree to Koncept definition.
 2. `komet-document-editing-new-paragraph`
    - Set up: as above, then right-click the paragraph and choose *Insert › Paragraph*, so the new
      paragraph opens for editing with _Text._ in it beneath the first one.
