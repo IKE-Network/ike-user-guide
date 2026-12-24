@@ -5,24 +5,194 @@
 :topic-id: komet-document-editing
 :topic-type: task
 :topic-status: draft
-:topic-keywords: right-click menu, Insert menu, new block, delete block, admonition, sentence, undo
-:topic-summary: Change an IKE Document where you read it: insert, edit and delete blocks, mark words, and save or discard your edits.
-:description: Change an IKE Document where you read it: insert, edit and delete blocks, mark words, and save or discard your edits.
+:topic-keywords: typing, Enter, Backspace, heading, section, subsection, raise level, lower level, right-click menu, Insert menu, new block, delete block, admonition, sentence, undo, redo
+:topic-summary: Change an IKE Document where you read it: type in its text, make headings, insert, edit and delete blocks, undo and redo, and save or discard your edits.
+:description: Change an IKE Document where you read it: type in its text, make headings, insert, edit and delete blocks, undo and redo, and save or discard your edits.
 
 [[komet-document-editing]]
 = Editing an IKE Document
 
 You change an IKE Document
-where you read it,
-from one right-click menu that is the same in the Source,
-Reading and Page layout views.
+where you read it.
+In the Reading view you type in the text itself.
+One right-click menu,
+the same in the Source,
+Reading and Page layout views,
+does the rest.
 Every change is a pending edit,
 which the bar at the foot of the card offers to commit,
 save or discard.
-Marking words,
-editing a block's text,
+Marking words
 and committing are in
 xref:komet-stamped-document[The IKE Document card].
+
+== Typing in the text
+
+In the Reading view,
+click in a paragraph,
+a heading,
+a list item
+or an admonition,
+and type.
+Your words go in
+where the caret stands,
+and Backspace
+and Delete take words out.
+No editor opens,
+and the block has no Save of its own.
+Komet keeps what you typed as your pending edit about a second
+after you stop typing,
+and at once
+when you click in another block,
+switch the view,
+choose *Save*
+or *Commit*,
+close the card
+or quit Komet.
+
+What you type is words.
+A character that AsciiDoc reads as a mark,
+such as `+*+`
+or `+_+`,
+stays that character.
+To mark words,
+select them
+and choose a mark.
+Words you type at the end of marked words take the same mark.
+
+Three keys change the document's blocks:
+
+Enter:: Within a paragraph,
+parts it in two
+where the caret stands.
+Within an admonition,
+the words after the caret become a paragraph of their own.
+At the end of either,
+begins a new paragraph after it.
+The new paragraph starts as _Text._,
+selected, so the first key you press takes its place.
+Enter is not acted on at the start of a block,
+with words selected
+or inside marked words.
+In a list item,
+Enter does not begin another item yet.
+Each time,
+the status line says so.
+Backspace at the start of a paragraph:: Joins it to the paragraph just before it,
+when one blank line parts the two.
+Each keeps its lines,
+so a space stands
+where the two met.
+Before any other block nothing is joined,
+and the status line says so.
+Backspace or Delete in a block with no words left:: Removes the block.
+A block is not left
+without words:
+click away from a block you emptied
+and its words come back.
+
+You type in a paragraph,
+a heading,
+an item of a bulleted
+or numbered list,
+and an admonition written as a paragraph.
+A listing,
+a literal block
+or a block that Komet draws is changed
+with *Edit block*.
+So is the document's title,
+and a heading that has an anchor
+or attributes written above it.
+So is a place
+where Komet cannot tell how your change is written in the source,
+such as a footnote's mark
+or an attribute's value:
+the change is not made,
+and the status line says why.
+A table is not changed in the card;
+see xref:komet-document-tables[Tables].
+The Source
+and Page layout views are not typed in.
+
+== Headings
+
+A heading is made of a paragraph,
+and a paragraph of a heading,
+in *Format*.
+*Format* is in the right-click menu,
+and its choices are in the bar that appears
+when you select words.
+
+. Click in a paragraph,
+or drag across one sentence of it.
+. Choose *Section*,
+*Subsection* or a deeper level.
+
+With the caret in a paragraph,
+the whole paragraph becomes the heading.
+With a sentence selected,
+that sentence becomes the heading,
+and the words before
+and after it stay paragraphs.
+The choice shows what the block is now,
+a paragraph
+or a heading of a level.
+*Paragraph* makes a heading words again.
+
+A heading contains everything after it,
+up to the next heading of its level
+or a higher one.
+That is AsciiDoc's rule,
+and Komet follows it:
+make a paragraph a section,
+and the blocks after it are in that section.
+Numbered headings take their new numbers at once.
+
+To move a heading a level:
+
+Raise level:: The heading becomes one level higher,
+a subsection a section.
+Its key is Control-Command-Left on a Mac
+and Alt-Shift-Left elsewhere.
+Lower level:: The heading becomes one level deeper.
+Its key is Control-Command-Right on a Mac
+and Alt-Shift-Right elsewhere.
+
+Both move the heading together
+with its subsections,
+so the section stays what it was.
+Choosing a level in *Format* changes that one heading alone.
+The keys act in the Reading
+and Source views,
+while no block is open.
+
+Headings go down one level at a time.
+A change that would skip a level,
+such as a subsection straight under the document's title,
+is not made,
+and the status line names the heading that would be out of place.
+The document's title stays its title.
+
+*Insert › Section* begins a heading after the block you are in,
+or after the whole list
+or table
+when you are in one,
+at the level of the section around it.
+Its word,
+_Heading_, is selected:
+type the heading's own.
+*Lower level* then takes it a level deeper,
+under the heading before it.
+
+You type in a heading as in a paragraph,
+after its number
+when it has one.
+Enter at its end begins a paragraph under it.
+Each of these changes is an edit like any other:
+*Undo* takes it back,
+and it is saved
+and committed
+with the rest.
 
 == The right-click menu
 
@@ -32,12 +202,17 @@ from the top:
 
 Affirm…, Refute…, Comment…, Retract…, Bookmark…:: See xref:komet-document-annotations[Annotating an IKE Document]
 and xref:komet-side-panel[The side panel and bookmarks].
+Undo, Redo:: Take back your last edit of the document,
+or make it again;
+see _Taking a change back_ below.
 Edit block, Delete block…:: Act on the block your selection starts in.
 Greyed out
 when the selection is in no block you can edit,
 or while a block is open.
-Insert, Format:: Add a block after this one,
-or mark the selected words.
+Insert, Format:: Add a block after this one;
+mark the selected words,
+or make a paragraph a heading
+and give a heading its level.
 Fold, Layers:: How the document is shown.
 Reading, Source, Page layout, Graph:: Switch the card to that view;
 the one you are in is checked.
@@ -45,11 +220,23 @@ Show history, Print to PDF…, Sign annotations:: The history of the selected li
 the printed document,
 and whether your annotations are signed.
 
-*Edit block* opens the block in the Reading view,
+*Edit block* opens the block's source in the Reading view,
 switching the card there from Source
 or Page layout.
-One block is open at a time:
-choosing another says _Finish the edit in progress first:
+A paragraph,
+a heading,
+a list item
+or an admonition does not need it for its words,
+which you type in
+where they stand;
+it opens their source for what the text does not show,
+such as an attribute
+or a reference.
+One block is open at a time.
+While one is open,
+*Edit block* is greyed out,
+and a heading command
+or a replacement says _Finish the edit in progress first:
 Save or Cancel it._
 A block that Komet draws,
 such as a decision tree
@@ -92,12 +279,17 @@ Write yours
 and choose *Save*.
 *Cancel* leaves the block as it was added;
 *Delete block…* takes it out.
+After a paragraph,
+Enter at its end adds the next paragraph
+without the menu.
 
 .A new paragraph, open for editing.
 image::{adoc}/network.ike.guides/komet/images/document-editing-new-paragraph.png["A paragraph open for editing beneath the first one, showing the word Text., a row of mark buttons, B, I, U, S, backtick, # and Link, and Save and Cancel with the note that saved edits stay uncommitted until the document is committed in git."]
 
 The *Insert* menu offers:
 
+Section:: A heading;
+see _Headings_ above.
 Paragraph, Listing, Literal:: A paragraph,
 a listing between `----` lines,
 or a literal block between `....` lines.
@@ -113,6 +305,7 @@ Komet's own blocks:: Below a line:
 *Graphlet model*,
 *Tornado*, *Complex concept*,
 *ANF statement*,
+*Questionnaire*, *Questionnaire answers*,
 *Calculator*, *Calculation*,
 *Value tree*,
 *Effects table*,
@@ -128,9 +321,8 @@ See xref:komet-decision-blocks[Decision tree blocks],
 xref:komet-calculator-blocks[Calculator blocks]
 and xref:komet-benefit-risk-blocks[Benefit-risk blocks].
 
-The menu adds no heading,
-list, table
-or image.
+The menu adds no list,
+table or image.
 
 == Deleting a block
 
@@ -146,6 +338,8 @@ and *Discard…* brings the block back.
 Emptying a block in its editor does not delete it:
 *Save* says _A block keeps at least one line;
 removing a block is not an edit of its text._
+Where you type in the text,
+Backspace or Delete in a block you have emptied removes it.
 
 == Editing a sentence in the Graph view
 
@@ -171,8 +365,40 @@ edit its block.
 
 == Taking a change back
 
-No command steps back through saved edits one at a time.
-Instead:
+*Undo* takes back your last edit of the document,
+and *Redo* makes it again.
+Both are on the right-click menu.
+With the keyboard in the document,
+in the Reading
+or Source view
+and with no block open,
+press Command-Z
+and Shift-Command-Z on a Mac,
+or Control-Z
+and Shift-Control-Z on Windows
+and Linux.
+
+Undo steps back one saved edit at a time:
+the words you typed before a pause,
+a paragraph begun
+or joined,
+a block edited,
+inserted or deleted,
+a mark,
+a replacement,
+and the line breaks that *Save* made.
+It reaches back to
+when the document was opened,
+or to the last time nothing was pending,
+as after a commit
+or a discard,
+through as many as 200 edits.
+When your first edit is taken back
+and nothing was pending before it,
+nothing is pending again.
+An edit you make after an Undo leaves nothing to redo.
+
+Two more ways take a change back:
 
 * In an open block,
 *Cancel* or Esc closes it
@@ -181,8 +407,8 @@ With changes made,
 the first Esc says _Esc again discards your changes;
 Save keeps them._
 and a second discards them.
-* Once saved,
-*Discard…* in the bar at the foot of the card takes back the document's pending edit,
+* *Discard…* in the bar at the foot of the card takes back the document's
+whole pending edit,
 and *Restore as pending* brings it back.
 
 The *Edit* menu of Komet's menu bar has *Undo*,
@@ -191,7 +417,10 @@ The *Edit* menu of Komet's menu bar has *Undo*,
 and *Select All* for the text field that has the focus,
 such as the find bar
 or the commit message.
-It does not act on the document's text.
+Its *Undo*
+and *Redo* do not act on the document:
+use the keys
+or the right-click menu.
 
 == When a change is refused
 
@@ -205,3 +434,8 @@ A save that is refused
 or fails leaves the block open,
 with the reason after _Edit not saved:_
 on the status line.
+Words you typed in the text stay there
+when they are refused,
+with the reason after _The words typed were not saved:_,
+and Komet saves them
+with your next change to the block.

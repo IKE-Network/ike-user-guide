@@ -730,10 +730,18 @@ a list item
 or an admonition.
 
 To change the words themselves,
-right-click a block in the Reading view
+click in a paragraph,
+a heading,
+a list item
+or an admonition in the Reading view
+and type;
+xref:komet-document-editing[Editing an IKE Document] says what Enter,
+Backspace and Undo do there.
+For another block the card edits,
+such as a listing,
+right-click it in the Reading view
 and choose _Edit block_.
-A heading is edited the same way,
-and opens
+A heading opens that way too,
 with the lines that belong to it:
 a section's anchor
 and attribute lines
@@ -742,13 +750,25 @@ and the document's title
 with the rest of its header,
 the author line
 and the attribute entries.
-The blocks under a heading stay as they are,
-so a heading keeps its level:
-a section added,
-removed or given another level is a change you commit in git.
+
+To make a paragraph a heading,
+or give a heading another level,
+click in it,
+right-click and choose what it should be under _Format_:
+_Paragraph_, _Section_,
+_Subsection_ or a deeper level.
+The bar that appears
+when you select words has the same choice,
+and words selected in a paragraph become the heading.
+_Raise level_
+and _Lower level_ move a heading together
+with its subsections.
+xref:komet-document-editing[Editing an IKE Document] has the steps.
+
 A mark
 or an edit is kept in the knowledge base at once,
-and is pending
+words you type about a second after you stop,
+and each is pending
 until you commit it.
 
 == Committing your edits

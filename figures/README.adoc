@@ -16,6 +16,7 @@ Take them again whenever Komet or the starter set changes what they show.
 |===
 
 `document-editing-insert-menu.png` was taken from that Komet with the plugins of a change not yet released, which takes the mock blocks off the Insert menu; take it again from the first release that has the change.
+Since 2026-12-23 the Insert menu on `main` begins with _Section_, which that picture does not show: take it again from the first release that has _Section_, and name it first in the picture's alt text.
 
 Pictures that could not be taken from this Komet are left out of the topics, with a comment where they belong (`// FIGURE <name>: not taken: ...`).
 
