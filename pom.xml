@@ -39,7 +39,7 @@
 
     <groupId>network.ike.guides</groupId>
     <artifactId>ike-user-guide</artifactId>
-    <version>5-SNAPSHOT</version>
+    <version>5</version>
     <packaging>pom</packaging>
 
     <name>IKE User Guide</name>
