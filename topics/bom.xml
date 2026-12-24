@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bom serialNumber="urn:uuid:208e94a7-ad8e-3af2-8104-8f9e737cd509" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
+<bom serialNumber="urn:uuid:218e7f37-b3bd-3600-911b-07241c2d038b" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
   <metadata>
     <lifecycles>
       <lifecycle>
@@ -27,11 +27,11 @@
         </component>
       </components>
     </tools>
-    <component type="library" bom-ref="pkg:maven/network.ike.guides/topics@4?type=pom">
+    <component type="library" bom-ref="pkg:maven/network.ike.guides/topics@5?type=pom">
       <publisher>IKE Network</publisher>
       <group>network.ike.guides</group>
       <name>topics</name>
-      <version>4</version>
+      <version>5</version>
       <description>The topics of every IKE User Guide book. Publishes an AsciiDoc
         source ZIP consumed by the book modules.</description>
       <licenses>
@@ -39,7 +39,7 @@
           <id>Apache-2.0</id>
         </license>
       </licenses>
-      <purl>pkg:maven/network.ike.guides/topics@4?type=pom</purl>
+      <purl>pkg:maven/network.ike.guides/topics@5?type=pom</purl>
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-user-guide/topics/</url>
@@ -471,7 +471,7 @@
     </component>
   </components>
   <dependencies>
-    <dependency ref="pkg:maven/network.ike.guides/topics@4?type=pom">
+    <dependency ref="pkg:maven/network.ike.guides/topics@5?type=pom">
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&amp;type=zip"/>
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&amp;type=zip"/>
       <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&amp;type=zip"/>

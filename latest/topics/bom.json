@@ -1,7 +1,7 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:208e94a7-ad8e-3af2-8104-8f9e737cd509",
+  "serialNumber" : "urn:uuid:218e7f37-b3bd-3600-911b-07241c2d038b",
   "version" : 1,
   "metadata" : {
     "lifecycles" : [
@@ -57,11 +57,11 @@
     },
     "component" : {
       "type" : "library",
-      "bom-ref" : "pkg:maven/network.ike.guides/topics@4?type=pom",
+      "bom-ref" : "pkg:maven/network.ike.guides/topics@5?type=pom",
       "publisher" : "IKE Network",
       "group" : "network.ike.guides",
       "name" : "topics",
-      "version" : "4",
+      "version" : "5",
       "description" : "The topics of every IKE User Guide book. Publishes an AsciiDoc source ZIP consumed by the book modules.",
       "licenses" : [
         {
@@ -70,7 +70,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/network.ike.guides/topics@4?type=pom",
+      "purl" : "pkg:maven/network.ike.guides/topics@5?type=pom",
       "externalReferences" : [
         {
           "type" : "website",
@@ -840,7 +840,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "pkg:maven/network.ike.guides/topics@4?type=pom",
+      "ref" : "pkg:maven/network.ike.guides/topics@5?type=pom",
       "dependsOn" : [
         "pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&type=zip",
         "pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&type=zip",

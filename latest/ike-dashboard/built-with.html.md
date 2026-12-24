@@ -6,7 +6,7 @@ canonical_url: https://ike.network/ike-user-guide/ike-dashboard/built-with.html
 
 # Built With
 
-Open-source software that `ike-dashboard` 4 depends on, links against, ships within, or invokes at runtime.
+Open-source software that `ike-dashboard` 5 depends on, links against, ships within, or invokes at runtime.
 
 Three layers of attribution ship with each release:
 

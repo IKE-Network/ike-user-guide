@@ -12,7 +12,7 @@ canonical_url: https://ike.network/ike-user-guide/ike-dashboard/dependency-info.
 <dependency>
   <groupId>network.ike.guides</groupId>
   <artifactId>ike-dashboard</artifactId>
-  <version>4</version>
+  <version>5</version>
   <type>pom</type>
 </dependency>
 ```
@@ -20,7 +20,7 @@ canonical_url: https://ike.network/ike-user-guide/ike-dashboard/dependency-info.
 ## Apache Ivy
 
 ```
-<dependency org="network.ike.guides" name="ike-dashboard" rev="4">
+<dependency org="network.ike.guides" name="ike-dashboard" rev="5">
   <artifact name="ike-dashboard" type="pom" />
 </dependency>
 ```
@@ -29,24 +29,24 @@ canonical_url: https://ike.network/ike-user-guide/ike-dashboard/dependency-info.
 
 ```
 @Grapes(
-@Grab(group='network.ike.guides', module='ike-dashboard', version='4')
+@Grab(group='network.ike.guides', module='ike-dashboard', version='5')
 )
 ```
 
 ## Gradle/Grails
 
 ```
-implementation 'network.ike.guides:ike-dashboard:4'
+implementation 'network.ike.guides:ike-dashboard:5'
 ```
 
 ## Scala SBT
 
 ```
-libraryDependencies += "network.ike.guides" % "ike-dashboard" % "4"
+libraryDependencies += "network.ike.guides" % "ike-dashboard" % "5"
 ```
 
 ## Leiningen
 
 ```
-[network.ike.guides/ike-dashboard "4"]
+[network.ike.guides/ike-dashboard "5"]
 ```

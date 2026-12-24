@@ -27,5 +27,5 @@ canonical_url: https://ike.network/ike-user-guide/ike-dashboard/summary.html
 | --- | --- |
 | GroupId | network.ike.guides |
 | ArtifactId | ike-dashboard |
-| Version | 4 |
+| Version | 5 |
 | Type | pom |
